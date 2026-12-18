@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Dumbbell, TreePine, Check } from 'lucide-react';
+import { Dumbbell, TreePine, Home, Check } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
 const GOLD = '#C8922A';
 
-type PlanType = 'salle' | 'exterieur';
+type PlanType = 'salle' | 'exterieur' | 'maison';
 type Level = 'debutant' | 'intermediaire' | 'avance';
 
 const COPY = {
@@ -18,6 +18,8 @@ const COPY = {
     salleDesc: 'Programmes avec machines et charges libres',
     street: 'Street Workout',
     streetDesc: 'Programmes au poids du corps / calisthenics',
+    home: 'Maison',
+    homeDesc: 'Programmes à domicile avec peu ou pas de matériel',
     debutant: 'Débutant',
     intermediaire: 'Intermédiaire',
     avance: 'Avancé',
@@ -31,6 +33,8 @@ const COPY = {
     salleDesc: 'Programs with machines and free weights',
     street: 'Street Workout',
     streetDesc: 'Bodyweight / calisthenics programs',
+    home: 'Home',
+    homeDesc: 'At-home programs with little or no equipment',
     debutant: 'Beginner',
     intermediaire: 'Intermediate',
     avance: 'Advanced',
@@ -51,6 +55,7 @@ export default function WorkoutSelector({ initialPlanType, initialLevel }: { ini
   const MODES: { value: PlanType; label: string; desc: string }[] = [
     { value: 'salle', label: c.salle, desc: c.salleDesc },
     { value: 'exterieur', label: c.street, desc: c.streetDesc },
+    { value: 'maison', label: c.home, desc: c.homeDesc },
   ];
 
   const LEVELS: { value: Level; label: string }[] = [
@@ -94,7 +99,7 @@ export default function WorkoutSelector({ initialPlanType, initialLevel }: { ini
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           {MODES.map((m) => {
             const active = planType === m.value;
-            const Icon = m.value === 'salle' ? Dumbbell : TreePine;
+            const Icon = m.value === 'salle' ? Dumbbell : m.value === 'maison' ? Home : TreePine;
             return (
               <button key={m.value} onClick={() => chooseMode(m.value)} disabled={isPending} style={{ flex: '1 1 220px', textAlign: 'left', cursor: 'pointer', padding: '1rem', borderRadius: '12px', border: active ? '2px solid ' + GOLD : '1px solid rgba(255,255,255,0.12)', background: active ? 'rgba(200,146,42,0.12)' : 'rgba(17,17,17,0.85)', backdropFilter: 'blur(8px)', color: '#fff' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem' }}>
