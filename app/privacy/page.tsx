@@ -197,9 +197,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">9. Intelligence artificielle</h2>
             <p>
-              RegenX utilise des modèles d'IA (OpenAI) pour générer des programmes personnalisés.
-              Vos données de profil fitness sont transmises à l'API OpenAI de manière pseudonymisée
-              pour la génération de contenu uniquement. OpenAI est contractuellement lié par des
+              RegenX utilise des modèles d'IA (Claude, d'Anthropic) pour générer des programmes personnalisés.
+              Vos données de profil fitness (y compris les informations de santé que vous avez choisi de renseigner) sont transmises à l'API Anthropic de manière pseudonymisée, sans nom ni email,
+              pour la génération de contenu uniquement. Anthropic est contractuellement lié par des
               obligations de confidentialité et n'utilise pas ces données pour entraîner ses modèles.
             </p>
           </section>
@@ -419,9 +419,9 @@ function PrivacyEn() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">9. Artificial intelligence</h2>
             <p>
-              RegenX uses AI models (OpenAI) to generate personalized programs.
-              Your fitness profile data is sent to the OpenAI API in pseudonymized form,
-              solely to generate content. OpenAI is contractually bound by confidentiality
+              RegenX uses AI models (Claude, by Anthropic) to generate personalized programs.
+              Your fitness profile data (including any health information you chose to provide) is sent to the Anthropic API in pseudonymized form, without your name or email,
+              solely to generate content. Anthropic is contractually bound by confidentiality
               obligations and does not use this data to train its models.
             </p>
           </section>
