@@ -24,25 +24,25 @@ const COPY = {
     errSave: "Erreur lors de l'enregistrement",
     errUnknown: 'Erreur inconnue',
   },
-  pt: {
-    typeLabel: 'Tipo de treino',
-    levelLabel: 'Nível',
-    salle: 'Sala de musculação',
-    salleDesc: 'Programas com máquinas e pesos livres',
+  en: {
+    typeLabel: 'Training type',
+    levelLabel: 'Level',
+    salle: 'Gym workout',
+    salleDesc: 'Programs with machines and free weights',
     street: 'Street Workout',
-    streetDesc: 'Programas com peso do corpo / calistenia',
-    debutant: 'Iniciante',
-    intermediaire: 'Intermédio',
-    avance: 'Avançado',
-    errSave: 'Erro ao guardar',
-    errUnknown: 'Erro desconhecido',
+    streetDesc: 'Bodyweight / calisthenics programs',
+    debutant: 'Beginner',
+    intermediaire: 'Intermediate',
+    avance: 'Advanced',
+    errSave: 'Error while saving',
+    errUnknown: 'Unknown error',
   },
 };
 
 export default function WorkoutSelector({ initialPlanType, initialLevel }: { initialPlanType: PlanType; initialLevel: Level }) {
   const router = useRouter();
   const { lang } = useTranslation();
-  const c = COPY[lang === 'pt' ? 'pt' : 'fr'];
+  const c = COPY[lang === 'en' ? 'en' : 'fr'];
   const [planType, setPlanType] = useState<PlanType>(initialPlanType);
   const [level, setLevel] = useState<Level>(initialLevel);
   const [isPending, startTransition] = useTransition();
