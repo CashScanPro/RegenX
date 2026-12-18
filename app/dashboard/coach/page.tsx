@@ -3,6 +3,32 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, Zap, Send } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    nav: {"/dashboard": "Vue d’ensemble", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Entraînements", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progression", "/account": "Mon compte"},
+    greeting: "Salut ! Je suis ton coach RegenX IA. Pose-moi tes questions sur le sport, la nutrition ou la récupération.",
+    subReq: "Abonnement requis.",
+    serverErr: "Erreur serveur.",
+    logoAlt: "RegenX — Retour à l’accueil",
+    title: "Coach IA RegenX",
+    online: "En ligne",
+    sub: "Abonnement →",
+    ph: "Pose ta question...",
+  },
+  en: {
+    nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account"},
+    greeting: "Hi! I'm your RegenX AI coach. Ask me anything about training, nutrition or recovery.",
+    subReq: "Subscription required.",
+    serverErr: "Server error.",
+    logoAlt: "RegenX — Back to home",
+    title: "RegenX AI Coach",
+    online: "Online",
+    sub: "Subscription →",
+    ph: "Ask your question...",
+  },
+};
 type Msg = { role: 'user' | 'assistant'; content: string };
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';
@@ -16,6 +42,8 @@ const navItems = [
 { href: '/account', label: 'Mon compte', icon: User },
 ];
 export default function CoachPage() {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
 const [messages, setMessages] = useState<Msg[]>([
 { role: 'assistant', content: 'Salut ! Je suis ton coach RegenX IA. Pose-moi tes questions sur le sport, la nutrition ou la récupération.' }
 ]);
@@ -23,6 +51,10 @@ const [input, setInput] = useState('');
 const [loading, setLoading] = useState(false);
 const [error, setError] = useState<string | null>(null);
 const endRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setMessages((m) => (m.length === 1 && m[0].role === 'assistant' ? [{ role: 'assistant', content: c.greeting }] : m));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
 useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
 async function send() {
 if (!input.trim() || loading) return;
@@ -33,8 +65,8 @@ setMessages([...next, { role: 'assistant', content: '' }]);
 setInput(''); setLoading(true);
 try {
 const res = await fetch('/api/ai/coach', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: next }) });
-if (res.status === 402) { setError('Abonnement requis.'); setMessages(next); setLoading(false); return; }
-if (!res.ok || !res.body) { setError('Erreur serveur.'); setLoading(false); return; }
+if (res.status === 402) { setError(c.subReq); setMessages(next); setLoading(false); return; }
+if (!res.ok || !res.body) { setError(c.serverErr); setLoading(false); return; }
 const reader = res.body.getReader(); const decoder = new TextDecoder(); let acc = '';
 while (true) { const { done, value } = await reader.read(); if (done) break; acc += decoder.decode(value,{stream:true}); setMessages(m=>{const c=[...m];c[c.length-1]={role:'assistant',content:acc};return c;}); }
 } catch (e: unknown) { setError(e instanceof Error ? e.message : 'Erreur'); }
@@ -45,14 +77,14 @@ return (
 <aside className="rx-sidebar fixed top-0 left-0 h-full flex-col z-20 hidden lg:flex" style={{ width: '260px', borderRight: '1px solid rgba(200,146,42,0.18)' }}>
 <div style={{ padding: '1.5rem 1.75rem', borderBottom: '1px solid rgba(200,146,42,0.12)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
 <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center' }}>
-<Image src="/logo RengenX.webp" alt="RegenX — Retour à l’accueil" width={88} height={88} style={{ objectFit: 'contain' }} />
+<Image src="/logo RengenX.webp" alt={c.logoAlt} width={88} height={88} style={{ objectFit: 'contain' }} />
 </Link>
 </div>
 <nav style={{ flex: 1, padding: '1.5rem 0.9rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
 {navItems.map(item => (
 <Link key={item.href} href={item.href} className={'rx-nav-link' + (item.href === '/dashboard/coach' ? ' active' : '')}>
 <item.icon style={{ width: '16px', height: '16px', flexShrink: 0 }} strokeWidth={1.5} />
-{item.label}
+{(c.nav as Record<string, string>)[item.href] ?? item.label}
 </Link>
 ))}
 </nav>
@@ -64,9 +96,9 @@ return (
 <Brain style={{ width: '20px', height: '20px', color: GOLD_LIGHT }} strokeWidth={1.5} />
 </div>
 <div>
-<h1 style={{ color: '#fff', fontFamily: SERIF, fontWeight: 600, fontSize: '1.25rem', letterSpacing: '0.01em' }}>Coach IA RegenX</h1>
+<h1 style={{ color: '#fff', fontFamily: SERIF, fontWeight: 600, fontSize: '1.25rem', letterSpacing: '0.01em' }}>{c.title}</h1>
 <p style={{ color: GOLD, fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.2em', display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: '2px' }}>
-<span style={{ width: '6px', height: '6px', borderRadius: '50%', background: GOLD, display: 'inline-block' }} className="animate-pulse"></span> En ligne
+<span style={{ width: '6px', height: '6px', borderRadius: '50%', background: GOLD, display: 'inline-block' }} className="animate-pulse"></span> {c.online}
 </p>
 </div>
 </header>
@@ -89,7 +121,7 @@ return (
 ))}
 {error && (
 <div style={{ padding: '1rem', borderRadius: '10px', fontSize: '0.85rem', color: '#f87171', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' }}>
-<span>{error}</span><Link href="/pricing" style={{ color: GOLD, fontWeight: 600, fontSize: '0.78rem' }}>Abonnement →</Link>
+<span>{error}</span><Link href="/pricing" style={{ color: GOLD, fontWeight: 600, fontSize: '0.78rem' }}>{c.sub}</Link>
 </div>
 )}
 <div ref={endRef} />
@@ -97,7 +129,7 @@ return (
 </div>
 <div style={{ padding: '1.25rem', borderTop: '1px solid rgba(200,146,42,0.18)', background: 'rgba(10,9,7,0.72)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}>
 <div className="max-w-3xl mx-auto flex gap-3">
-<input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()} placeholder="Pose ta question..." disabled={loading} className="flex-1 focus:outline-none disabled:opacity-50 rx-input" />
+<input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()} placeholder={c.ph} disabled={loading} className="flex-1 focus:outline-none disabled:opacity-50 rx-input" />
 <button onClick={send} disabled={loading || !input.trim()} className="rx-btn disabled:opacity-40" style={{ padding: '0 1.4rem' }}>
 <Send style={{ width: '17px', height: '17px' }} />
 </button>
