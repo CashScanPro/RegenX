@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, ChevronRight, Zap, Crown, Play, CheckCircle, Lock, Calendar, Target, Flame } from 'lucide-react';
 import WorkoutSelector from './WorkoutSelector';
+import AiWorkoutPlan from './AiWorkoutPlan';
 import { getServerLang } from '@/lib/i18n-server';
 
 const COPY = {
@@ -15,6 +16,8 @@ const COPY = {
     title: "Entraînements",
     program: "Programme",
     outdoor: "extérieur & calisthenics",
+    home: "à la maison",
+    homeLong: "Maison & peu de matériel",
     gym: "musculation en salle",
     week: "Semaine",
     ofProgram: "% du programme",
@@ -38,6 +41,8 @@ const COPY = {
     title: "Workouts",
     program: "Program",
     outdoor: "outdoor & calisthenics",
+    home: "at home",
+    homeLong: "Home & little equipment",
     gym: "gym strength training",
     week: "Week",
     ofProgram: "% of the program",
@@ -509,7 +514,8 @@ export default async function WorkoutsPage() {
   const weekInPhase = ((currentWeek - 1) % 3) + 1;
 
   const planType = user.user_metadata?.plan_type || 'salle';
-  const isExterieur = planType === 'exterieur' || planType === 'outdoor';
+  const isMaison = planType === 'maison';
+  const isExterieur = planType === 'exterieur' || planType === 'outdoor' || isMaison;
   const currentProg = lang === 'en' ? (isExterieur ? programmeExtEn[phase] : programmeEn[phase]) : (isExterieur ? programmeExt[phase] : programme[phase]);
   const progressPct = Math.round((currentWeek / 12) * 100);
 
@@ -541,10 +547,10 @@ export default async function WorkoutsPage() {
         <div style={{ marginBottom: '2rem' }}>
           <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD, marginBottom: '0.5rem' }}>{c.eyebrow}</div>
           <h1 style={{ fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '0.25rem' }}>{c.title}</h1>
-          <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{c.program} {isExterieur ? c.outdoor : c.gym} — {c.week} {currentWeek}/12</p>
+          <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{c.program} {isMaison ? c.home : isExterieur ? c.outdoor : c.gym} — {c.week} {currentWeek}/12</p>
         </div>
 
-        <WorkoutSelector initialPlanType={(planType === 'exterieur' || planType === 'outdoor') ? 'exterieur' : 'salle'} initialLevel={(level === 'intermediaire' || level === 'avance') ? level : 'debutant'} />
+        <WorkoutSelector initialPlanType={isMaison ? 'maison' : isExterieur ? 'exterieur' : 'salle'} initialLevel={(level === 'intermediaire' || level === 'avance') ? level : 'debutant'} />
 
         <div style={{ backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '14px', padding: '1.25rem 1.5rem', marginBottom: '2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
@@ -564,7 +570,7 @@ export default async function WorkoutsPage() {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Target style={{ width: '14px', height: '14px', color: GOLD }} />
-              <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.78)' }}>{isExterieur ? c.outdoorLong : c.gymLong}</span>
+              <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.78)' }}>{isMaison ? c.homeLong : isExterieur ? c.outdoorLong : c.gymLong}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Crown style={{ width: '14px', height: '14px', color: GOLD }} />
@@ -573,58 +579,7 @@ export default async function WorkoutsPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {currentProg.seances.map((seance, idx) => (
-            <div key={idx} style={{ backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '14px', overflow: 'hidden' }}>
-              <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'linear-gradient(135deg, rgba(200,146,42,0.06) 0%, transparent 100%)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div style={{ width: '32px', height: '32px', background: 'linear-gradient(135deg, ' + GOLD + ', ' + GOLD_LIGHT + ')', borderRadius: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Dumbbell style={{ width: '15px', height: '15px', color: '#0a0a0a' }} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(200,146,42,0.7)', marginBottom: '2px' }}>{seance.jour}</div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700 }}>{seance.nom}</div>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Play style={{ width: '14px', height: '14px', color: GOLD }} />
-                  <span style={{ fontSize: '0.75rem', color: GOLD, fontWeight: 600 }}>{seance.exercices.length} {c.exercises}</span>
-                </div>
-              </div>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <th style={{ padding: '0.6rem 1.5rem', textAlign: 'left', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)' }}>{c.exercise}</th>
-                    <th style={{ padding: '0.6rem 1rem', textAlign: 'center', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)' }}>{c.setsReps}</th>
-                    <th style={{ padding: '0.6rem 1rem', textAlign: 'center', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)' }}>{c.rest}</th>
-                    <th style={{ padding: '0.6rem 1.5rem', textAlign: 'left', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.60)' }}>{c.note}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {seance.exercices.map((ex, exIdx) => (
-                    <tr key={exIdx} style={{ borderBottom: exIdx < seance.exercices.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
-                      <td style={{ padding: '0.8rem 1.5rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                          <CheckCircle style={{ width: '14px', height: '14px', color: 'rgba(200,146,42,0.4)', flexShrink: 0 }} />
-                          <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>{ex.nom}</span>
-                        </div>
-                      </td>
-                      <td style={{ padding: '0.8rem 1rem', textAlign: 'center' }}>
-                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: GOLD, fontFamily: 'monospace' }}>{ex.series}</span>
-                      </td>
-                      <td style={{ padding: '0.8rem 1rem', textAlign: 'center' }}>
-                        <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', fontFamily: 'monospace' }}>{ex.repos}</span>
-                      </td>
-                      <td style={{ padding: '0.8rem 1.5rem' }}>
-                        {ex.note && <span style={{ fontSize: '0.72rem', color: 'rgba(200,146,42,0.6)', fontStyle: 'italic' }}>{ex.note}</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
-        </div>
+        <AiWorkoutPlan planKey={`${planType}|${level}`} fallbackPlan={{ titre: currentProg.titre, seances: currentProg.seances }} />
 
         {currentWeek < 12 && (
           <div style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem 1.5rem', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px' }}>
