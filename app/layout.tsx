@@ -3,6 +3,7 @@ import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
 import { PHProvider } from './providers';
 import { CookieBanner } from '@/components/CookieBanner';
+import { InstallAppButton } from '@/components/InstallAppButton';
 import { LanguageProvider } from '@/lib/i18n';
 
 const SITE_URL = 'https://regenx-phi.vercel.app';
@@ -42,7 +43,7 @@ languages: {
 icons: {
 icon: '/logo RengenX.webp',
 shortcut: '/logo RengenX.webp',
-apple: '/logo RengenX.webp',
+apple: '/icons/180',
 },
 openGraph: {
 type: 'website',
@@ -105,6 +106,7 @@ dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
 <LanguageProvider>
 {children}
 <CookieBanner />
+<InstallAppButton />
 </LanguageProvider>
 </PHProvider>
 <script
