@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     const planType = body.planType;
     const level = body.level;
 
-  const validPlanTypes = ['salle', 'exterieur'];
+  const validPlanTypes = ['salle', 'exterieur', 'maison'];
     const validLevels = ['debutant', 'intermediaire', 'avance'];
 
   const data: Record<string, string> = {};
