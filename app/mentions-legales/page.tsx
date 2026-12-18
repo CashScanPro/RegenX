@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getServerLang } from '@/lib/i18n-server';
 
 export const metadata: Metadata = {
   title: 'Mentions Légales | RegenX',
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function MentionsLegalesPage() {
+  if (getServerLang() === 'en') return <LegalNoticeEn />;
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
       <header className="border-b border-gray-800 bg-gray-950">
@@ -140,6 +142,138 @@ export default function MentionsLegalesPage() {
 
         <p className="text-gray-500 text-sm text-center mt-12">
           © {new Date().getFullYear()} RegenX — Tous droits réservés
+        </p>
+      </main>
+    </div>
+  );
+}
+
+function LegalNoticeEn() {
+  return (
+    <div className="min-h-screen bg-gray-950 text-gray-100">
+      <header className="border-b border-gray-800 bg-gray-950">
+        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="text-green-400 font-bold text-xl">RegenX</span>
+          </Link>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-6 py-12">
+        <h1 className="text-3xl font-bold text-white mb-2">Legal Notice</h1>
+        <p className="text-gray-400 text-sm mb-10">In accordance with French Law No. 2004-575 of 21 June 2004 (LCEN)</p>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">1. Site publisher</h2>
+          <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
+            <p><span className="text-gray-400">Trade name:</span> <strong className="text-white">RegenX</strong></p>
+            <p><span className="text-gray-400">Legal status:</span> Sole trader (French auto-entrepreneur)</p>
+            <p><span className="text-gray-400">Registered office:</span> 10 Avenue du Maréchal Foch, 06190 Roquebrune-Cap-Martin, France</p>
+            <p><span className="text-gray-400">SIRET:</span> 848 732 137 00015</p>
+            <p><span className="text-gray-400">Publication director:</span> The owner of the sole proprietorship RegenX</p>
+            <p><span className="text-gray-400">Contact:</span>{' '}
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">2. Hosting provider</h2>
+          <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
+            <p><span className="text-gray-400">Company:</span> <strong className="text-white">Vercel Inc.</strong></p>
+            <p><span className="text-gray-400">Address:</span> 440 N Barranca Ave #4133, Covina, CA 91723, United States</p>
+            <p><span className="text-gray-400">Website:</span>{' '}
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">vercel.com</a>
+            </p>
+            <p className="text-gray-400 text-sm mt-2">
+              User data is stored on Supabase (AWS EU-West-3 infrastructure — Paris), ensuring data residency in Europe in accordance with the GDPR.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">3. Intellectual property</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              All content on this site (texts, images, interfaces, source code, logo, RegenX brand) is the exclusive property of the publisher or its rights holders, and is protected by French and international intellectual property laws.
+            </p>
+            <p>
+              Any reproduction, representation, modification, publication or adaptation, in whole or in part, is strictly prohibited without the publisher&apos;s prior written consent.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">4. Personal data (GDPR)</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              RegenX collects and processes personal data to provide its AI fitness coaching services. This processing is carried out in accordance with the General Data Protection Regulation (GDPR — EU 2016/679).
+            </p>
+            <p>
+              You have the right to access, rectify, erase, port and object to the processing of your data. To exercise these rights:{' '}
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
+            </p>
+            <p>
+              For more information, see our{' '}
+              <Link href="/privacy" className="text-green-400 hover:underline">Privacy Policy</Link>
+              {' '}and our{' '}
+              <Link href="/gdpr" className="text-green-400 hover:underline">GDPR Rights</Link> page.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">5. Cookies</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              This site uses technical cookies required for it to work (authentication, session) and analytics cookies (PostHog) that require your prior consent.
+            </p>
+            <p>
+              You can accept or decline analytics cookies through the consent banner shown on your first visit. Your choice is remembered for future visits.
+            </p>
+            <p>
+              In line with the recommendations of the CNIL (French data protection authority), no analytics data is collected without your explicit consent.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">6. Limitation of liability</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              The information on this site is provided for guidance only. RegenX strives to ensure that the information published is accurate and up to date, but cannot guarantee that it is complete or error-free.
+            </p>
+            <p>
+              Training programs generated by the RegenX AI are provided for guidance only and do not replace the advice of a health professional or certified coach. Consult a doctor before starting any physical exercise program.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">7. Governing law</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300">
+            <p>
+              This legal notice is governed by French law. In the event of a dispute, the competent courts shall be those with jurisdiction over Roquebrune-Cap-Martin (Alpes-Maritimes, France), unless otherwise required by law.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">8. Contact</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-2">
+            <p>For any question about this legal notice:</p>
+            <p>
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline font-medium">jlshop06190@gmail.com</a>
+            </p>
+            <p>
+              Or via the{' '}
+              <Link href="/contact" className="text-green-400 hover:underline">contact form</Link>.
+            </p>
+          </div>
+        </section>
+
+        <p className="text-gray-500 text-sm text-center mt-12">
+          © {new Date().getFullYear()} RegenX — All rights reserved
         </p>
       </main>
     </div>
