@@ -2,8 +2,36 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Download, Trash2, AlertTriangle } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    file: "regenx-mes-donnees.json",
+    confirm: "Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.",
+    title: "Mes droits RGPD",
+    sub: "Gérez vos données personnelles",
+    export: "Exporter mes données",
+    done: "Téléchargé !",
+    dl: "Télécharger",
+    delete: "Supprimer mon compte",
+    deleting: "Suppression...",
+  },
+  en: {
+    file: "regenx-my-data.json",
+    confirm: "Are you sure you want to permanently delete your account? This action cannot be undone.",
+    title: "My GDPR rights",
+    sub: "Manage your personal data",
+    export: "Export my data",
+    done: "Downloaded!",
+    dl: "Download",
+    delete: "Delete my account",
+    deleting: "Deleting...",
+  },
+};
 
 export default function GDPRPage() {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
   const [deleting, setDeleting] = useState(false);
   const [exported, setExported] = useState(false);
 
@@ -13,13 +41,13 @@ export default function GDPRPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'regenx-mes-donnees.json';
+    a.download = c.file;
     a.click();
     setExported(true);
   };
 
   const handleDelete = async () => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.')) return;
+    if (!confirm(c.confirm)) return;
     setDeleting(true);
     await fetch('/api/gdpr', { method: 'DELETE' });
     window.location.href = '/';
@@ -31,25 +59,25 @@ export default function GDPRPage() {
         <Link href="/dashboard" className="text-green-400 hover:text-green-300 mb-8 inline-block">
           Dashboard
         </Link>
-        <h1 className="text-4xl font-bold mb-4">Mes droits RGPD</h1>
-        <p className="text-gray-400 mb-10">Gérez vos données personnelles</p>
+        <h1 className="text-4xl font-bold mb-4">{c.title}</h1>
+        <p className="text-gray-400 mb-10">{c.sub}</p>
         <div className="space-y-6">
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-3">
               <Download className="w-6 h-6 text-green-400" />
-              <h2 className="font-semibold text-lg">Exporter mes données</h2>
+              <h2 className="font-semibold text-lg">{c.export}</h2>
             </div>
             <button onClick={handleExport} className="bg-green-500 text-white px-6 py-2.5 rounded-lg">
-              {exported ? 'Téléchargé !' : 'Télécharger'}
+              {exported ? c.done : c.dl}
             </button>
           </div>
           <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-3">
               <Trash2 className="w-6 h-6 text-red-400" />
-              <h2 className="font-semibold text-lg text-red-400">Supprimer mon compte</h2>
+              <h2 className="font-semibold text-lg text-red-400">{c.delete}</h2>
             </div>
             <button onClick={handleDelete} disabled={deleting} className="bg-red-500 text-white px-6 py-2.5 rounded-lg">
-              {deleting ? 'Suppression...' : 'Supprimer mon compte'}
+              {deleting ? c.deleting : c.delete}
             </button>
           </div>
         </div>
