@@ -4,6 +4,32 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Check } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    err: "Une erreur est survenue.",
+    edit: "Modifier mon profil",
+    first: "Prénom",
+    firstPh: "Votre prénom",
+    last: "Nom",
+    lastPh: "Votre nom",
+    saving: "Enregistrement…",
+    save: "Enregistrer",
+    done: "Profil mis à jour.",
+  },
+  en: {
+    err: "Something went wrong.",
+    edit: "Edit my profile",
+    first: "First name",
+    firstPh: "Your first name",
+    last: "Last name",
+    lastPh: "Your last name",
+    saving: "Saving…",
+    save: "Save",
+    done: "Profile updated.",
+  },
+};
 
 const GOLD = '#C8922A';
 const SERIF = 'var(--font-playfair), Georgia, serif';
@@ -14,6 +40,8 @@ type ProfileFormProps = {
 };
 
 export function ProfileForm({ initialFirstName, initialLastName }: ProfileFormProps) {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
   const router = useRouter();
   const [firstName, setFirstName] = useState(initialFirstName);
   const [lastName, setLastName] = useState(initialLastName);
@@ -35,7 +63,7 @@ export function ProfileForm({ initialFirstName, initialLastName }: ProfileFormPr
 
     if (error) {
       setStatus('error');
-      setErrorMsg(error.message || 'Une erreur est survenue.');
+      setErrorMsg(error.message || c.err);
       return;
     }
 
@@ -67,28 +95,28 @@ export function ProfileForm({ initialFirstName, initialLastName }: ProfileFormPr
 
   return (
     <form onSubmit={handleSubmit} style={{ marginTop: '2rem', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1.75rem' }}>
-      <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)', marginBottom: '1.5rem' }}>Modifier mon profil</div>
+      <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)', marginBottom: '1.5rem' }}>{c.edit}</div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
         <div>
-          <label htmlFor="firstName" style={labelStyle}>Prénom</label>
+          <label htmlFor="firstName" style={labelStyle}>{c.first}</label>
           <input
             id="firstName"
             type="text"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            placeholder="Votre prénom"
+            placeholder={c.firstPh}
             style={inputStyle}
           />
         </div>
         <div>
-          <label htmlFor="lastName" style={labelStyle}>Nom</label>
+          <label htmlFor="lastName" style={labelStyle}>{c.last}</label>
           <input
             id="lastName"
             type="text"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
-            placeholder="Votre nom"
+            placeholder={c.lastPh}
             style={inputStyle}
           />
         </div>
@@ -100,13 +128,13 @@ export function ProfileForm({ initialFirstName, initialLastName }: ProfileFormPr
         disabled={status === 'saving'}
         style={{ cursor: status === 'saving' ? 'wait' : 'pointer', opacity: status === 'saving' ? 0.7 : 1 }}
       >
-        {status === 'saving' ? 'Enregistrement…' : 'Enregistrer'}
+        {status === 'saving' ? c.saving : c.save}
       </button>
 
       {status === 'success' && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1rem', fontSize: '0.82rem', color: '#4ade80', fontWeight: 400 }}>
           <Check style={{ width: '15px', height: '15px' }} strokeWidth={2} />
-          Profil mis à jour.
+          {c.done}
         </div>
       )}
 
