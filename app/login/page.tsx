@@ -4,8 +4,48 @@ import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff, ArrowRight, Crown, Dumbbell, LineChart, ShieldCheck } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    eyebrow: 'Espace membre',
+    title: 'Connexion',
+    password: 'Mot de passe',
+    forgot: 'Oublié ?',
+    hidePw: 'Masquer le mot de passe',
+    showPw: 'Afficher le mot de passe',
+    loading: 'Connexion…',
+    submit: 'Se connecter',
+    notMember: 'Pas encore membre ?',
+    createAccount: 'Créer un compte',
+    f1a: 'Coaching IA', f1b: '100% personnalisé',
+    f2a: 'Programmes', f2b: 'sur-mesure',
+    f3a: 'Suivi & analyses', f3b: 'en temps réel',
+    f4a: 'Sécurisé &', f4b: 'confidentiel',
+    emailPh: 'votre@email.com',
+  },
+  en: {
+    eyebrow: 'Member area',
+    title: 'Log in',
+    password: 'Password',
+    forgot: 'Forgot?',
+    hidePw: 'Hide password',
+    showPw: 'Show password',
+    loading: 'Logging in…',
+    submit: 'Log in',
+    notMember: 'Not a member yet?',
+    createAccount: 'Create an account',
+    f1a: 'AI coaching', f1b: '100% personalized',
+    f2a: 'Custom', f2b: 'programs',
+    f3a: 'Real-time tracking', f3b: '& analytics',
+    f4a: 'Secure &', f4b: 'confidential',
+    emailPh: 'your@email.com',
+  },
+};
 
 export default function LoginPage() {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
   const supabase = createClient();
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -50,9 +90,9 @@ export default function LoginPage() {
           boxShadow: '0 30px 80px rgba(0,0,0,0.55)',
         }}
       >
-        <p className="rx-eyebrow" style={{ marginBottom: '0.6rem' }}>Espace membre</p>
+        <p className="rx-eyebrow" style={{ marginBottom: '0.6rem' }}>{c.eyebrow}</p>
         <h1 className="font-display" style={{ fontSize: '2.4rem', color: 'var(--txt)', marginBottom: '1.8rem' }}>
-          Connexion
+          {c.title}
         </h1>
 
         {error && (
@@ -68,14 +108,14 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="votre@email.com"
+            placeholder={c.emailPh}
             className="rx-input"
             style={{ width: '100%', marginBottom: '1.3rem' }}
           />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-            <label className="rx-eyebrow" style={{ fontSize: '0.65rem' }}>Mot de passe</label>
-            <Link href="/forgot-password" style={{ color: 'var(--gold)', fontSize: '0.78rem', textTransform: 'none', letterSpacing: 'normal' }}>Oublié ?</Link>
+            <label className="rx-eyebrow" style={{ fontSize: '0.65rem' }}>{c.password}</label>
+            <Link href="/forgot-password" style={{ color: 'var(--gold)', fontSize: '0.78rem', textTransform: 'none', letterSpacing: 'normal' }}>{c.forgot}</Link>
           </div>
           <div style={{ position: 'relative', marginBottom: '1.8rem' }}>
             <input
@@ -90,7 +130,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+              aria-label={showPassword ? c.hidePw : c.showPw}
               style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--txt-muted)' }}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -99,13 +139,13 @@ export default function LoginPage() {
 
           <button type="submit" disabled={loading} className="rx-btn" style={{ width: '100%' }}>
             <ArrowRight size={18} />
-            {loading ? 'Connexion…' : 'Se connecter'}
+            {loading ? c.loading : c.submit}
           </button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '1.6rem', color: 'var(--txt-muted)', fontSize: '0.88rem' }}>
-          Pas encore membre ?{' '}
-          <Link href="/register" style={{ color: 'var(--gold)', fontWeight: 500 }}>Créer un compte</Link>
+          {c.notMember}{' '}
+          <Link href="/register" style={{ color: 'var(--gold)', fontWeight: 500 }}>{c.createAccount}</Link>
         </p>
 
         <div className="rx-rule" style={{ margin: '1.8rem 0 1.4rem' }} />
@@ -113,19 +153,19 @@ export default function LoginPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.3rem', textAlign: 'center' }}>
           <div>
             <Crown size={18} style={{ color: 'var(--gold)', margin: '0 auto 0.5rem' }} />
-            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>Coaching IA<br/>100% personnalisé</p>
+            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>{c.f1a}<br/>{c.f1b}</p>
           </div>
           <div>
             <Dumbbell size={18} style={{ color: 'var(--gold)', margin: '0 auto 0.5rem' }} />
-            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>Programmes<br/>sur-mesure</p>
+            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>{c.f2a}<br/>{c.f2b}</p>
           </div>
           <div>
             <LineChart size={18} style={{ color: 'var(--gold)', margin: '0 auto 0.5rem' }} />
-            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>Suivi &amp; analyses<br/>en temps réel</p>
+            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>{c.f3a}<br/>{c.f3b}</p>
           </div>
           <div>
             <ShieldCheck size={18} style={{ color: 'var(--gold)', margin: '0 auto 0.5rem' }} />
-            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>Sécurisé &amp;<br/>confidentiel</p>
+            <p style={{ fontSize: '0.52rem', letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--txt-muted)', lineHeight: 1.4 }}>{c.f4a}<br/>{c.f4b}</p>
           </div>
         </div>
       </div>
