@@ -11,6 +11,7 @@ const COPY = {
     greeting: "Salut ! Je suis ton coach RegenX IA. Pose-moi tes questions sur le sport, la nutrition ou la récupération.",
     subReq: "Abonnement requis.",
     serverErr: "Erreur serveur.",
+    soon: "Coach IA bientôt disponible.",
     logoAlt: "RegenX — Retour à l’accueil",
     title: "Coach IA RegenX",
     online: "En ligne",
@@ -22,6 +23,7 @@ const COPY = {
     greeting: "Hi! I'm your RegenX AI coach. Ask me anything about training, nutrition or recovery.",
     subReq: "Subscription required.",
     serverErr: "Server error.",
+    soon: "AI Coach coming soon.",
     logoAlt: "RegenX — Back to home",
     title: "RegenX AI Coach",
     online: "Online",
@@ -66,6 +68,7 @@ setInput(''); setLoading(true);
 try {
 const res = await fetch('/api/ai/coach', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: next }) });
 if (res.status === 402) { setError(c.subReq); setMessages(next); setLoading(false); return; }
+      if (res.status === 503) { setError(c.soon); setMessages(next); setLoading(false); return; }
 if (!res.ok || !res.body) { setError(c.serverErr); setLoading(false); return; }
 const reader = res.body.getReader(); const decoder = new TextDecoder(); let acc = '';
 while (true) { const { done, value } = await reader.read(); if (done) break; acc += decoder.decode(value,{stream:true}); setMessages(m=>{const c=[...m];c[c.length-1]={role:'assistant',content:acc};return c;}); }
@@ -121,7 +124,7 @@ return (
 ))}
 {error && (
 <div style={{ padding: '1rem', borderRadius: '10px', fontSize: '0.85rem', color: '#f87171', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' }}>
-<span>{error}</span><Link href="/pricing" style={{ color: GOLD, fontWeight: 600, fontSize: '0.78rem' }}>{c.sub}</Link>
+<span>{error}</span>{error === c.subReq && <Link href="/pricing" style={{ color: GOLD, fontWeight: 600, fontSize: '0.78rem' }}>{c.sub}</Link>}
 </div>
 )}
 <div ref={endRef} />
