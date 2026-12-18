@@ -6,6 +6,108 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Mail, MessageSquare, Shield, Clock } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    sendErr: "Erreur lors de l'envoi",
+    unexpected: "Erreur inattendue. Réessayez.",
+    sentTitle: "Message envoyé !",
+    sentDesc: "Nous vous répondrons sous 24h (jours ouvrés). Un email de confirmation vous a été envoyé.",
+    backHome: "← Retour à l'accueil",
+    dashboard: "Tableau de bord",
+    title: "Contactez-nous",
+    sub: "Notre équipe est là pour vous aider.",
+    respTime: "Temps de réponse",
+    respA: "Réponse sous",
+    respB: "en jours ouvrés (lun-ven, 9h-18h CET)",
+    direct: "Email direct",
+    support: "Support",
+    dpo: "DPO / RGPD",
+    press: "Presse",
+    dataTitle: "Données & RGPD",
+    dataDesc: "Pour exercer vos droits (accès, suppression, portabilité), rendez-vous sur",
+    gdprLink: "la page RGPD",
+    links: "Liens utiles",
+    legal: "Mentions légales",
+    privacy: "Politique de confidentialité",
+    terms: "CGU",
+    formTitle: "Envoyer un message",
+    name: "Nom complet",
+    namePh: "Marie Dupont",
+    email: "Adresse email",
+    emailPh: "toi@exemple.com",
+    subject: "Sujet",
+    subjectPh: "Sélectionnez un sujet...",
+    message: "Message",
+    messagePh: "Décrivez votre demande en détail...",
+    consentA: "J'accepte que RegenX traite mes données pour répondre à ma demande, conformément à la",
+    consentLink: "politique de confidentialité",
+    consentB: "(Obligatoire — RGPD)",
+    sending: "Envoi en cours...",
+    send: "Envoyer le message",
+    errName: "Nom trop court",
+    errEmail: "Email invalide",
+    errSubject: "Choisissez un sujet",
+    errMsgShort: "Message trop court (20 caractères minimum)",
+    errMsgLong: "Message trop long",
+    errGdpr: "Consentement requis",
+    sSupport: "🛠️ Support technique",
+    sBilling: "💳 Facturation / abonnement",
+    sPrivacy: "🔒 Protection des données (RGPD)",
+    sPartner: "🤝 Partenariat / presse",
+    sOther: "💬 Autre",
+  },
+  en: {
+    sendErr: "Error while sending",
+    unexpected: "Unexpected error. Please try again.",
+    sentTitle: "Message sent!",
+    sentDesc: "We will reply within 24 hours (business days). A confirmation email has been sent to you.",
+    backHome: "← Back to home",
+    dashboard: "Dashboard",
+    title: "Contact us",
+    sub: "Our team is here to help.",
+    respTime: "Response time",
+    respA: "Reply within",
+    respB: "on business days (Mon–Fri, 9am–6pm CET)",
+    direct: "Direct email",
+    support: "Support",
+    dpo: "DPO / GDPR",
+    press: "Press",
+    dataTitle: "Data & GDPR",
+    dataDesc: "To exercise your rights (access, deletion, portability), go to",
+    gdprLink: "the GDPR page",
+    links: "Useful links",
+    legal: "Legal notice",
+    privacy: "Privacy policy",
+    terms: "Terms of use",
+    formTitle: "Send a message",
+    name: "Full name",
+    namePh: "Jane Smith",
+    email: "Email address",
+    emailPh: "you@example.com",
+    subject: "Subject",
+    subjectPh: "Select a subject...",
+    message: "Message",
+    messagePh: "Describe your request in detail...",
+    consentA: "I agree that RegenX may process my data to answer my request, in accordance with the",
+    consentLink: "privacy policy",
+    consentB: "(Required — GDPR)",
+    sending: "Sending...",
+    send: "Send message",
+    errName: "Name too short",
+    errEmail: "Invalid email",
+    errSubject: "Choose a subject",
+    errMsgShort: "Message too short (20 characters minimum)",
+    errMsgLong: "Message too long",
+    errGdpr: "Consent required",
+    sSupport: "🛠️ Technical support",
+    sBilling: "💳 Billing / subscription",
+    sPrivacy: "🔒 Data protection (GDPR)",
+    sPartner: "🤝 Partnership / press",
+    sOther: "💬 Other",
+  },
+};
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Nom trop court'),
@@ -19,15 +121,14 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
-const SUBJECTS = [
-  { value: 'support', label: '🛠️ Support technique' },
-  { value: 'billing', label: '💳 Facturation / abonnement' },
-  { value: 'privacy', label: '🔒 Protection des données (RGPD)' },
-  { value: 'partnership', label: '🤝 Partenariat / presse' },
-  { value: 'other', label: '💬 Autre' },
-];
+const SUBJECT_VALUES = ['support', 'billing', 'privacy', 'partnership', 'other'] as const;
 
 export default function ContactPage() {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
+  const errMap: Record<string, string> = { 'Nom trop court': c.errName, 'Email invalide': c.errEmail, 'Choisissez un sujet': c.errSubject, 'Message trop court (20 caractères minimum)': c.errMsgShort, 'Message trop long': c.errMsgLong, 'Consentement requis': c.errGdpr };
+  const tr = (m?: string) => (m ? errMap[m] ?? m : m);
+  const SUBJECTS = SUBJECT_VALUES.map((value, i) => ({ value, label: [c.sSupport, c.sBilling, c.sPrivacy, c.sPartner, c.sOther][i] }));
   const [sent, setSent] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -49,11 +150,11 @@ export default function ContactPage() {
       });
       if (!res.ok) {
         const json = await res.json().catch(() => ({}));
-        throw new Error(json?.error || 'Erreur lors de l\'envoi');
+        throw new Error(json?.error || c.sendErr);
       }
       setSent(true);
     } catch (err) {
-      setServerError(err instanceof Error ? err.message : 'Erreur inattendue. Réessayez.');
+      setServerError(err instanceof Error ? err.message : c.unexpected);
     }
   };
 
@@ -64,12 +165,12 @@ export default function ContactPage() {
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <span className="text-3xl">✅</span>
           </div>
-          <h1 className="text-2xl font-bold text-white mb-3">Message envoyé !</h1>
+          <h1 className="text-2xl font-bold text-white mb-3">{c.sentTitle}</h1>
           <p className="text-gray-400 mb-8">
-            Nous vous répondrons sous 24h (jours ouvrés). Un email de confirmation vous a été envoyé.
+            {c.sentDesc}
           </p>
           <Link href="/" className="text-green-400 hover:underline">
-            ← Retour à l&apos;accueil
+            {c.backHome}
           </Link>
         </div>
       </div>
@@ -86,15 +187,15 @@ export default function ContactPage() {
             RegenX
           </Link>
           <Link href="/dashboard" className="text-gray-400 hover:text-white text-sm transition-colors">
-            Tableau de bord
+            {c.dashboard}
           </Link>
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-white mb-3">Contactez-nous</h1>
-          <p className="text-gray-400 text-lg">Notre équipe est là pour vous aider.</p>
+          <h1 className="text-4xl font-bold text-white mb-3">{c.title}</h1>
+          <p className="text-gray-400 text-lg">{c.sub}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -105,10 +206,10 @@ export default function ContactPage() {
                 <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Clock className="w-5 h-5 text-green-400" />
                 </div>
-                <h3 className="font-semibold text-white">Temps de réponse</h3>
+                <h3 className="font-semibold text-white">{c.respTime}</h3>
               </div>
               <p className="text-gray-400 text-sm">
-                Réponse sous <strong className="text-white">24h</strong> en jours ouvrés (lun-ven, 9h-18h CET)
+                {c.respA} <strong className="text-white">24h</strong> {c.respB}
               </p>
             </div>
 
@@ -117,12 +218,12 @@ export default function ContactPage() {
                 <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Mail className="w-5 h-5 text-green-400" />
                 </div>
-                <h3 className="font-semibold text-white">Email direct</h3>
+                <h3 className="font-semibold text-white">{c.direct}</h3>
               </div>
               <div className="space-y-1 text-sm">
-                <p className="text-gray-400">Support : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
-                <p className="text-gray-400">DPO / RGPD : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
-                <p className="text-gray-400">Presse : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
+                <p className="text-gray-400">{c.support} : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
+                <p className="text-gray-400">{c.dpo} : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
+                <p className="text-gray-400">{c.press} : <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a></p>
               </div>
             </div>
 
@@ -131,11 +232,11 @@ export default function ContactPage() {
                 <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Shield className="w-5 h-5 text-green-400" />
                 </div>
-                <h3 className="font-semibold text-white">Données & RGPD</h3>
+                <h3 className="font-semibold text-white">{c.dataTitle}</h3>
               </div>
               <p className="text-gray-400 text-sm">
-                Pour exercer vos droits (accès, suppression, portabilité), rendez-vous sur{' '}
-                <Link href="/gdpr" className="text-green-400 hover:underline">la page RGPD</Link>.
+                {c.dataDesc}{' '}
+                <Link href="/gdpr" className="text-green-400 hover:underline">{c.gdprLink}</Link>.
               </p>
             </div>
 
@@ -144,12 +245,12 @@ export default function ContactPage() {
                 <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <MessageSquare className="w-5 h-5 text-green-400" />
                 </div>
-                <h3 className="font-semibold text-white">Liens utiles</h3>
+                <h3 className="font-semibold text-white">{c.links}</h3>
               </div>
               <div className="space-y-1 text-sm">
-                <Link href="/mentions-legales" className="block text-gray-400 hover:text-green-400 transition-colors">Mentions légales</Link>
-                <Link href="/privacy" className="block text-gray-400 hover:text-green-400 transition-colors">Politique de confidentialité</Link>
-                <Link href="/terms" className="block text-gray-400 hover:text-green-400 transition-colors">CGU</Link>
+                <Link href="/mentions-legales" className="block text-gray-400 hover:text-green-400 transition-colors">{c.legal}</Link>
+                <Link href="/privacy" className="block text-gray-400 hover:text-green-400 transition-colors">{c.privacy}</Link>
+                <Link href="/terms" className="block text-gray-400 hover:text-green-400 transition-colors">{c.terms}</Link>
               </div>
             </div>
           </div>
@@ -157,7 +258,7 @@ export default function ContactPage() {
           {/* Contact form */}
           <div className="lg:col-span-2">
             <div className="bg-gray-900 rounded-2xl p-8">
-              <h2 className="text-xl font-bold text-white mb-6">Envoyer un message</h2>
+              <h2 className="text-xl font-bold text-white mb-6">{c.formTitle}</h2>
 
               {serverError && (
                 <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
@@ -168,50 +269,50 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Nom complet</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">{c.name}</label>
                     <input
                       {...register('name')}
                       type="text"
-                      placeholder="Marie Dupont"
+                      placeholder={c.namePh}
                       className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 transition-colors"
                     />
-                    {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name.message}</p>}
+                    {errors.name && <p className="text-red-400 text-xs mt-1">{tr(errors.name.message)}</p>}
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Adresse email</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-2">{c.email}</label>
                     <input
                       {...register('email')}
                       type="email"
-                      placeholder="toi@exemple.com"
+                      placeholder={c.emailPh}
                       className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 transition-colors"
                     />
-                    {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
+                    {errors.email && <p className="text-red-400 text-xs mt-1">{tr(errors.email.message)}</p>}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Sujet</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{c.subject}</label>
                   <select
                     {...register('subject')}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500 transition-colors"
                   >
-                    <option value="">Sélectionnez un sujet...</option>
+                    <option value="">{c.subjectPh}</option>
                     {SUBJECTS.map((s) => (
                       <option key={s.value} value={s.value}>{s.label}</option>
                     ))}
                   </select>
-                  {errors.subject && <p className="text-red-400 text-xs mt-1">{errors.subject.message}</p>}
+                  {errors.subject && <p className="text-red-400 text-xs mt-1">{tr(errors.subject.message)}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{c.message}</label>
                   <textarea
                     {...register('message')}
                     rows={6}
-                    placeholder="Décrivez votre demande en détail..."
+                    placeholder={c.messagePh}
                     className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 transition-colors resize-none"
                   />
-                  {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
+                  {errors.message && <p className="text-red-400 text-xs mt-1">{tr(errors.message.message)}</p>}
                 </div>
 
                 <div>
@@ -222,12 +323,12 @@ export default function ContactPage() {
                       className="mt-1 w-4 h-4 rounded border-gray-600 text-green-500 focus:ring-green-500"
                     />
                     <span className="text-sm text-gray-400">
-                      J&apos;accepte que RegenX traite mes données pour répondre à ma demande, conformément à la{' '}
-                      <Link href="/privacy" className="text-green-400 hover:underline">politique de confidentialité</Link>.
-                      {' '}(Obligatoire — RGPD)
+                      {c.consentA}{' '}
+                      <Link href="/privacy" className="text-green-400 hover:underline">{c.consentLink}</Link>.
+                      {' '}{c.consentB}
                     </span>
                   </label>
-                  {errors.gdpr && <p className="text-red-400 text-xs mt-1">{errors.gdpr.message}</p>}
+                  {errors.gdpr && <p className="text-red-400 text-xs mt-1">{tr(errors.gdpr.message)}</p>}
                 </div>
 
                 <button
@@ -235,7 +336,7 @@ export default function ContactPage() {
                   disabled={isSubmitting}
                   className="w-full bg-green-500 hover:bg-green-400 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition-colors"
                 >
-                  {isSubmitting ? 'Envoi en cours...' : 'Envoyer le message'}
+                  {isSubmitting ? c.sending : c.send}
                 </button>
               </form>
             </div>
