@@ -4,6 +4,52 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Shield, FileText, ChevronRight, Check, ClipboardList } from 'lucide-react';
 import { ProfileForm } from '@/components/ProfileForm';
+import { getServerLang } from '@/lib/i18n-server';
+
+const COPY = {
+  fr: {
+    nav: {"/dashboard": "Vue d’ensemble", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Entraînements", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progression", "/account": "Mon compte", "/dashboard/onboarding": "Mon profil"},
+    athlete: "Athlète",
+    locale: "fr-FR",
+    logoAlt: "RegenX — Retour à l’accueil",
+    logout: "Déconnexion",
+    eyebrow: "★ Espace Membre",
+    title: "Mon compte",
+    profile: "Profil",
+    since: "Membre depuis",
+    status: "Statut",
+    active: "Actif",
+    subscription: "Abonnement",
+    premiumDesc: "Accès illimité — Coach IA 24h/24",
+    features: ["Coach IA illimitée", "Programmes personnalisés", "Plans nutritionnels", "Suivi avancé", "Support prioritaire"],
+    manage: "Gérer l’abonnement",
+    data: "Données & confidentialité",
+    legal: "Mentions légales",
+    privacy: "Politique de confidentialité",
+    terms: "CGU",
+  },
+  en: {
+    nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account", "/dashboard/onboarding": "My profile"},
+    athlete: "Athlete",
+    locale: "en-GB",
+    logoAlt: "RegenX — Back to home",
+    logout: "Log out",
+    eyebrow: "★ Member area",
+    title: "My account",
+    profile: "Profile",
+    since: "Member since",
+    status: "Status",
+    active: "Active",
+    subscription: "Subscription",
+    premiumDesc: "Unlimited access — 24/7 AI Coach",
+    features: ["Unlimited AI Coach", "Personalized programs", "Nutrition plans", "Advanced tracking", "Priority support"],
+    manage: "Manage subscription",
+    data: "Data & privacy",
+    legal: "Legal notice",
+    privacy: "Privacy policy",
+    terms: "Terms of use",
+  },
+};
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';
 const SERIF = 'var(--font-playfair), Georgia, serif';
@@ -17,49 +63,51 @@ const navItems = [
 { href: '/account', label: 'Mon compte', icon: User },
 ];
 export default async function AccountPage() {
+  const lang = getServerLang();
+  const c = COPY[lang];
 const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) redirect('/login');
 const email = user.email || '';
 const rawFirstName = user.user_metadata?.first_name || '';
 const rawLastName = user.user_metadata?.last_name || '';
-const firstName = rawFirstName || email.split('@')[0] || 'Athlète';
+const firstName = rawFirstName || email.split('@')[0] || c.athlete;
 const displayName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
-const createdAt = new Date(user.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const createdAt = new Date(user.created_at).toLocaleDateString(c.locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const avatarLetter = displayName.charAt(0).toUpperCase();
 return (
 <div className="flex min-h-screen" style={{ backgroundColor: '#0a0a0a', color: '#fff' }}>
 <aside style={{ width: '260px', flexShrink: 0, position: 'fixed', top: 0, left: 0, height: '100vh', backgroundColor: '#0d0d0d', borderRight: '1px solid rgba(200,146,42,0.15)', display: 'flex', flexDirection: 'column', zIndex: 40 }}>
 <div style={{ padding: '1.5rem 1.75rem', borderBottom: '1px solid rgba(200,146,42,0.12)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
 <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center' }}>
-<Image src="/logo RengenX.webp" alt="RegenX — Retour à l’accueil" width={88} height={88} style={{ objectFit: 'contain' }} />
+<Image src="/logo RengenX.webp" alt={c.logoAlt} width={88} height={88} style={{ objectFit: 'contain' }} />
 </Link>
 </div>
 <nav style={{ flex: 1, padding: '1.5rem 0.9rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
 {navItems.map(item => (
 <Link key={item.href} href={item.href} className={'rx-nav-link' + (item.href === '/account' ? ' active' : '')}>
 <item.icon style={{ width: '16px', height: '16px', flexShrink: 0 }} strokeWidth={1.5} />
-{item.label}
+{(c.nav as Record<string, string>)[item.href] ?? item.label}
 </Link>
 ))}
 </nav>
 <div style={{ padding: '1rem 0.9rem', borderTop: '1px solid rgba(200,146,42,0.12)' }}>
 <form action="/api/auth/logout" method="POST">
 <button type="submit" className="rx-nav-link" style={{ width: '100%', background: 'none', cursor: 'pointer', textAlign: 'left' }}>
-<LogOut style={{ width: '16px', height: '16px' }} strokeWidth={1.5} /> Déconnexion
+<LogOut style={{ width: '16px', height: '16px' }} strokeWidth={1.5} /> {c.logout}
 </button>
 </form>
 </div>
 </aside>
 <main style={{ marginLeft: '260px', flex: 1, padding: '4rem 3.5rem' }}>
 <div className="rx-fade-up" style={{ marginBottom: '3rem' }}>
-<div className="rx-eyebrow" style={{ marginBottom: '1rem' }}>★ Espace Membre</div>
-<h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.5rem, 4vw, 3.25rem)', fontWeight: 500, letterSpacing: '0.005em', color: '#F7EFDD' }}>Mon compte</h1>
+<div className="rx-eyebrow" style={{ marginBottom: '1rem' }}>{c.eyebrow}</div>
+<h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.5rem, 4vw, 3.25rem)', fontWeight: 500, letterSpacing: '0.005em', color: '#F7EFDD' }}>{c.title}</h1>
 </div>
 <div className="rx-rule" style={{ marginBottom: '2.5rem', maxWidth: '960px' }} />
 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '1.5rem', maxWidth: '960px' }}>
 <div className="rx-card rx-fade-up">
-<div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)', marginBottom: '1.75rem' }}>Profil</div>
+<div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)', marginBottom: '1.75rem' }}>{c.profile}</div>
 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem' }}>
 <div style={{ width: '60px', height: '60px', background: 'linear-gradient(135deg, ' + GOLD + ', ' + GOLD_LIGHT + ')', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 600, color: '#0a0a0a', flexShrink: 0, boxShadow: '0 4px 16px rgba(200,146,42,0.3)' }}>
 {avatarLetter}
@@ -70,10 +118,10 @@ return (
 </div>
 </div>
 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-{[['Membre depuis', createdAt], ['Statut', 'Actif']].map(([l, v]) => (
+{[[c.since, createdAt], [c.status, c.active]].map(([l, v]) => (
 <div key={l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
 <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300 }}>{l}</span>
-<span style={{ fontSize: '0.85rem', fontWeight: 500, color: l === 'Statut' ? '#4ade80' : '#fff' }}>{v}</span>
+<span style={{ fontSize: '0.85rem', fontWeight: 500, color: l === c.status ? '#4ade80' : '#fff' }}>{v}</span>
 </div>
 ))}
 </div>
@@ -82,30 +130,30 @@ return (
 <div className="rx-card rx-fade-up" style={{ background: 'linear-gradient(135deg, rgba(200,146,42,0.08), rgba(17,17,17,0.4))', borderColor: 'rgba(200,146,42,0.28)' }}>
 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.75rem' }}>
 <Crown style={{ width: '17px', height: '17px', color: GOLD }} strokeWidth={1.5} />
-<div className="rx-eyebrow">Abonnement</div>
+<div className="rx-eyebrow">{c.subscription}</div>
 </div>
 <div style={{ marginBottom: '1.75rem' }}>
 <div style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>Premium</div>
-<div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '6px', fontWeight: 300 }}>Accès illimité — Coach IA 24h/24</div>
+<div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '6px', fontWeight: 300 }}>{c.premiumDesc}</div>
 </div>
 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', marginBottom: '2rem' }}>
-{['Coach IA illimitée', 'Programmes personnalisés', 'Plans nutritionnels', 'Suivi avancé', 'Support prioritaire'].map(f => (
+{c.features.map(f => (
 <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', fontWeight: 300 }}>
 <Check style={{ width: '15px', height: '15px', color: GOLD, flexShrink: 0 }} strokeWidth={1.6} />{f}
 </div>
 ))}
 </div>
 <Link href="/pricing" className="rx-btn" style={{ width: '100%', textDecoration: 'none' }}>
-Gérer l’abonnement <ChevronRight style={{ width: '15px', height: '15px' }} />
+{c.manage} <ChevronRight style={{ width: '15px', height: '15px' }} />
 </Link>
 </div>
 <div className="rx-card rx-fade-up" style={{ gridColumn: '1 / -1' }}>
 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.5rem' }}>
 <Shield style={{ width: '15px', height: '15px', color: 'rgba(255,255,255,0.35)' }} strokeWidth={1.5} />
-<div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)' }}>Données & confidentialité</div>
+<div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)' }}>{c.data}</div>
 </div>
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-{[['Mentions légales', '/mentions-legales'], ['Politique de confidentialité', '/privacy'], ['CGU', '/terms']].map(([l, h]) => (
+{[[c.legal, '/mentions-legales'], [c.privacy, '/privacy'], [c.terms, '/terms']].map(([l, h]) => (
 <Link key={l} href={h} className="rx-btn-ghost" style={{ textDecoration: 'none' }}>
 <FileText style={{ width: '14px', height: '14px' }} />{l}
 </Link>
