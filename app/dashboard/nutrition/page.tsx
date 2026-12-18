@@ -3,6 +3,38 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Flame, Droplets, Fish, Leaf, Clock, ChevronRight } from 'lucide-react';
+import { getServerLang } from '@/lib/i18n-server';
+
+const COPY = {
+  fr: {
+    nav: {"/dashboard": "Vue d’ensemble", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Entraînements", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progression", "/account": "Mon compte"},
+    logout: "Déconnexion",
+    eyebrow: "★ Plan Nutritionnel",
+    week: "Semaine",
+    calories: "Calories",
+    protein: "Protéines",
+    carbs: "Glucides",
+    fat: "Lipides",
+    phaseGoal: "Objectif Phase",
+    ingredients: "Ingrédients",
+    prot: "prot.",
+    prep: "Préparation",
+  },
+  en: {
+    nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account"},
+    logout: "Log out",
+    eyebrow: "★ Nutrition Plan",
+    week: "Week",
+    calories: "Calories",
+    protein: "Protein",
+    carbs: "Carbs",
+    fat: "Fat",
+    phaseGoal: "Phase goal",
+    ingredients: "Ingredients",
+    prot: "prot.",
+    prep: "Prep time",
+  },
+};
 
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';
@@ -271,7 +303,247 @@ const planNutrition: Record<number, PlanSemaine> = {
   },
 };
 
+const planNutritionEn: Record<number, PlanSemaine> = {
+  1: {
+    phase: 'Nutritional Foundations',
+    objectif: 'Build good habits, sufficient protein intake',
+    calories: 2400,
+    jours: [
+      {
+        nom: 'Monday — Push training day',
+        repas: [
+          {
+            moment: 'Breakfast 7:30am',
+            nom: 'Protein porridge & red berries',
+            description: 'Whole oat base for lasting energy, enriched with whey protein.',
+            ingredients: ['80g rolled oats', '1 scoop vanilla whey (25g)', '200ml semi-skimmed milk', '100g frozen red berries', '1 tbsp chia seeds', '5g honey'],
+            macros: { kcal: 520, proteines: 38, glucides: 62, lipides: 9 },
+            prep: '5 min',
+            tag: 'Ideal pre-workout',
+          },
+          {
+            moment: 'Lunch 12:30pm',
+            nom: 'Grilled chicken & quinoa bowl',
+            description: 'Complete protein and complex carbs to support muscle recovery.',
+            ingredients: ['180g grilled chicken breast', '100g cooked quinoa', '80g fresh spinach', '1/2 avocado', '10 cherry tomatoes', '1 tbsp olive oil', 'lemon juice, salt, pepper'],
+            macros: { kcal: 680, proteines: 52, glucides: 48, lipides: 22 },
+            prep: '15 min',
+          },
+          {
+            moment: 'Snack 4pm',
+            nom: 'Skyr & almonds',
+            description: 'Slow protein and healthy fats to keep you going until dinner.',
+            ingredients: ['200g plain skyr', '20g whole almonds', '1 tsp honey', '1/2 apple'],
+            macros: { kcal: 280, proteines: 22, glucides: 24, lipides: 10 },
+            prep: '2 min',
+          },
+          {
+            moment: 'Dinner 7:30pm',
+            nom: 'Roast salmon & sweet potato',
+            description: 'Anti-inflammatory omega-3s and moderate-GI carbs for overnight recovery.',
+            ingredients: ['200g salmon fillet', '200g sweet potato', '150g broccoli', '1 tbsp coconut oil', 'garlic, lemon, dill', 'salt, pepper'],
+            macros: { kcal: 620, proteines: 42, glucides: 45, lipides: 28 },
+            prep: '25 min',
+            tag: 'Anti-inflammatory ✓',
+          },
+          {
+            moment: 'Before bed 10pm',
+            nom: 'Casein & nuts',
+            description: 'Slow-digesting protein to sustain protein synthesis during sleep.',
+            ingredients: ['200ml warm milk', '1 scoop chocolate casein', '15g cashews'],
+            macros: { kcal: 290, proteines: 28, glucides: 18, lipides: 11 },
+            prep: '2 min',
+            tag: 'Overnight recovery',
+          },
+        ],
+      },
+      {
+        nom: 'Tuesday — Pull training day',
+        repas: [
+          {
+            moment: 'Breakfast 7:30am',
+            nom: 'Scrambled eggs & wholegrain bread',
+            description: 'Complete protein with essential amino acids to start the day.',
+            ingredients: ['3 whole eggs', '2 slices wholegrain bread', '1/2 avocado', '30g fat-free fromage blanc', 'chives, salt, pepper'],
+            macros: { kcal: 490, proteines: 30, glucides: 38, lipides: 22 },
+            prep: '8 min',
+          },
+          {
+            moment: 'Lunch 12:30pm',
+            nom: 'Lean beef patty & basmati rice',
+            description: 'Iron, zinc and natural creatine from beef for gym performance.',
+            ingredients: ['180g lean ground beef (5% fat)', '100g cooked basmati rice', '200g green beans', '1/2 red onion', '1 tbsp homemade tomato sauce', 'herbes de Provence'],
+            macros: { kcal: 640, proteines: 48, glucides: 54, lipides: 16 },
+            prep: '20 min',
+          },
+          {
+            moment: 'Snack 4pm',
+            nom: 'Post-workout recovery shake',
+            description: 'Anabolic window: fast carbs + protein to rebuild muscle.',
+            ingredients: ['1 scoop chocolate whey', '1 banana', '250ml oat milk', '5g creatine monohydrate'],
+            macros: { kcal: 380, proteines: 32, glucides: 48, lipides: 6 },
+            prep: '2 min',
+            tag: 'Post-workout essential',
+          },
+          {
+            moment: 'Dinner 7:30pm',
+            nom: 'Turkey breast & roast vegetables',
+            description: 'Lean protein and micronutrient-rich vegetables for recovery.',
+            ingredients: ['200g turkey breast', '150g zucchini', '100g bell peppers', '80g mushrooms', '1 tbsp olive oil', 'thyme, rosemary, garlic'],
+            macros: { kcal: 420, proteines: 45, glucides: 20, lipides: 16 },
+            prep: '25 min',
+          },
+        ],
+      },
+    ],
+  },
+  2: {
+    phase: 'Metabolic Optimization',
+    objectif: 'Increase calorie intake by +200 kcal, optimize nutrient timing',
+    calories: 2600,
+    jours: [
+      {
+        nom: 'Monday — Push + Strength day',
+        repas: [
+          {
+            moment: 'Breakfast 7am',
+            nom: 'Protein pancakes & maple syrup',
+            description: 'A sporty take on pancakes for optimal energy before heavy training.',
+            ingredients: ['100g oat flour', '2 eggs', '1 scoop vanilla whey', '150ml milk', '1 tbsp coconut oil', '15ml pure maple syrup', '100g blueberries'],
+            macros: { kcal: 620, proteines: 44, glucides: 72, lipides: 16 },
+            prep: '12 min',
+            tag: 'Carb loading ✓',
+          },
+          {
+            moment: 'Lunch 12:30pm',
+            nom: 'Tuna & avocado tartare',
+            description: 'Omega-3 fatty acids + high-quality protein for performance and recovery.',
+            ingredients: ['200g fresh tuna (or canned in water)', '1 ripe avocado', '1/2 cucumber', '1 lime', 'light soy sauce', 'freshly grated ginger', '80g basmati rice'],
+            macros: { kcal: 580, proteines: 48, glucides: 32, lipides: 26 },
+            prep: '10 min',
+          },
+          {
+            moment: 'Snack 3:30pm (Pre-workout)',
+            nom: 'Rice cakes & whey',
+            description: 'Complex carbs 90 minutes before training to keep blood sugar steady.',
+            ingredients: ['100g rice cakes (ready to eat)', '1 scoop whey', '1 banana', '10g natural peanut butter'],
+            macros: { kcal: 420, proteines: 30, glucides: 56, lipides: 8 },
+            prep: '3 min',
+            tag: 'Pre-workout, 90 min before',
+          },
+          {
+            moment: 'Dinner 7:30pm',
+            nom: 'Lamb chops & sweet potato',
+            description: 'Leucine-rich protein and muscle glycogen to rebuild after training.',
+            ingredients: ['2 lamb chops (250g)', '200g roast sweet potato', '150g green asparagus', '1 tbsp olive oil', 'fresh rosemary, garlic, sea salt flakes'],
+            macros: { kcal: 720, proteines: 50, glucides: 42, lipides: 34 },
+            prep: '30 min',
+            tag: 'Premium recovery meal',
+          },
+          {
+            moment: 'Before bed 10pm',
+            nom: 'Cottage cheese & nuts',
+            description: 'Natural casein from cottage cheese for overnight protein synthesis.',
+            ingredients: ['200g cottage cheese', '30g mixed nuts', '10g pumpkin seeds', '1 tsp cinnamon'],
+            macros: { kcal: 340, proteines: 30, glucides: 14, lipides: 18 },
+            prep: '2 min',
+          },
+        ],
+      },
+      {
+        nom: 'Wednesday — Active rest day',
+        repas: [
+          {
+            moment: 'Breakfast 8am',
+            nom: 'Green smoothie bowl & seeds',
+            description: 'Micronutrients, antioxidants and easy digestion for recovery day.',
+            ingredients: ['150g spinach', '1 frozen banana', '150ml coconut milk', '1 scoop whey', '2 tbsp homemade granola', '10g flaxseeds', '80g kiwi'],
+            macros: { kcal: 480, proteines: 34, glucides: 52, lipides: 14 },
+            prep: '5 min',
+            tag: 'Recovery & detox',
+          },
+          {
+            moment: 'Lunch 12:30pm',
+            nom: 'Tuna niçoise salad',
+            description: 'A light, balanced meal for days without intense training.',
+            ingredients: ['150g canned tuna', '2 hard-boiled eggs', '100g green beans', '80g tomatoes', '50g olives', '30g mixed salad leaves', '1 tbsp olive oil', 'balsamic vinegar'],
+            macros: { kcal: 480, proteines: 42, glucides: 18, lipides: 26 },
+            prep: '10 min',
+          },
+          {
+            moment: 'Dinner 7pm',
+            nom: 'Chickpea curry & brown rice',
+            description: 'Legumes rich in fiber, magnesium and plant protein for digestive recovery.',
+            ingredients: ['200g chickpeas', '100g brown rice', '150ml coconut milk', '100g spinach', 'onion, garlic, ginger', 'turmeric, cumin, coriander'],
+            macros: { kcal: 620, proteines: 24, glucides: 82, lipides: 18 },
+            prep: '25 min',
+            tag: 'Anti-inflammatory plant-based meal',
+          },
+        ],
+      },
+    ],
+  },
+  3: {
+    phase: 'Peak Performance',
+    objectif: 'Peak performance — carb loading on training days, slight deficit on other days',
+    calories: 2800,
+    jours: [
+      {
+        nom: 'Monday — Heavy training',
+        repas: [
+          {
+            moment: 'Breakfast 7am',
+            nom: 'Wholegrain bagel with eggs & smoked salmon',
+            description: 'Morning carb load to prepare for the day\'s heavy training.',
+            ingredients: ['2 wholegrain bagels', '3 poached eggs', '100g smoked salmon', '30g light cream cheese', 'capers, dill', 'lemon juice'],
+            macros: { kcal: 740, proteines: 52, glucides: 80, lipides: 22 },
+            prep: '15 min',
+            tag: 'Maximum carb loading',
+          },
+          {
+            moment: 'Lunch 12pm',
+            nom: 'Ground beef & wholegrain pasta',
+            description: 'Ultimate fuel before a strength session: complex carbs and complete protein.',
+            ingredients: ['200g lean ground beef (5% fat)', '120g cooked wholegrain pasta', '150g homemade tomato sauce', '50g parmesan', 'fresh basil', 'garlic, onion'],
+            macros: { kcal: 780, proteines: 60, glucides: 72, lipides: 24 },
+            prep: '20 min',
+          },
+          {
+            moment: 'Pre-workout 4pm',
+            nom: 'Banana & peanut butter',
+            description: 'Fast carbs + healthy fats 45 min before the session for instant energy.',
+            ingredients: ['2 ripe bananas', '25g natural peanut butter', '1 black coffee (optional)'],
+            macros: { kcal: 300, proteines: 8, glucides: 50, lipides: 10 },
+            prep: '1 min',
+            tag: '45 min before training',
+          },
+          {
+            moment: 'Post-workout 7:30pm',
+            nom: 'Pro recovery shake',
+            description: 'Replenish glycogen and kick-start protein synthesis within 30 min of exercise.',
+            ingredients: ['2 scoops chocolate whey isolate', '300ml semi-skimmed milk', '1 banana', '5g creatine', '3g beta-alanine'],
+            macros: { kcal: 480, proteines: 56, glucides: 44, lipides: 8 },
+            prep: '2 min',
+            tag: 'ESSENTIAL within 30 min',
+          },
+          {
+            moment: 'Dinner 9pm',
+            nom: 'Pork tenderloin & quinoa risotto',
+            description: 'Premium recovery meal: high-quality protein and complex carbs for the night.',
+            ingredients: ['200g pork tenderloin', '100g quinoa', '150g mushrooms', '1 shallot', '50ml light cream', 'thyme, rosemary'],
+            macros: { kcal: 650, proteines: 55, glucides: 48, lipides: 22 },
+            prep: '30 min',
+            tag: 'Optimal recovery',
+          },
+        ],
+      },
+    ],
+  },
+};
+
 export default async function NutritionPage() {
+  const lang = getServerLang();
+  const c = COPY[lang];
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
@@ -282,7 +554,7 @@ export default async function NutritionPage() {
   const currentWeek = Math.min(Math.max(diffWeeks + 1, 1), 12);
   const phase = Math.min(Math.ceil(currentWeek / 4), 3) as 1 | 2 | 3;
 
-  const currentPlan = planNutrition[phase];
+  const currentPlan = (lang === 'en' ? planNutritionEn : planNutrition)[phase];
 
   const macroTotaux = { kcal: currentPlan.calories, proteines: Math.round(currentPlan.calories * 0.35 / 4), glucides: Math.round(currentPlan.calories * 0.45 / 4), lipides: Math.round(currentPlan.calories * 0.20 / 9) };
 
@@ -296,7 +568,7 @@ export default async function NutritionPage() {
 {navItems.map(item => (
 <Link key={item.href} href={item.href} className={'rx-nav-link' + (item.href === '/dashboard/nutrition' ? ' active' : '')}>
 <item.icon style={{ width: '16px', height: '16px', flexShrink: 0 }} />
-{item.label}
+{(c.nav as Record<string, string>)[item.href] ?? item.label}
 </Link>
 ))}
 </nav>
@@ -304,7 +576,7 @@ export default async function NutritionPage() {
 <form action="/api/auth/logout" method="POST">
 <button type="submit" className="rx-nav-link" style={{ width: '100%', background: 'none', cursor: 'pointer', textAlign: 'left' }}>
 <LogOut style={{ width: '16px', height: '16px' }} />
-Déconnexion
+{c.logout}
 </button>
 </form>
 </div>
@@ -312,18 +584,18 @@ Déconnexion
 
 <main style={{ marginLeft: '250px', flex: 1, padding: '3rem 2.5rem' }}>
         <div style={{ marginBottom: '2rem' }}>
-          <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD, marginBottom: '0.5rem' }}>★ Plan Nutritionnel</div>
+          <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD, marginBottom: '0.5rem' }}>{c.eyebrow}</div>
           <h1 style={{ fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '0.25rem' }}>Nutrition</h1>
-          <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{currentPlan.phase} — Semaine {currentWeek}/12</p>
+          <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{currentPlan.phase} — {c.week} {currentWeek}/12</p>
         </div>
 
         {/* Macros du jour */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
           {[
-            { label: 'Calories', value: macroTotaux.kcal + ' kcal', icon: Flame, color: GOLD },
-            { label: 'Protéines', value: macroTotaux.proteines + 'g', icon: Fish, color: '#E8B84B' },
-            { label: 'Glucides', value: macroTotaux.glucides + 'g', icon: Leaf, color: '#6BCB77' },
-            { label: 'Lipides', value: macroTotaux.lipides + 'g', icon: Droplets, color: '#4DA8FF' },
+            { label: c.calories, value: macroTotaux.kcal + ' kcal', icon: Flame, color: GOLD },
+            { label: c.protein, value: macroTotaux.proteines + 'g', icon: Fish, color: '#E8B84B' },
+            { label: c.carbs, value: macroTotaux.glucides + 'g', icon: Leaf, color: '#6BCB77' },
+            { label: c.fat, value: macroTotaux.lipides + 'g', icon: Droplets, color: '#4DA8FF' },
           ].map((macro, i) => (
             <div key={i} style={{ backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '14px', padding: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
@@ -339,7 +611,7 @@ Déconnexion
         <div style={{ background: 'linear-gradient(135deg, rgba(200,146,42,0.08) 0%, rgba(200,146,42,0.02) 100%)', border: '1px solid rgba(200,146,42,0.2)', borderRadius: '14px', padding: '1rem 1.5rem', marginBottom: '2rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <Crown style={{ width: '14px', height: '14px', color: GOLD }} />
-            <span style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: GOLD }}>Objectif Phase {phase}</span>
+            <span style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: GOLD }}>{c.phaseGoal} {phase}</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.80)', margin: 0 }}>{currentPlan.objectif}</p>
         </div>
@@ -375,16 +647,16 @@ Déconnexion
                     </div>
                   </div>
                   <div style={{ padding: '0.75rem 1.5rem' }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '0.5rem' }}>Ingrédients</div>
+                    <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '0.5rem' }}>{c.ingredients}</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                       {repas.ingredients.map((ing, ingIdx) => (
                         <span key={ingIdx} style={{ fontSize: '0.72rem', padding: '3px 8px', backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '2px', color: 'rgba(255,255,255,0.78)' }}>{ing}</span>
                       ))}
                     </div>
                     <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>Glucides : <strong style={{ color: '#6BCB77' }}>{repas.macros.glucides}g</strong></span>
-                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>Lipides : <strong style={{ color: '#4DA8FF' }}>{repas.macros.lipides}g</strong></span>
-                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>Préparation : <strong style={{ color: 'rgba(255,255,255,0.78)' }}>{repas.prep}</strong></span>
+                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>{c.carbs} : <strong style={{ color: '#6BCB77' }}>{repas.macros.glucides}g</strong></span>
+                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>{c.fat} : <strong style={{ color: '#4DA8FF' }}>{repas.macros.lipides}g</strong></span>
+                      <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.62)' }}>{c.prep} : <strong style={{ color: 'rgba(255,255,255,0.78)' }}>{repas.prep}</strong></span>
                     </div>
                   </div>
                 </div>
