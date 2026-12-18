@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
-export type Lang = 'fr' | 'pt';
+export type Lang = 'fr' | 'en';
 
 export interface Translation {
   nav: { features: string; pricing: string; testimonials: string; login: string; subscribe: string };
@@ -135,126 +135,125 @@ const fr: Translation = {
   cookies: { title: 'Nous utilisons des cookies', desc: 'RegenX utilise uniquement des cookies strictement necessaires (authentification) et des analytics anonymises heberges en Europe (PostHog EU). Aucun cookie publicitaire ou tiers.', learnMore: 'En savoir plus', accept: 'Accepter', decline: 'Refuser', privacy: 'Politique de confidentialite', legal: 'Mentions legales', gdpr: 'Droits RGPD' },
 };
 
-const pt: Translation = {
+const en: Translation = {
   pricingPage: {
-    back: 'Voltar',
-    eyebrow: 'Preços',
-    titleLine1: 'Escolha o seu nível',
-    titleLine2: 'de desempenho',
-    subtitle: 'Sem compromisso — Cancelável a qualquer momento — Reembolso em 14 dias',
+    back: 'Back',
+    eyebrow: 'Pricing',
+    titleLine1: 'Choose your level',
+    titleLine2: 'of performance',
+    subtitle: 'No commitment — Cancel anytime — Refund within 14 days',
     popular: 'Popular',
-    perMonth: '/mês',
-    cta: 'Começar',
-    legalNote: 'IVA não aplicável (regime de isenção) — Sem compromisso — Reembolso em 14 dias — Conforme RGPD',
+    perMonth: '/month',
+    cta: 'Get started',
+    legalNote: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
-      { tagline: 'Para iniciar a sua transformação', features: ['Coach IA 2h/dia', 'Programas de treino básicos', 'Planos nutricionais simples', 'Acompanhamento básico', 'App móvel incluída', 'Conforme RGPD'] },
-      { tagline: 'A experiência premium completa', features: ['Coach IA ilimitado 24h/24', 'Programas personalizados', 'Planos nutricionais adaptados', 'Acompanhamento avançado', 'App móvel incluída', 'Suporte prioritário', 'Conforme RGPD'] },
-      { tagline: 'Para treinadores e equipas desportivas', features: ['Tudo do plano Pro', 'Painel de treinador', 'Acompanhamento de equipa em tempo real', 'Relatórios de desempenho', 'Suporte dedicado 24h/24', 'Conforme RGPD'] },
+      { tagline: 'To start your transformation', features: ['AI Coach 2h/day', 'Basic training programs', 'Simple nutrition plans', 'Basic tracking', 'Mobile app included', 'GDPR compliant'] },
+      { tagline: 'The complete premium experience', features: ['Unlimited 24/7 AI Coach', 'Personalized programs', 'Tailored nutrition plans', 'Advanced tracking', 'Mobile app included', 'Priority support', 'GDPR compliant'] },
+      { tagline: 'For coaches & sports teams', features: ['Everything in Pro', 'Coach dashboard', 'Real-time team tracking', 'Performance reports', 'Dedicated 24/7 support', 'GDPR compliant'] },
     ],
     badges: [
-      { label: 'Conforme RGPD', sub: 'Alojado na Europa' },
-      { label: 'Sem compromisso', sub: 'Cancelável a qualquer momento' },
-      { label: 'Reembolso', sub: 'Em 14 dias' },
-      { label: 'IA Exclusiva', sub: 'Coach 100% personalizado' },
+      { label: 'GDPR compliant', sub: 'Hosted in Europe' },
+      { label: 'No commitment', sub: 'Cancel anytime' },
+      { label: 'Refund', sub: 'Within 14 days' },
+      { label: 'Exclusive AI', sub: '100% personalized coach' },
     ],
   },
   nav: {
-    features: 'Funcionalidades',
-    pricing: 'Preços',
-    testimonials: 'Testemunhos',
-    login: 'Entrar',
-    subscribe: 'Subscrever',
+    features: 'Features',
+    pricing: 'Pricing',
+    testimonials: 'Testimonials',
+    login: 'Log in',
+    subscribe: 'Subscribe',
   },
   hero: {
-    titleLine1: 'O teu treinador fitness',
-    titleLine2: '100% personalizado',
-    desc: 'A RegenX gera os teus programas de treino e os teus planos nutricionais à medida, para te oferecer uma experiência de coaching única, precisa e evolutiva. A nossa colaboração com a Eric Favre, marca líder presente em mais de 70 países, traz aos nossos utilizadores a experiência de um ator de referência da nutrição desportiva internacional. Uma aliança entre inovação tecnológica, especialização desportiva e excelência nutricional, para transformar duradouramente o teu desempenho.',
-    ctaStart: 'Começar agora',
-    ctaFeatures: 'Funcionalidades',
-    badge1: 'Reembolso em 14 dias',
-    badge2: 'Sem compromisso',
-    badge3: 'Conforme o RGPD',
-    partnersLabel: 'Em parceria com, clique nos logótipos para descobrir as lojas dos nossos parceiros',
+    titleLine1: 'Your fitness coach',
+    titleLine2: '100% personalized',
+    desc: 'RegenX generates your custom training programs and nutrition plans to give you a unique, precise and evolving coaching experience. Our collaboration with Eric Favre, a leading brand present in more than 70 countries, brings our users the experience of a major player in international sports nutrition. An alliance of technological innovation, sports expertise and nutritional excellence, to transform your performance for good.',
+    ctaStart: 'Start now',
+    ctaFeatures: 'Features',
+    badge1: '14-day refund',
+    badge2: 'No commitment',
+    badge3: 'GDPR compliant',
+    partnersLabel: 'In partnership with — click the logos to discover our partners’ shops',
   },
   stats: {
-    s1: 'Atletas acompanhados · rede de parceiros (Eric Favre)',
-    s2: 'Programas personalizados por IA',
-    s3: 'Satisfeito ou reembolsado',
-    s4: 'Alojamento e dados RGPD',
+    s1: 'Athletes supported · partner network (Eric Favre)',
+    s2: 'AI-personalized programs',
+    s3: 'Satisfied or refunded',
+    s4: 'GDPR hosting & data',
   },
   features: {
-    eyebrow: 'Funcionalidades',
-    title: 'Tudo o que precisas',
+    eyebrow: 'Features',
+    title: 'Everything you need',
     items: [
-      { title: 'Treinador IA Personalizado', desc: 'O teu programa adapta-se em tempo real aos teus objetivos, ao teu nível e às tuas preferências graças à IA.' },
-      { title: 'Programas de Treino', desc: 'Sessões geradas automaticamente: musculação, cardio, HIIT, mobilidade em casa ou no ginásio.' },
-      { title: 'Planos Nutricionais', desc: 'Ementas semanais equilibradas com macros calculados de acordo com o teu perfil e as tuas restrições alimentares.' },
-      { title: 'Acompanhamento de Progresso', desc: 'Visualiza os teus ganhos, a tua carga de treino e as tuas tendências nutricionais semana após semana.' },
-      { title: 'App Móvel iOS e Android', desc: 'Acede a tudo a partir do teu telemóvel. Modo offline disponível para treinares em qualquer lugar.' },
-      { title: 'Dados 100% RGPD', desc: 'Alojamento na Europa, encriptação ponta a ponta. Os teus dados pertencem-te.' },
+      { title: 'Personalized AI Coach', desc: 'Your program adapts in real time to your goals, level and preferences thanks to AI.' },
+      { title: 'Training Programs', desc: 'Automatically generated sessions: strength, cardio, HIIT, mobility at home or at the gym.' },
+      { title: 'Nutrition Plans', desc: 'Balanced weekly menus with macros calculated from your profile and dietary restrictions.' },
+      { title: 'Progress Tracking', desc: 'See your gains, training load and nutrition trends week after week.' },
+      { title: 'iOS & Android Mobile App', desc: 'Access everything from your phone. Offline mode available to train anywhere.' },
+      { title: '100% GDPR Data', desc: 'Hosted in Europe, end-to-end encryption. Your data belongs to you.' },
     ],
   },
   testimonials: {
-    eyebrow: 'Testemunhos',
-    title: 'Transformaram o seu corpo',
+    eyebrow: 'Testimonials',
+    title: 'They transformed their bodies',
     items: [
-      { role: 'Corredora amadora', text: 'Em 3 meses com a RegenX, melhorei os meus 10 km em 8 minutos. O treinador IA ajusta os meus treinos todas as semanas.' },
-      { role: 'Treinador fitness', text: 'Uso a RegenX para criar os programas dos meus 6 clientes. Uma enorme poupança de tempo e resultados garantidos.' },
-      { role: 'Ganho de massa', text: '+4 kg de músculo em 4 meses. O plano nutricional é preciso e as receitas são mesmo boas.' },
+      { role: 'Amateur runner', text: 'In 3 months with RegenX, I cut 8 minutes off my 10K. The AI coach adjusts my sessions every week.' },
+      { role: 'Fitness coach', text: 'I use RegenX to build programs for my 6 clients. A huge time saver, and the results are there.' },
+      { role: 'Mass gain', text: '+4 kg of muscle in 4 months. The nutrition plan is precise and the recipes are really good.' },
     ],
   },
   pricing: {
-    eyebrow: 'Preços',
-    title: 'Simples e transparente',
-    perMonth: '/mês',
-    subscribe: 'Subscrever',
-    note: 'IVA não aplicável (regime de isenção) — Sem compromisso — Reembolso em 14 dias — Conforme o RGPD',
+    eyebrow: 'Pricing',
+    title: 'Simple & transparent',
+    perMonth: '/month',
+    subscribe: 'Subscribe',
+    note: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
-      { name: 'Starter', desc: 'Para iniciar a tua transformação', features: ['IA Coach 2h/dia', 'Programas de treino base', 'Planos nutricionais simples', 'Acompanhamento de progresso básico', 'App móvel incluída'] },
-      { name: 'Pro', desc: 'A experiência premium completa', badge: 'Popular', features: ['IA Coach ilimitada 24h/24', 'Programas de treino personalizados', 'Planos nutricionais adaptados', 'Acompanhamento de progresso avançado', 'Suporte prioritário'] },
-      { name: 'Equipa', desc: 'Para treinadores e equipas desportivas', features: ['Tudo no plano Pro', 'Painel do treinador', 'Acompanhamento de equipa em tempo real', 'Relatórios de desempenho', 'Suporte dedicado 24h/24'] },
+      { name: 'Starter', desc: 'To start your transformation', features: ['AI Coach 2h/day', 'Basic training programs', 'Simple nutrition plans', 'Basic progress tracking', 'Mobile app included'] },
+      { name: 'Pro', desc: 'The complete premium experience', badge: 'Popular', features: ['Unlimited 24/7 AI Coach', 'Personalized training programs', 'Tailored nutrition plans', 'Advanced progress tracking', 'Priority support'] },
+      { name: 'Team', desc: 'For coaches and sports teams', features: ['Everything in Pro', 'Coach dashboard', 'Real-time team tracking', 'Performance reports', 'Dedicated 24/7 support'] },
     ],
   },
   cta: {
-    eyebrow: '★ Junta-te à elite',
-    title: 'Pronto para começar?',
-    desc: 'Junta-te à comunidade RegenX e transforma o teu corpo.',
-    button: 'Subscrever agora',
+    eyebrow: '★ Join the elite',
+    title: 'Ready to start?',
+    desc: 'Join the RegenX community and transform your body.',
+    button: 'Subscribe now',
   },
   footer: {
-    terms: 'Termos',
-    privacy: 'Privacidade',
-    legal: 'Avisos legais',
-    contact: 'Contacto',
-    copyright: '© 2026 RegenX — Alojado na UE — Conforme o RGPD',
+    terms: 'Terms',
+    privacy: 'Privacy',
+    legal: 'Legal notice',
+    contact: 'Contact',
+    copyright: '© 2026 RegenX — Hosted in the EU — GDPR compliant',
   },
   register: {
-    successEyebrow: 'Bem-vindo',
-    successTitle: 'Conta criada',
-    successDesc: 'Verifica o teu email para ativar a tua conta.',
-    successLogin: 'Entrar',
-    panelEyebrow: '★ Club Premium',
-    panelTitleLine1: 'Junta-te',
-    panelTitleLine2: 'à elite.',
-    panelDesc: 'Coach IA ilimitado. Programas à medida. Resultados garantidos.',
-    formEyebrow: 'Criação de conta',
-    formTitle: 'Registo',
+    successEyebrow: 'Welcome',
+    successTitle: 'Account created',
+    successDesc: 'Check your email to activate your account.',
+    successLogin: 'Log in',
+    panelEyebrow: '★ Premium Club',
+    panelTitleLine1: 'Join',
+    panelTitleLine2: 'the elite.',
+    panelDesc: 'Unlimited AI coach. Custom programs. Guaranteed results.',
+    formEyebrow: 'Create an account',
+    formTitle: 'Sign up',
     emailLabel: 'Email',
-    emailPlaceholder: 'o-seu@email.com',
-    passwordLabel: 'Palavra-passe',
-    passwordPlaceholder: 'mínimo 8 caracteres',
-    submit: 'Criar a minha conta',
-    submitting: 'A registar…',
-    alreadyMember: 'Já és membro?',
-    loginLink: 'Entrar',
-    termsPrefix: 'Ao criar uma conta, aceitas os nossos',
-    termsLink: 'Termos',
+    emailPlaceholder: 'your@email.com',
+    passwordLabel: 'Password',
+    passwordPlaceholder: '8 characters minimum',
+    submit: 'Create my account',
+    submitting: 'Signing up…',
+    alreadyMember: 'Already a member?',
+    loginLink: 'Log in',
+    termsPrefix: 'By creating an account, you accept our',
+    termsLink: 'Terms',
   },
-  cookies: { title: 'Utilizamos cookies', desc: 'A RegenX utiliza apenas cookies estritamente necessarios (autenticacao) e analytics anonimizados alojados na Europa (PostHog EU). Sem cookies publicitarios ou de terceiros.', learnMore: 'Saber mais', accept: 'Aceitar', decline: 'Recusar', privacy: 'Politica de privacidade', legal: 'Avisos legais', gdpr: 'Direitos RGPD' },
+  cookies: { title: 'We use cookies', desc: 'RegenX only uses strictly necessary cookies (authentication) and anonymized analytics hosted in Europe (PostHog EU). No advertising or third-party cookies.', learnMore: 'Learn more', accept: 'Accept', decline: 'Decline', privacy: 'Privacy policy', legal: 'Legal notice', gdpr: 'GDPR rights' },
 };
 
-
-export const translations: Record<Lang, Translation> = { fr, pt };
+export const translations: Record<Lang, Translation> = { fr, en };
 
 type LangContextType = {
   lang: Lang;
@@ -269,7 +268,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = (typeof window !== 'undefined' && localStorage.getItem('regenx_lang')) as Lang | null;
-    if (stored === 'fr' || stored === 'pt') {
+    if (stored === 'fr' || stored === 'en') {
       setLangState(stored);
       document.documentElement.lang = stored;
     }
