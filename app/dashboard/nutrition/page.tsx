@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Flame, Droplets, Fish, Leaf, Clock, ChevronRight } from 'lucide-react';
 import { getServerLang } from '@/lib/i18n-server';
+import AiNutritionPlan from './AiNutritionPlan';
 
 const COPY = {
   fr: {
@@ -589,6 +590,7 @@ export default async function NutritionPage() {
           <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{currentPlan.phase} — {c.week} {currentWeek}/12</p>
         </div>
 
+        <AiNutritionPlan>
         {/* Macros du jour */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
           {[
@@ -664,6 +666,7 @@ export default async function NutritionPage() {
             </div>
           </div>
         ))}
+        </AiNutritionPlan>
       </main>
     </div>
   );
