@@ -3,6 +3,40 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, ChevronRight, Zap, Crown, ClipboardList } from 'lucide-react';
+import { getServerLang } from '@/lib/i18n-server';
+
+const COPY = {
+  fr: {
+    nav: {"/dashboard": "Vue d’ensemble", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Entraînements", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progression", "/account": "Mon compte", "/dashboard/onboarding": "Mon profil"},
+    qa: {"/dashboard/coach": ["Coach IA", "Parlez à votre coach"], "/dashboard/workouts": ["Entraînement", "Programme du jour"], "/dashboard/nutrition": ["Nutrition", "Plan alimentaire"], "/dashboard/progress": ["Progression", "Suivez vos gains"]},
+    athlete: "Athlète",
+    logoAlt: "RegenX — Retour à l’accueil",
+    logout: "Déconnexion",
+    eyebrow: "★ Espace Membre Premium",
+    hello: "Bonjour,",
+    waiting: "Votre programme personnalisé vous attend.",
+    premium: "Membre Premium",
+    premiumDesc: "Accès illimité à toutes les fonctionnalités",
+    talk: "Parler à mon coach",
+    quick: "Vue rapide",
+    stats: [["Entraînements", "0 ce mois"], ["Calories", "0 aujourd’hui"], ["Poids actuel", "Non renseigné"], ["Objectif", "Non défini"]],
+  },
+  en: {
+    nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account", "/dashboard/onboarding": "My profile"},
+    qa: {"/dashboard/coach": ["AI Coach", "Talk to your coach"], "/dashboard/workouts": ["Workout", "Today's program"], "/dashboard/nutrition": ["Nutrition", "Meal plan"], "/dashboard/progress": ["Progress", "Track your gains"]},
+    athlete: "Athlete",
+    logoAlt: "RegenX — Back to home",
+    logout: "Log out",
+    eyebrow: "★ Premium member area",
+    hello: "Hello,",
+    waiting: "Your personalized program is waiting for you.",
+    premium: "Premium Member",
+    premiumDesc: "Unlimited access to all features",
+    talk: "Talk to my coach",
+    quick: "Quick view",
+    stats: [["Workouts", "0 this month"], ["Calories", "0 today"], ["Current weight", "Not set"], ["Goal", "Not set"]],
+  },
+};
 
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';
@@ -25,11 +59,13 @@ const quickActions = [
 ];
 
 export default async function DashboardPage() {
+  const lang = getServerLang();
+  const c = COPY[lang];
 const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) redirect('/login');
 
-const firstName = user.user_metadata?.first_name || user.email?.split('@')[0] || 'Athlète';
+const firstName = user.user_metadata?.first_name || user.email?.split('@')[0] || c.athlete;
 const displayName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
 
 return (
@@ -38,7 +74,7 @@ return (
 <aside className="rx-sidebar" style={{ width: '260px', flexShrink: 0, position: 'fixed', top: 0, left: 0, height: '100vh', borderRight: '1px solid rgba(200,146,42,0.18)', display: 'flex', flexDirection: 'column', zIndex: 40 }}>
 <div style={{ padding: '1.5rem 1.75rem', borderBottom: '1px solid rgba(200,146,42,0.12)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
 <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center' }}>
-<Image src="/logo RengenX.webp" alt="RegenX — Retour à l’accueil" width={88} height={88} style={{ objectFit: 'contain' }} />
+<Image src="/logo RengenX.webp" alt={c.logoAlt} width={88} height={88} style={{ objectFit: 'contain' }} />
 </Link>
 </div>
 
@@ -46,7 +82,7 @@ return (
 {navItems.map(item => (
 <Link key={item.href} href={item.href} className={'rx-nav-link' + (item.href === '/dashboard' ? ' active' : '')}>
 <item.icon style={{ width: '16px', height: '16px', flexShrink: 0 }} strokeWidth={1.5} />
-{item.label}
+{(c.nav as Record<string, string>)[item.href] ?? item.label}
 </Link>
 ))}
 </nav>
@@ -55,7 +91,7 @@ return (
 <form action="/api/auth/logout" method="POST">
 <button type="submit" className="rx-nav-link" style={{ width: '100%', background: 'none', cursor: 'pointer', textAlign: 'left' }}>
 <LogOut style={{ width: '16px', height: '16px' }} strokeWidth={1.5} />
-Déconnexion
+{c.logout}
 </button>
 </form>
 </div>
@@ -65,12 +101,12 @@ Déconnexion
 <main style={{ marginLeft: '260px', flex: 1, padding: '4.5rem 4rem', maxWidth: '1500px' }}>
 {/* Header */}
 <div className="rx-fade-up" style={{ marginBottom: '3.5rem' }}>
-<div className="rx-eyebrow" style={{ marginBottom: '1.1rem' }}>★ Espace Membre Premium</div>
+<div className="rx-eyebrow" style={{ marginBottom: '1.1rem' }}>{c.eyebrow}</div>
 <h1 style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: 'clamp(2.5rem, 4.5vw, 3.75rem)', fontWeight: 500, letterSpacing: '0.005em', lineHeight: 1.1, marginBottom: '0.85rem', color: '#F7EFDD' }}>
-Bonjour, <span className="rx-gold-text" style={{ fontStyle: 'italic' }}>{displayName}</span>
+{c.hello} <span className="rx-gold-text" style={{ fontStyle: 'italic' }}>{displayName}</span>
 </h1>
 <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.98rem', fontWeight: 300, letterSpacing: '0.02em' }}>
-Votre programme personnalisé vous attend.
+{c.waiting}
 </p>
 </div>
 
@@ -83,12 +119,12 @@ Votre programme personnalisé vous attend.
 <Crown style={{ width: '24px', height: '24px', color: '#0a0a0a' }} strokeWidth={1.5} />
 </div>
 <div>
-<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.35rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>Membre Premium</div>
-<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', fontWeight: 300, marginTop: '2px' }}>Accès illimité à toutes les fonctionnalités</div>
+<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.35rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>{c.premium}</div>
+<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', fontWeight: 300, marginTop: '2px' }}>{c.premiumDesc}</div>
 </div>
 </div>
 <Link href="/dashboard/coach" className="rx-btn" style={{ textDecoration: 'none' }}>
-Parler à mon coach <ChevronRight style={{ width: '15px', height: '15px' }} />
+{c.talk} <ChevronRight style={{ width: '15px', height: '15px' }} />
 </Link>
 </div>
 
@@ -100,8 +136,8 @@ Parler à mon coach <ChevronRight style={{ width: '15px', height: '15px' }} />
 <action.icon style={{ width: '21px', height: '21px', color: action.gold ? GOLD_LIGHT : 'rgba(255,255,255,0.6)' }} strokeWidth={1.4} />
 </div>
 <div>
-<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.4rem', fontWeight: 600, color: action.gold ? GOLD : '#fff', marginBottom: '5px', letterSpacing: '0.01em' }}>{action.label}</div>
-<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.45)', fontWeight: 300 }}>{action.sub}</div>
+<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.4rem', fontWeight: 600, color: action.gold ? GOLD : '#fff', marginBottom: '5px', letterSpacing: '0.01em' }}>{(c.qa as Record<string, string[]>)[action.href]?.[0] ?? action.label}</div>
+<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.45)', fontWeight: 300 }}>{(c.qa as Record<string, string[]>)[action.href]?.[1] ?? action.sub}</div>
 </div>
 <ChevronRight style={{ width: '16px', height: '16px', color: action.gold ? GOLD : 'rgba(255,255,255,0.3)', marginTop: 'auto', alignSelf: 'flex-end' }} />
 </Link>
@@ -111,9 +147,9 @@ Parler à mon coach <ChevronRight style={{ width: '15px', height: '15px' }} />
 {/* Stats bar */}
 <div className="rx-card rx-fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: '3.5rem', padding: '2.25rem 2.4rem' }}>
 <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.32)', width: '100%', marginBottom: '0.5rem' }}>
-Vue rapide
+{c.quick}
 </div>
-{[['Entraînements', '0 ce mois'], ['Calories', '0 aujourd’hui'], ['Poids actuel', 'Non renseigné'], ['Objectif', 'Non défini']].map(([l, v]) => (
+{c.stats.map(([l, v]) => (
 <div key={l}>
 <div className="rx-gold-text" style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '2.1rem', fontWeight: 600, letterSpacing: '0.01em' }}>{v.split(' ')[0]}</div>
 <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.42)', marginTop: '7px', textTransform: 'uppercase', letterSpacing: '0.15em' }}>{l}</div>
