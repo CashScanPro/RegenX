@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Zap } from 'lucide-react';
+import { getServerLang } from '@/lib/i18n-server';
 
 export const metadata = {
   title: 'Politique de Confidentialité | RegenX',
@@ -12,6 +13,7 @@ const DPO_EMAIL = 'jlshop06190@gmail.com';
 const LEGAL_EMAIL = 'jlshop06190@gmail.com';
 
 export default function PrivacyPage() {
+  if (getServerLang() === 'en') return <PrivacyEn />;
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Nav */}
@@ -233,3 +235,225 @@ export default function PrivacyPage() {
     </main>
   );
               }
+
+function PrivacyEn() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-white">
+      <nav className="border-b border-white/5 px-4 py-4">
+        <div className="max-w-4xl mx-auto flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-7 h-7 bg-emerald-500 rounded-lg flex items-center justify-center">
+              <Zap className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-black text-lg">RegenX</span>
+          </Link>
+        </div>
+      </nav>
+
+      <div className="max-w-4xl mx-auto px-4 py-16">
+        <h1 className="text-4xl font-black mb-2">Privacy Policy</h1>
+        <p className="text-slate-400 mb-4">Last updated: 1 May 2026</p>
+        <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 text-emerald-300 text-sm mb-12">
+          At RegenX, protecting your personal data is a priority.
+          This policy complies with the <strong>General Data Protection Regulation (GDPR) — Regulation (EU) 2016/679</strong>.
+        </div>
+
+        <div className="space-y-10 text-slate-300 leading-relaxed">
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">1. Data controller</h2>
+            <p>
+              The data controller is <strong>RegenX, sole proprietorship (French auto-entrepreneur)</strong>, registered in France.
+              For any question about your personal data, contact our Data Protection Officer (DPO):{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">2. Data we collect</h2>
+            <p className="mb-3">We only collect the data needed for the service to work:</p>
+
+            <div className="space-y-4">
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Account data</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>First and last name</li>
+                  <li>Email address</li>
+                  <li>Password (hashed, never stored in plain text)</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Fitness profile data</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>Age, weight, height, biological sex (to calculate macros)</li>
+                  <li>Fitness goals, fitness level, dietary restrictions</li>
+                  <li>Workout history and progress tracking</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Technical data</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>IP address (anonymized after 30 days)</li>
+                  <li>Browser type and operating system</li>
+                  <li>Pages visited and session length (anonymous analytics)</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Payment data</h3>
+                <p className="text-slate-400 text-sm">
+                  We store <strong className="text-white">no bank card data</strong>.
+                  Payments are processed exclusively by Stripe (PCI-DSS Level 1 certified).
+                  Only an anonymized Stripe identifier is kept.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">3. Legal bases and purposes</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-white/10">
+                    <th className="text-left py-2 pr-4 text-white font-semibold">Purpose</th>
+                    <th className="text-left py-2 pr-4 text-white font-semibold">Legal basis</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-400">
+                  {[
+                    ['Providing the RegenX service', 'Performance of a contract (Art. 6.1.b)'],
+                    ['Personalizing AI programs', 'Performance of a contract (Art. 6.1.b)'],
+                    ['Sending transactional emails', 'Performance of a contract (Art. 6.1.b)'],
+                    ['Anonymous analytics (PostHog)', 'Legitimate interest (Art. 6.1.f)'],
+                    ['Marketing newsletter (optional)', 'Consent (Art. 6.1.a)'],
+                    ['Legal and accounting obligations', 'Legal obligation (Art. 6.1.c)'],
+                  ].map(([fin, base]) => (
+                    <tr key={fin} className="border-b border-white/5">
+                      <td className="py-2 pr-4">{fin}</td>
+                      <td className="py-2">{base}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">4. Hosting and data transfers</h2>
+            <p className="mb-3">
+              Your data is hosted <strong className="text-white">exclusively in Europe</strong>:
+            </p>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li><strong className="text-white">Supabase EU</strong> (Paris, France) — database and authentication</li>
+              <li><strong className="text-white">Vercel EU</strong> — web app hosting</li>
+              <li><strong className="text-white">PostHog EU</strong> — anonymous analytics, no third-party cookies</li>
+              <li><strong className="text-white">Stripe</strong> — secure payments, PCI-DSS certified</li>
+            </ul>
+            <p className="mt-3">
+              No data is transferred to countries outside the EU/EEA without appropriate safeguards (standard contractual clauses).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">5. Retention periods</h2>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li>Active account data: kept for the whole subscription period + 3 years</li>
+              <li>Data after account deletion: erased within 30 days</li>
+              <li>Billing data: 10 years (legal accounting obligation)</li>
+              <li>Technical logs: 12 months maximum</li>
+              <li>Anonymized analytics data: 24 months</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">6. Your GDPR rights</h2>
+            <p className="mb-3">Under the GDPR, you have the following rights:</p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                ['Right of access', 'Get a copy of all your data'],
+                ['Right to rectification', 'Correct inaccurate data'],
+                ['Right to erasure', 'Delete your account and data'],
+                ['Right to data portability', 'Export your data as JSON/CSV'],
+                ['Right to object', 'Object to marketing processing'],
+                ['Right to restriction', 'Freeze the processing of your data'],
+              ].map(([droit, desc]) => (
+                <div key={droit} className="bg-white/3 border border-white/8 rounded-lg p-3">
+                  <div className="font-semibold text-white text-sm">{droit}</div>
+                  <div className="text-slate-400 text-xs mt-1">{desc}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4">
+              To exercise your rights:{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>.
+              We reply within 30 days at most.
+            </p>
+            <p className="mt-2">
+              You can also lodge a complaint with the{' '}
+              <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">CNIL</a>
+              {' '}(the French data protection authority).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">7. Cookies and trackers</h2>
+            <p className="mb-3">We only use:</p>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li><strong className="text-white">Session cookies</strong> — essential for authentication (duration: session)</li>
+              <li><strong className="text-white">PostHog analytics</strong> — no third-party cookies, anonymized data, hosted in the EU</li>
+            </ul>
+            <p className="mt-3 text-slate-400">
+              We use <strong className="text-white">no advertising or cross-site tracking cookies</strong>.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">8. Data security</h2>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li>TLS 1.3 encryption for all communications</li>
+              <li>AES-256 encryption at rest for sensitive data</li>
+              <li>Data access restricted to authorized personnel</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">9. Artificial intelligence</h2>
+            <p>
+              RegenX uses AI models (OpenAI) to generate personalized programs.
+              Your fitness profile data is sent to the OpenAI API in pseudonymized form,
+              solely to generate content. OpenAI is contractually bound by confidentiality
+              obligations and does not use this data to train its models.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">10. Changes</h2>
+            <p>
+              We may change this policy at any time. If there is a substantial change,
+              you will be notified by email 30 days before it takes effect. The current version
+              is always available on this page.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">11. DPO contact</h2>
+            <p>
+              Data Protection Officer:{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
+              <br />
+              General questions:{' '}
+              <a href={`mailto:${LEGAL_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{LEGAL_EMAIL}</a>
+            </p>
+          </section>
+
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-wrap gap-4 text-sm text-slate-500">
+          <Link href="/terms" className="hover:text-white transition">Terms of use</Link>
+          <Link href="/contact" className="hover:text-white transition">Contact</Link>
+          <Link href="/" className="hover:text-white transition">{"Back to home"}</Link>
+        </div>
+      </div>
+    </main>
+  );
+}
