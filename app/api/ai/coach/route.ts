@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
-import { isSubscriptionActive } from '@/lib/supabase/server';
-import { chatWithCoach } from '@/lib/openai';
+import { createClient, isSubscriptionActive } from '@/lib/supabase/server';
+import { claudeStream, isClaudeConfigured, type ChatMessage } from '@/lib/claude';
+import { coachContext, COACH_SYSTEM } from '@/lib/plans';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,37 +19,30 @@ export async function POST(req: NextRequest) {
     if (!active) {
       return NextResponse.json({ error: 'Subscription required', code: 'SUBSCRIPTION_REQUIRED' }, { status: 402 });
     }
+    if (!isClaudeConfigured()) {
+      return NextResponse.json({ error: 'AI not configured', code: 'NOT_CONFIGURED' }, { status: 503 });
+    }
 
-    const { messages, userContext } = await req.json();
+    const { messages } = await req.json();
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json({ error: 'Invalid messages' }, { status: 400 });
     }
 
-    const stream = await chatWithCoach(messages, userContext);
-
-    const encoder = new TextEncoder();
-    const readable = new ReadableStream({
-      async start(controller) {
-        try {
-          for await (const chunk of stream) {
-            const content = chunk.choices?.[0]?.delta?.content || '';
-            if (content) controller.enqueue(encoder.encode(content));
-          }
-          controller.close();
-        } catch (e) {
-          controller.error(e);
-        }
-      },
+    // The client profile, recent tracking and performances are loaded server-side
+    const context = await coachContext(supabase, user);
+    const stream = await claudeStream({
+      system: `${COACH_SYSTEM}\n\n${context}`,
+      messages: messages as ChatMessage[],
     });
 
-    return new Response(readable, {
+    return new Response(stream, {
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': 'no-store',
       },
     });
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error('coach error', e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    return NextResponse.json({ error: 'Coach error' }, { status: 500 });
   }
 }
