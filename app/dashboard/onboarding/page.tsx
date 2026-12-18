@@ -4,6 +4,90 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Zap, Brain, Dumbbell, Apple, TrendingUp, User, Save, ShieldCheck } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
+
+const COPY = {
+  fr: {
+    nav: {"/dashboard": "Vue d’ensemble", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Entraînements", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progression", "/account": "Mon compte"},
+    labels: {"perte_poids": "Perte de poids", "prise_muscle": "Prise de muscle", "force": "Force", "endurance": "Endurance", "mobilite": "Mobilité / souplesse", "forme_generale": "Forme générale", "beginner": "Débutant", "intermediate": "Intermédiaire", "advanced": "Avancé", "salle": "Salle de sport", "maison": "Maison (peu de matériel)", "exterieur": "Extérieur", "balanced": "Équilibrée", "keto": "Keto", "vegan": "Vegan", "vegetarian": "Végétarienne", "paleo": "Paléo", "mediterranean": "Méditerranéenne"},
+    errWord: "Erreur",
+    errHeight: "Erreur : merci d’indiquer une taille valide (entre 90 et 250 cm).",
+    errWeight: "Erreur : merci d’indiquer un poids valide (entre 30 et 300 kg).",
+    errConsent: "Erreur : merci d’autoriser l’utilisation de vos données de santé, ou de laisser le champ vide.",
+    errPrefix: "Erreur : ",
+    saveImpossible: "sauvegarde impossible.",
+    saved: "Profil enregistré ! Redirection…",
+    netErr: "Erreur réseau. Réessayez.",
+    eyebrow: "★ Personnalisation Premium",
+    title: "Mon profil sportif",
+    sub: "Ces informations permettent à l’IA de générer vos programmes sur-mesure.",
+    general: "Informations générales",
+    fullName: "Nom complet",
+    namePh: "Jean Dupont",
+    dob: "Date de naissance",
+    gender: "Genre",
+    male: "Homme",
+    female: "Femme",
+    other: "Autre",
+    height: "Taille (cm) *",
+    weight: "Poids (kg) *",
+    required: "* Taille et poids requis pour personnaliser vos programmes.",
+    goalsLevel: "Objectifs & niveau",
+    goals: "Objectifs (plusieurs choix)",
+    level: "Niveau",
+    days: "Jours / semaine",
+    equipment: "Matériel",
+    diet: "Type d’alimentation",
+    health: "Santé & blessures (optionnel)",
+    healthDesc: "Indiquez toute condition à prendre en compte (ex. spondylarthrite, blessure au genou, hernie…). L’IA adaptera vos exercices en conséquence. Champ facultatif.",
+    healthPh: "Ex : spondylarthrite ankylosante — éviter les impacts et les charges lourdes sur le rachis lombaire.",
+    consent: "J’autorise l’utilisation de mes données de santé pour personnaliser mes programmes.",
+    consentNote: "(obligatoire si le champ ci-dessus est rempli)",
+    saving: "Enregistrement…",
+    save: "Enregistrer mon profil",
+    disclaimer: "Les conseils sport/nutrition générés ne remplacent pas un avis médical. Consultez un professionnel de santé, en particulier en cas de pathologie.",
+  },
+  en: {
+    nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account"},
+    labels: {"perte_poids": "Weight loss", "prise_muscle": "Muscle gain", "force": "Strength", "endurance": "Endurance", "mobilite": "Mobility / flexibility", "forme_generale": "General fitness", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced", "salle": "Gym", "maison": "Home (little equipment)", "exterieur": "Outdoors", "balanced": "Balanced", "keto": "Keto", "vegan": "Vegan", "vegetarian": "Vegetarian", "paleo": "Paleo", "mediterranean": "Mediterranean"},
+    errWord: "Error",
+    errHeight: "Error: please enter a valid height (between 90 and 250 cm).",
+    errWeight: "Error: please enter a valid weight (between 30 and 300 kg).",
+    errConsent: "Error: please allow the use of your health data, or leave the field empty.",
+    errPrefix: "Error: ",
+    saveImpossible: "unable to save.",
+    saved: "Profile saved! Redirecting…",
+    netErr: "Network error. Please try again.",
+    eyebrow: "★ Premium personalization",
+    title: "My fitness profile",
+    sub: "This information lets the AI generate your custom programs.",
+    general: "General information",
+    fullName: "Full name",
+    namePh: "John Smith",
+    dob: "Date of birth",
+    gender: "Gender",
+    male: "Male",
+    female: "Female",
+    other: "Other",
+    height: "Height (cm) *",
+    weight: "Weight (kg) *",
+    required: "* Height and weight are required to personalize your programs.",
+    goalsLevel: "Goals & level",
+    goals: "Goals (multiple choice)",
+    level: "Level",
+    days: "Days / week",
+    equipment: "Equipment",
+    diet: "Diet type",
+    health: "Health & injuries (optional)",
+    healthDesc: "List any condition to take into account (e.g. spondyloarthritis, knee injury, hernia…). The AI will adapt your exercises accordingly. Optional field.",
+    healthPh: "E.g. ankylosing spondylitis — avoid impacts and heavy loads on the lower back.",
+    consent: "I allow the use of my health data to personalize my programs.",
+    consentNote: "(required if the field above is filled in)",
+    saving: "Saving…",
+    save: "Save my profile",
+    disclaimer: "The generated training/nutrition advice does not replace medical advice. Consult a health professional, especially if you have a medical condition.",
+  },
+};
 
 const GOLD = '#C8922A';
 
@@ -51,6 +135,8 @@ const labelCls = 'block text-xs font-semibold mb-2 uppercase tracking-wider';
 const labelStyle = { color: 'rgba(255,255,255,0.4)' };
 
 export default function OnboardingPage() {
+  const { lang } = useTranslation();
+  const c = COPY[lang];
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -124,16 +210,16 @@ export default function OnboardingPage() {
     const h = Number(form.height_cm);
     const w = Number(form.weight_kg);
     if (!form.height_cm || h < 90 || h > 250) {
-      setMsg('Erreur : merci d’indiquer une taille valide (entre 90 et 250 cm).');
+      setMsg(c.errHeight);
       return;
     }
     if (!form.weight_kg || w < 30 || w > 300) {
-      setMsg('Erreur : merci d’indiquer un poids valide (entre 30 et 300 kg).');
+      setMsg(c.errWeight);
       return;
     }
 
     if (form.health_note.trim() && !form.health_consent) {
-      setMsg('Erreur : merci d’autoriser l’utilisation de vos données de santé, ou de laisser le champ vide.');
+      setMsg(c.errConsent);
       return;
     }
 
@@ -159,13 +245,13 @@ export default function OnboardingPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setMsg(`Erreur : ${data.error || 'sauvegarde impossible.'}`);
+        setMsg(`${c.errPrefix}${data.error || c.saveImpossible}`);
       } else {
-        setMsg('Profil enregistré ! Redirection…');
+        setMsg(c.saved);
         setTimeout(() => router.push('/dashboard'), 900);
       }
     } catch {
-      setMsg('Erreur réseau. Réessayez.');
+      setMsg(c.netErr);
     } finally {
       setSaving(false);
     }
@@ -183,7 +269,7 @@ export default function OnboardingPage() {
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} className="rx-nav-link">
               <item.icon style={{ width: '16px', height: '16px', flexShrink: 0 }} />
-              {item.label}
+              {(c.nav as Record<string, string>)[item.href] ?? item.label}
             </Link>
           ))}
         </nav>
@@ -191,62 +277,62 @@ export default function OnboardingPage() {
 
       <main className="lg:ml-[250px] min-h-screen">
         <header className="sticky top-0 z-10 px-6 py-4" style={{ background: 'rgba(10,9,7,0.72)', backdropFilter: 'blur(18px) saturate(130%)', WebkitBackdropFilter: 'blur(18px) saturate(130%)', borderBottom: '1px solid rgba(200,146,42,0.18)' }}>
-          <div className="rx-eyebrow" style={{ marginBottom: '2px' }}>★ Personnalisation Premium</div>
-          <h1 style={{ color: '#fff', fontWeight: 800, fontSize: '1.05rem' }}>Mon profil sportif</h1>
-          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>Ces informations permettent à l’IA de générer vos programmes sur-mesure.</p>
+          <div className="rx-eyebrow" style={{ marginBottom: '2px' }}>{c.eyebrow}</div>
+          <h1 style={{ color: '#fff', fontWeight: 800, fontSize: '1.05rem' }}>{c.title}</h1>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>{c.sub}</p>
         </header>
 
         <form onSubmit={handleSubmit} className="px-6 py-8 max-w-3xl mx-auto">
           {msg && (
-            <div className="rx-fade-up" style={msg.includes('Erreur') ? { padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontSize: '0.85rem', color: '#f87171', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' } : { padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontSize: '0.85rem', color: GOLD, background: 'rgba(200,146,42,0.08)', border: '1px solid rgba(200,146,42,0.2)' }}>
+            <div className="rx-fade-up" style={msg.startsWith(c.errWord) ? { padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontSize: '0.85rem', color: '#f87171', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' } : { padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', fontSize: '0.85rem', color: GOLD, background: 'rgba(200,146,42,0.08)', border: '1px solid rgba(200,146,42,0.2)' }}>
               {msg}
             </div>
           )}
 
           <div className="rx-card-gold" style={{ marginBottom: '1.5rem' }}>
-            <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem', marginBottom: '1.25rem' }}>Informations générales</h3>
+            <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem', marginBottom: '1.25rem' }}>{c.general}</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label className={labelCls} style={labelStyle}>Nom complet</label>
-                <input type="text" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle} placeholder="Jean Dupont" />
+                <label className={labelCls} style={labelStyle}>{c.fullName}</label>
+                <input type="text" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle} placeholder={c.namePh} />
               </div>
               <div>
-                <label className={labelCls} style={labelStyle}>Date de naissance</label>
+                <label className={labelCls} style={labelStyle}>{c.dob}</label>
                 <input type="date" value={form.date_of_birth} onChange={(e) => setForm({ ...form, date_of_birth: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle} />
               </div>
               <div>
-                <label className={labelCls} style={labelStyle}>Genre</label>
+                <label className={labelCls} style={labelStyle}>{c.gender}</label>
                 <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle}>
                   <option value="">—</option>
-                  <option value="male">Homme</option>
-                  <option value="female">Femme</option>
-                  <option value="other">Autre</option>
+                  <option value="male">{c.male}</option>
+                  <option value="female">{c.female}</option>
+                  <option value="other">{c.other}</option>
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className={labelCls} style={labelStyle}>Taille (cm) *</label>
+                  <label className={labelCls} style={labelStyle}>{c.height}</label>
                   <input type="number" step="0.1" min="90" max="250" required value={form.height_cm} onChange={(e) => setForm({ ...form, height_cm: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle} placeholder="173" />
                 </div>
                 <div>
-                  <label className={labelCls} style={labelStyle}>Poids (kg) *</label>
+                  <label className={labelCls} style={labelStyle}>{c.weight}</label>
                   <input type="number" step="0.1" min="30" max="300" required value={form.weight_kg} onChange={(e) => setForm({ ...form, weight_kg: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle} placeholder="54" />
                 </div>
               </div>
             </div>
-            <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.72rem', marginTop: '0.75rem' }}>* Taille et poids requis pour personnaliser vos programmes.</p>
+            <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.72rem', marginTop: '0.75rem' }}>{c.required}</p>
           </div>
 
           <div className="rx-card-gold" style={{ marginBottom: '1.5rem' }}>
-            <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem', marginBottom: '1.25rem' }}>Objectifs & niveau</h3>
+            <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem', marginBottom: '1.25rem' }}>{c.goalsLevel}</h3>
 
-            <label className={labelCls} style={labelStyle}>Objectifs (plusieurs choix)</label>
+            <label className={labelCls} style={labelStyle}>{c.goals}</label>
             <div className="flex flex-wrap gap-2 mb-5">
               {GOALS.map((g) => {
                 const active = form.fitness_goals.includes(g.value);
                 return (
                   <button type="button" key={g.value} onClick={() => toggleGoal(g.value)} className="px-4 py-2 rounded-full text-sm transition-all" style={active ? { background: GOLD, color: '#0a0a0a', fontWeight: 700, border: '1px solid ' + GOLD } : { background: '#161616', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                    {g.label}
+                    {(c.labels as Record<string, string>)[g.value] ?? g.label}
                   </button>
                 );
               })}
@@ -254,29 +340,29 @@ export default function OnboardingPage() {
 
             <div className="grid md:grid-cols-3 gap-4">
               <div>
-                <label className={labelCls} style={labelStyle}>Niveau</label>
+                <label className={labelCls} style={labelStyle}>{c.level}</label>
                 <select value={form.fitness_level} onChange={(e) => setForm({ ...form, fitness_level: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle}>
-                  {LEVELS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+                  {LEVELS.map((l) => <option key={l.value} value={l.value}>{(c.labels as Record<string, string>)[l.value] ?? l.label}</option>)}
                 </select>
               </div>
               <div>
-                <label className={labelCls} style={labelStyle}>Jours / semaine</label>
+                <label className={labelCls} style={labelStyle}>{c.days}</label>
                 <select value={form.days_per_week} onChange={(e) => setForm({ ...form, days_per_week: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle}>
                   {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={String(n)}>{n}</option>)}
                 </select>
               </div>
               <div>
-                <label className={labelCls} style={labelStyle}>Matériel</label>
+                <label className={labelCls} style={labelStyle}>{c.equipment}</label>
                 <select value={form.equipment} onChange={(e) => setForm({ ...form, equipment: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle}>
-                  {EQUIPMENT.map((eq) => <option key={eq.value} value={eq.value}>{eq.label}</option>)}
+                  {EQUIPMENT.map((eq) => <option key={eq.value} value={eq.value}>{(c.labels as Record<string, string>)[eq.value] ?? eq.label}</option>)}
                 </select>
               </div>
             </div>
 
             <div className="mt-4">
-              <label className={labelCls} style={labelStyle}>Type d’alimentation</label>
+              <label className={labelCls} style={labelStyle}>{c.diet}</label>
               <select value={form.diet_type} onChange={(e) => setForm({ ...form, diet_type: e.target.value })} className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none" style={inputStyle}>
-                {DIETS.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+                {DIETS.map((d) => <option key={d.value} value={d.value}>{(c.labels as Record<string, string>)[d.value] ?? d.label}</option>)}
               </select>
             </div>
           </div>
@@ -284,10 +370,10 @@ export default function OnboardingPage() {
           <div className="rx-card-gold" style={{ marginBottom: '1.5rem', borderColor: 'rgba(200,146,42,0.35)' }}>
             <div className="flex items-center gap-2 mb-2">
               <ShieldCheck style={{ width: '18px', height: '18px', color: GOLD }} />
-              <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem' }}>Santé & blessures (optionnel)</h3>
+              <h3 style={{ fontWeight: 800, color: '#fff', fontSize: '1.05rem' }}>{c.health}</h3>
             </div>
             <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.78rem', marginBottom: '1rem' }}>
-              Indiquez toute condition à prendre en compte (ex. spondylarthrite, blessure au genou, hernie…). L’IA adaptera vos exercices en conséquence. Champ facultatif.
+              {c.healthDesc}
             </p>
             <textarea
               value={form.health_note}
@@ -296,23 +382,23 @@ export default function OnboardingPage() {
               maxLength={500}
               className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none"
               style={inputStyle}
-              placeholder="Ex : spondylarthrite ankylosante — éviter les impacts et les charges lourdes sur le rachis lombaire."
+              placeholder={c.healthPh}
             />
             <div className="mt-4 flex items-start gap-3">
               <input type="checkbox" id="health_consent" checked={form.health_consent} onChange={(e) => setForm({ ...form, health_consent: e.target.checked })} className="w-4 h-4 mt-0.5" style={{ accentColor: GOLD }} />
               <label htmlFor="health_consent" className="text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                J’autorise l’utilisation de mes données de santé pour personnaliser mes programmes. <span style={{ color: 'rgba(255,255,255,0.35)' }}>(obligatoire si le champ ci-dessus est rempli)</span>
+                {c.consent} <span style={{ color: 'rgba(255,255,255,0.35)' }}>{c.consentNote}</span>
               </label>
             </div>
           </div>
 
           <button type="submit" disabled={saving} className="rx-btn-gold" style={{ width: '100%', justifyContent: 'center', opacity: saving ? 0.6 : 1 }}>
             <Save style={{ width: '16px', height: '16px' }} />
-            {saving ? 'Enregistrement…' : 'Enregistrer mon profil'}
+            {saving ? c.saving : c.save}
           </button>
 
           <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.72rem', textAlign: 'center', marginTop: '1rem' }}>
-            Les conseils sport/nutrition générés ne remplacent pas un avis médical. Consultez un professionnel de santé, en particulier en cas de pathologie.
+            {c.disclaimer}
           </p>
         </form>
       </main>
