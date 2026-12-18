@@ -1,6 +1,13 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+
+const LANG_COOKIE = 'regenx_lang';
+
+function writeLangCookie(l: Lang) {
+  document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+}
 
 export type Lang = 'fr' | 'en';
 
@@ -265,6 +272,7 @@ const LangContext = createContext<LangContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('fr');
+  const router = useRouter();
 
   useEffect(() => {
     const stored = (typeof window !== 'undefined' && localStorage.getItem('regenx_lang')) as Lang | null;
@@ -272,6 +280,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLangState(stored);
       document.documentElement.lang = stored;
     }
+    // Keep the cookie in sync so server-rendered pages use the same language
+    const effective: Lang = stored === 'en' ? 'en' : 'fr';
+    const match = document.cookie.match(/(?:^|; )regenx_lang=(fr|en)/);
+    const cookieLang = match ? match[1] : null;
+    if (cookieLang !== effective) {
+      writeLangCookie(effective);
+      if (effective === 'en' || cookieLang === 'en') router.refresh();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function setLang(l: Lang) {
@@ -279,6 +296,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (typeof window !== 'undefined') {
       localStorage.setItem('regenx_lang', l);
       document.documentElement.lang = l;
+      writeLangCookie(l);
+      router.refresh();
     }
   }
 
