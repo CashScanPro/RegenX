@@ -27,6 +27,17 @@ const COPY = {
     delete: "Delete my account",
     deleting: "Deleting...",
   },
+  it: {
+    file: "regenx-i-miei-dati.json",
+    confirm: "Vuoi davvero eliminare definitivamente il tuo account? Questa azione è irreversibile.",
+    title: "I miei diritti GDPR",
+    sub: "Gestisci i tuoi dati personali",
+    export: "Esporta i miei dati",
+    done: "Scaricato!",
+    dl: "Scarica",
+    delete: "Elimina il mio account",
+    deleting: "Eliminazione...",
+  },
 };
 
 export default function GDPRPage() {

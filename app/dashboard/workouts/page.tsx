@@ -58,6 +58,31 @@ const COPY = {
     unlockA: "Weeks",
     unlockB: "–12 unlock automatically as you progress.",
   },
+  it: {
+    nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account"},
+    logoAlt: "RegenX — Torna alla home",
+    logout: "Esci",
+    eyebrow: "★ Programma personalizzato",
+    title: "Allenamenti",
+    program: "Programma",
+    outdoor: "all’aperto e calisthenics",
+    home: "a casa",
+    homeLong: "Casa e poca attrezzatura",
+    gym: "pesi in palestra",
+    week: "Settimana",
+    ofProgram: "% del programma",
+    perWeek: "4 sedute / settimana",
+    outdoorLong: "All’aperto e corpo libero",
+    gymLong: "Sala pesi",
+    ofPhase: "/3 della fase",
+    exercises: "esercizi",
+    exercise: "Esercizio",
+    setsReps: "Serie×Rip.",
+    rest: "Recupero",
+    note: "Nota del coach",
+    unlockA: "Le settimane",
+    unlockB: "–12 si sbloccano automaticamente man mano che progredisci.",
+  },
 };
 
 const GOLD = '#C8922A';
@@ -391,6 +416,111 @@ const programmeEn: Record<number, PhaseProg> = {
   },
 };
 
+const programmeIt: Record<number, PhaseProg> = {
+  1: {
+    titre: 'Fondamenta',
+    type: 'salle',
+    seances: [
+      { jour: 'Lunedì', nom: 'Push — Petto e spalle', exercices: [
+        { nom: 'Panca piana con bilanciere', series: '4×8', repos: '90s', note: 'Carico moderato, priorità alla tecnica' },
+        { nom: 'Panca inclinata con manubri', series: '3×10', repos: '75s' },
+        { nom: 'Alzate laterali', series: '3×15', repos: '60s' },
+        { nom: 'Piegamenti a presa larga', series: '3×12', repos: '60s' },
+        { nom: 'Face pull ai cavi', series: '3×15', repos: '60s', note: 'Cavo alto' },
+      ]},
+      { jour: 'Martedì', nom: 'Pull — Schiena e bicipiti', exercices: [
+        { nom: 'Trazioni a presa prona', series: '4×6', repos: '90s', note: 'Assistite se necessario' },
+        { nom: 'Rematore con bilanciere', series: '4×8', repos: '90s' },
+        { nom: 'Lat machine', series: '3×12', repos: '60s' },
+        { nom: 'Curl con bilanciere', series: '3×10', repos: '60s' },
+        { nom: 'Curl a martello', series: '3×12', repos: '60s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Gambe — Quadricipiti e glutei', exercices: [
+        { nom: 'Squat con bilanciere', series: '5×5', repos: '120s', note: '70% del massimale' },
+        { nom: 'Leg press', series: '4×10', repos: '90s' },
+        { nom: 'Affondi in camminata', series: '3×12', repos: '75s' },
+        { nom: 'Leg extension', series: '3×15', repos: '60s' },
+        { nom: 'Calf raise in piedi', series: '4×20', repos: '45s' },
+      ]},
+      { jour: 'Venerdì', nom: 'Full Body — Forza e core', exercices: [
+        { nom: 'Stacco da terra', series: '4×5', repos: '120s', note: 'La tecnica prima di tutto' },
+        { nom: 'Military press', series: '3×8', repos: '90s' },
+        { nom: 'Rematore con manubrio a un braccio', series: '3×10', repos: '75s' },
+        { nom: 'Plank', series: '3×45s', repos: '45s' },
+        { nom: 'Russian twist', series: '3×20', repos: '45s' },
+      ]},
+    ],
+  },
+  2: {
+    titre: 'Progressione',
+    type: 'salle',
+    seances: [
+      { jour: 'Lunedì', nom: 'Push — Volume +10%', exercices: [
+        { nom: 'Panca piana con bilanciere', series: '4×10', repos: '90s', note: '+2,5 kg rispetto alla S1' },
+        { nom: 'Panca inclinata con manubri', series: '4×10', repos: '75s' },
+        { nom: 'Alzate laterali', series: '4×15', repos: '60s' },
+        { nom: 'Dip zavorrati', series: '3×8', repos: '90s' },
+        { nom: 'Croci ai cavi', series: '3×15', repos: '60s' },
+      ]},
+      { jour: 'Martedì', nom: 'Pull — Volume +10%', exercices: [
+        { nom: 'Trazioni a presa prona', series: '4×8', repos: '90s' },
+        { nom: 'Rematore con bilanciere', series: '4×10', repos: '90s', note: '+2,5 kg rispetto alla S1' },
+        { nom: 'Lat machine', series: '4×12', repos: '60s' },
+        { nom: 'Curl con bilanciere', series: '4×10', repos: '60s' },
+        { nom: 'Curl di concentrazione', series: '3×12', repos: '60s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Gambe — Volume +10%', exercices: [
+        { nom: 'Squat con bilanciere', series: '5×6', repos: '120s', note: '+5 kg rispetto alla S1' },
+        { nom: 'Leg press', series: '4×12', repos: '90s' },
+        { nom: 'Squat bulgaro', series: '3×10', repos: '75s' },
+        { nom: 'Leg curl sdraiato', series: '3×15', repos: '60s' },
+        { nom: 'Calf raise da seduto', series: '4×20', repos: '45s' },
+      ]},
+      { jour: 'Venerdì', nom: 'Full Body — Intensità', exercices: [
+        { nom: 'Stacco da terra', series: '4×6', repos: '120s', note: '+5 kg rispetto alla S1' },
+        { nom: 'Military press', series: '3×10', repos: '90s' },
+        { nom: 'Pullover ai cavi', series: '3×12', repos: '75s' },
+        { nom: 'Plank laterale', series: '3×40s', repos: '45s' },
+        { nom: 'Ruota per addominali', series: '3×12', repos: '60s' },
+      ]},
+    ],
+  },
+  3: {
+    titre: 'Intensificazione',
+    type: 'salle',
+    seances: [
+      { jour: 'Lunedì', nom: 'Push — Pesante', exercices: [
+        { nom: 'Panca piana con bilanciere', series: '5×5', repos: '120s', note: '80% del massimale' },
+        { nom: 'Panca inclinata con bilanciere', series: '4×8', repos: '90s' },
+        { nom: 'Dip zavorrati', series: '4×8', repos: '90s' },
+        { nom: 'Alzate laterali + frontali', series: '3×12', repos: '60s' },
+        { nom: 'Push down tricipiti con corda', series: '3×15', repos: '60s' },
+      ]},
+      { jour: 'Martedì', nom: 'Pull — Pesante', exercices: [
+        { nom: 'Trazioni a presa supina zavorrate', series: '4×6', repos: '90s' },
+        { nom: 'Rematore con bilanciere a busto flesso', series: '5×5', repos: '120s', note: '80% del massimale' },
+        { nom: 'Rematore ai cavi', series: '3×12', repos: '75s' },
+        { nom: 'Curl con bilanciere EZ', series: '4×8', repos: '75s' },
+        { nom: 'Curl con manubri su panca inclinata', series: '3×10', repos: '60s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Gambe — Pesante', exercices: [
+        { nom: 'Squat con bilanciere', series: '5×5', repos: '150s', note: '85% del massimale' },
+        { nom: 'Stacco a gambe tese', series: '4×8', repos: '90s' },
+        { nom: 'Hack squat', series: '3×10', repos: '90s' },
+        { nom: 'Leg press, piedi in alto', series: '3×12', repos: '75s' },
+        { nom: 'Calf raise alla macchina', series: '5×20', repos: '45s' },
+      ]},
+      { jour: 'Venerdì', nom: 'Full Body — Potenza', exercices: [
+        { nom: 'Stacco da gara', series: '3×3', repos: '180s', note: '90% del massimale' },
+        { nom: 'Military press', series: '4×6', repos: '120s' },
+        { nom: 'Trazioni', series: '3×max', repos: '90s' },
+        { nom: 'Plank zavorrato', series: '3×60s', repos: '60s' },
+        { nom: 'Core dinamico', series: '3×20', repos: '45s' },
+      ]},
+    ],
+  },
+};
+
 const programmeExtEn: Record<number, PhaseProg> = {
   1: {
     titre: 'Bodyweight Foundations',
@@ -496,6 +626,111 @@ const programmeExtEn: Record<number, PhaseProg> = {
   },
 };
 
+const programmeExtIt: Record<number, PhaseProg> = {
+  1: {
+    titre: 'Fondamenta a corpo libero',
+    type: 'exterieur',
+    seances: [
+      { jour: 'Lunedì', nom: 'Parte superiore — Push', exercices: [
+        { nom: 'Piegamenti classici', series: '4×12', repos: '60s', note: 'Stringi le scapole' },
+        { nom: 'Piegamenti a diamante', series: '3×10', repos: '75s' },
+        { nom: 'Piegamenti declinati (piedi rialzati)', series: '3×10', repos: '75s' },
+        { nom: 'Dip su panca', series: '3×12', repos: '60s' },
+        { nom: 'Pike push-up', series: '3×10', repos: '60s' },
+      ]},
+      { jour: 'Martedì', nom: 'Parte superiore — Pull', exercices: [
+        { nom: 'Trazioni (sbarra al parco o da porta)', series: '4×6', repos: '90s', note: 'Assistite se necessario' },
+        { nom: 'Rematore con asciugamano', series: '4×10', repos: '75s' },
+        { nom: 'Estensioni lombari Superman', series: '3×15', repos: '60s' },
+        { nom: 'Curl con borsa zavorrata', series: '3×12', repos: '60s' },
+        { nom: 'Retrazione scapolare', series: '3×20', repos: '45s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Parte inferiore', exercices: [
+        { nom: 'Squat a corpo libero', series: '5×20', repos: '60s' },
+        { nom: 'Affondi in camminata', series: '3×12', repos: '60s' },
+        { nom: 'Ponte per glutei', series: '4×20', repos: '45s' },
+        { nom: 'Step-up su panca', series: '3×12', repos: '60s' },
+        { nom: 'Calf raise su una gamba', series: '4×20', repos: '45s' },
+      ]},
+      { jour: 'Sabato', nom: 'HIIT e core', exercices: [
+        { nom: 'Burpees', series: '5×10', repos: '60s' },
+        { nom: 'Mountain climber', series: '3×30s', repos: '45s' },
+        { nom: 'Squat con salto', series: '3×15', repos: '60s' },
+        { nom: 'Plank', series: '4×45s', repos: '45s' },
+        { nom: 'Crunch bicicletta', series: '3×20', repos: '45s' },
+      ]},
+    ],
+  },
+  2: {
+    titre: 'Progressione a corpo libero',
+    type: 'exterieur',
+    seances: [
+      { jour: 'Lunedì', nom: 'Push avanzato', exercices: [
+        { nom: 'Piegamenti dell’arciere', series: '4×8', repos: '75s', note: 'Progressione verso il piegamento a un braccio' },
+        { nom: 'Piegamenti con pausa in basso', series: '3×8', repos: '75s' },
+        { nom: 'Dip alla sbarra bassa', series: '4×10', repos: '75s' },
+        { nom: 'Piegamenti pliometrici', series: '3×8', repos: '90s' },
+        { nom: 'Piegamenti declinati a 45°', series: '3×12', repos: '60s' },
+      ]},
+      { jour: 'Martedì', nom: 'Pull avanzato', exercices: [
+        { nom: 'Trazioni a presa prona', series: '4×8', repos: '90s' },
+        { nom: 'Trazioni australiane', series: '4×12', repos: '75s' },
+        { nom: 'Rematore in L-sit (sbarra bassa)', series: '3×10', repos: '75s' },
+        { nom: 'Curl isometrico con asciugamano', series: '3×45s', repos: '60s' },
+        { nom: 'Face pull con elastico', series: '3×15', repos: '60s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Potenza gambe', exercices: [
+        { nom: 'Pistol squat assistito', series: '4×8', repos: '75s', note: 'Mano sulla sbarra per l’equilibrio' },
+        { nom: 'Squat con salto', series: '4×12', repos: '75s' },
+        { nom: 'Nordic curl (con un compagno)', series: '3×5', repos: '90s' },
+        { nom: 'Affondi con salto', series: '3×10', repos: '75s' },
+        { nom: 'Calf raise con salto', series: '3×20', repos: '45s' },
+      ]},
+      { jour: 'Sabato', nom: 'Circuito di resistenza', exercices: [
+        { nom: 'Sprint 30 m', series: '6×30m', repos: '60s' },
+        { nom: 'Burpee con trazione', series: '4×8', repos: '90s' },
+        { nom: 'Mountain climber veloci', series: '4×30s', repos: '45s' },
+        { nom: 'Rollout con ruota per addominali', series: '3×10', repos: '60s' },
+        { nom: 'Dragon flag (progressione)', series: '3×6', repos: '75s' },
+      ]},
+    ],
+  },
+  3: {
+    titre: 'Padronanza del calisthenics',
+    type: 'exterieur',
+    seances: [
+      { jour: 'Lunedì', nom: 'Push élite', exercices: [
+        { nom: 'Piegamenti a un braccio assistiti', series: '4×5', repos: '90s' },
+        { nom: 'Pseudo planche push-up', series: '3×8', repos: '90s' },
+        { nom: 'Dip alla sbarra bassa zavorrati', series: '4×8', repos: '90s' },
+        { nom: 'Verticale al muro', series: '3×30s', repos: '60s' },
+        { nom: 'Piegamenti con battuta di mani', series: '3×8', repos: '90s' },
+      ]},
+      { jour: 'Martedì', nom: 'Pull élite', exercices: [
+        { nom: 'Trazioni zavorrate', series: '5×5', repos: '90s' },
+        { nom: 'Muscle-up negativi', series: '4×4', repos: '120s' },
+        { nom: 'Progressione front lever', series: '4×20s', repos: '90s' },
+        { nom: 'Trazioni lente a presa supina', series: '3×6', repos: '75s' },
+        { nom: 'Tenuta L-sit', series: '3×20s', repos: '60s' },
+      ]},
+      { jour: 'Giovedì', nom: 'Gambe élite', exercices: [
+        { nom: 'Pistol squat completo', series: '4×6', repos: '75s' },
+        { nom: 'Box jump alto', series: '4×6', repos: '90s' },
+        { nom: 'Nordic curl completo', series: '3×6', repos: '120s' },
+        { nom: 'Affondi con salto zavorrati', series: '3×12', repos: '75s' },
+        { nom: 'Calf raise su una gamba zavorrati', series: '4×20', repos: '45s' },
+      ]},
+      { jour: 'Sabato', nom: 'Skill e cardio', exercices: [
+        { nom: 'Verticale libera', series: '5×tentativi', repos: '60s' },
+        { nom: 'Pratica del muscle-up', series: '5×3', repos: '120s' },
+        { nom: 'Sprint in salita 60 m', series: '6×60m', repos: '90s' },
+        { nom: 'Progressione human flag', series: '3×15s', repos: '90s' },
+        { nom: 'Plank avanzato', series: '3×60s', repos: '60s' },
+      ]},
+    ],
+  },
+};
+
 export default async function WorkoutsPage() {
   const lang = getServerLang();
   const c = COPY[lang];
@@ -516,7 +751,8 @@ export default async function WorkoutsPage() {
   const planType = user.user_metadata?.plan_type || 'salle';
   const isMaison = planType === 'maison';
   const isExterieur = planType === 'exterieur' || planType === 'outdoor' || isMaison;
-  const currentProg = lang === 'en' ? (isExterieur ? programmeExtEn[phase] : programmeEn[phase]) : (isExterieur ? programmeExt[phase] : programme[phase]);
+  const programmes = { fr: [programme, programmeExt], en: [programmeEn, programmeExtEn], it: [programmeIt, programmeExtIt] }[lang];
+  const currentProg = programmes[isExterieur ? 1 : 0][phase];
   const progressPct = Math.round((currentWeek / 12) * 100);
 
   return (
@@ -556,7 +792,7 @@ export default async function WorkoutsPage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Calendar style={{ width: '16px', height: '16px', color: GOLD }} />
-              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: GOLD }}>{c.week} {currentWeek} — Phase {phase} : {currentProg.titre}</span>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: GOLD }}>{c.week} {currentWeek} — {lang === 'it' ? 'Fase' : 'Phase'} {phase} : {currentProg.titre}</span>
             </div>
             <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)' }}>{progressPct}{c.ofProgram}</span>
           </div>

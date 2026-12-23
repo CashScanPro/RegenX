@@ -9,7 +9,7 @@ function writeLangCookie(l: Lang) {
   document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
 }
 
-export type Lang = 'fr' | 'en';
+export type Lang = 'fr' | 'en' | 'it';
 
 export interface Translation {
   nav: { features: string; pricing: string; testimonials: string; login: string; subscribe: string };
@@ -260,7 +260,125 @@ const en: Translation = {
   cookies: { title: 'We use cookies', desc: 'RegenX only uses strictly necessary cookies (authentication) and anonymized analytics hosted in Europe (PostHog EU). No advertising or third-party cookies.', learnMore: 'Learn more', accept: 'Accept', decline: 'Decline', privacy: 'Privacy policy', legal: 'Legal notice', gdpr: 'GDPR rights' },
 };
 
-export const translations: Record<Lang, Translation> = { fr, en };
+const it: Translation = {
+  pricingPage: {
+    back: 'Indietro',
+    eyebrow: 'Prezzi',
+    titleLine1: 'Scegli il tuo livello',
+    titleLine2: 'di performance',
+    subtitle: 'Senza impegno — Disdici quando vuoi — Rimborso entro 14 giorni',
+    popular: 'Popolare',
+    perMonth: '/mese',
+    cta: 'Inizia',
+    legalNote: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
+    plans: [
+      { tagline: 'Per iniziare la tua trasformazione', features: ['Coach IA 2 ore al giorno', 'Programmi sportivi di base', 'Piani nutrizionali semplici', 'Monitoraggio di base', 'App mobile inclusa', 'Conforme al GDPR'] },
+      { tagline: 'L’esperienza premium completa', features: ['Coach IA illimitato 24 ore su 24', 'Programmi personalizzati', 'Piani nutrizionali su misura', 'Monitoraggio avanzato', 'App mobile inclusa', 'Assistenza prioritaria', 'Conforme al GDPR'] },
+      { tagline: 'Per coach e squadre sportive', features: ['Tutto il piano Pro', 'Dashboard per il coach', 'Monitoraggio del team in tempo reale', 'Report sulle prestazioni', 'Assistenza dedicata 24 ore su 24', 'Conforme al GDPR'] },
+    ],
+    badges: [
+      { label: 'Conforme al GDPR', sub: 'Ospitato in Europa' },
+      { label: 'Senza impegno', sub: 'Disdici quando vuoi' },
+      { label: 'Rimborso', sub: 'Entro 14 giorni' },
+      { label: 'IA esclusiva', sub: 'Coach 100% personalizzato' },
+    ],
+  },
+  nav: {
+    features: 'Funzionalità',
+    pricing: 'Prezzi',
+    testimonials: 'Testimonianze',
+    login: 'Accedi',
+    subscribe: 'Abbonati',
+  },
+  hero: {
+    titleLine1: 'Il tuo coach fitness',
+    titleLine2: '100% personalizzato',
+    desc: 'RegenX genera i tuoi programmi di allenamento e i tuoi piani nutrizionali su misura, per offrirti un’esperienza di coaching unica, precisa e in continua evoluzione. La nostra collaborazione con Eric Favre, marchio leader presente in più di 70 Paesi, porta ai nostri utenti l’esperienza di un protagonista della nutrizione sportiva internazionale. Un’alleanza tra innovazione tecnologica, competenza sportiva ed eccellenza nutrizionale, per trasformare in modo duraturo le tue prestazioni.',
+    ctaStart: 'Inizia ora',
+    ctaFeatures: 'Funzionalità',
+    badge1: 'Rimborso entro 14 giorni',
+    badge2: 'Senza impegno',
+    badge3: 'Conforme al GDPR',
+    partnersLabel: 'In collaborazione con — clicca sui loghi per scoprire i negozi dei nostri partner',
+  },
+  stats: {
+    s1: 'Atleti seguiti · rete partner (Eric Favre)',
+    s2: 'Programmi personalizzati dall’IA',
+    s3: 'Soddisfatti o rimborsati',
+    s4: 'Hosting e dati GDPR',
+  },
+  features: {
+    eyebrow: 'Funzionalità',
+    title: 'Tutto ciò di cui hai bisogno',
+    items: [
+      { title: 'Coach IA personalizzato', desc: 'Il tuo programma si adatta in tempo reale ai tuoi obiettivi, al tuo livello e alle tue preferenze grazie all’IA.' },
+      { title: 'Programmi di allenamento', desc: 'Sedute generate automaticamente: pesi, cardio, HIIT, mobilità, a casa o in palestra.' },
+      { title: 'Piani nutrizionali', desc: 'Menu settimanali equilibrati con macro calcolati in base al tuo profilo e alle tue restrizioni alimentari.' },
+      { title: 'Monitoraggio dei progressi', desc: 'Visualizza i tuoi risultati, il carico di allenamento e le tendenze nutrizionali settimana dopo settimana.' },
+      { title: 'App mobile iOS e Android', desc: 'Accedi a tutto dal tuo telefono. Modalità offline disponibile per allenarti ovunque.' },
+      { title: 'Dati 100% GDPR', desc: 'Hosting in Europa, crittografia end-to-end. I tuoi dati ti appartengono.' },
+    ],
+  },
+  testimonials: {
+    eyebrow: 'Testimonianze',
+    title: 'Hanno trasformato il loro corpo',
+    items: [
+      { role: 'Runner amatoriale', text: 'In 3 mesi con RegenX ho migliorato il mio tempo sui 10 km di 8 minuti. Il coach IA adatta le mie sedute ogni settimana.' },
+      { role: 'Coach fitness', text: 'Uso RegenX per creare i programmi dei miei 6 clienti. Un enorme risparmio di tempo e i risultati ci sono.' },
+      { role: 'Aumento di massa', text: '+4 kg di muscoli in 4 mesi. Il piano nutrizionale è preciso e le ricette sono davvero buone.' },
+    ],
+  },
+  pricing: {
+    eyebrow: 'Prezzi',
+    title: 'Semplice e trasparente',
+    perMonth: '/mese',
+    subscribe: 'Abbonati',
+    note: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
+    plans: [
+      { name: 'Starter', desc: 'Per iniziare la tua trasformazione', features: ['Coach IA 2 ore al giorno', 'Programmi sportivi di base', 'Piani nutrizionali semplici', 'Monitoraggio dei progressi di base', 'App mobile inclusa'] },
+      { name: 'Pro', desc: 'L’esperienza premium completa', badge: 'Popolare', features: ['Coach IA illimitato 24 ore su 24', 'Programmi sportivi personalizzati', 'Piani nutrizionali su misura', 'Monitoraggio dei progressi avanzato', 'Assistenza prioritaria'] },
+      { name: 'Team', desc: 'Per coach e squadre sportive', features: ['Tutto il piano Pro', 'Dashboard per il coach', 'Monitoraggio del team in tempo reale', 'Report sulle prestazioni', 'Assistenza dedicata 24 ore su 24'] },
+    ],
+  },
+  cta: {
+    eyebrow: '★ Entra nell’élite',
+    title: 'Pronto a iniziare?',
+    desc: 'Unisciti alla community RegenX e trasforma il tuo corpo.',
+    button: 'Abbonati ora',
+  },
+  footer: {
+    terms: 'Condizioni d’uso',
+    privacy: 'Privacy',
+    legal: 'Note legali',
+    contact: 'Contatti',
+    copyright: '© 2026 RegenX — Ospitato nell’UE — Conforme al GDPR',
+  },
+  register: {
+    successEyebrow: 'Benvenuto',
+    successTitle: 'Account creato',
+    successDesc: 'Controlla la tua email per attivare l’account.',
+    successLogin: 'Accedi',
+    panelEyebrow: '★ Club Premium',
+    panelTitleLine1: 'Entra',
+    panelTitleLine2: 'nell’élite.',
+    panelDesc: 'Coach IA illimitato. Programmi su misura. Risultati garantiti.',
+    formEyebrow: 'Creazione dell’account',
+    formTitle: 'Registrazione',
+    emailLabel: 'Email',
+    emailPlaceholder: 'tua@email.com',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'Minimo 8 caratteri',
+    submit: 'Crea il mio account',
+    submitting: 'Registrazione…',
+    alreadyMember: 'Sei già membro?',
+    loginLink: 'Accedi',
+    termsPrefix: 'Creando un account, accetti le nostre',
+    termsLink: 'Condizioni d’uso',
+  },
+  cookies: { title: 'Utilizziamo i cookie', desc: 'RegenX utilizza solo cookie strettamente necessari (autenticazione) e statistiche anonimizzate ospitate in Europa (PostHog EU). Nessun cookie pubblicitario o di terze parti.', learnMore: 'Scopri di più', accept: 'Accetta', decline: 'Rifiuta', privacy: 'Informativa sulla privacy', legal: 'Note legali', gdpr: 'Diritti GDPR' },
+};
+
+export const translations: Record<Lang, Translation> = { fr, en, it };
 
 type LangContextType = {
   lang: Lang;
@@ -276,17 +394,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = (typeof window !== 'undefined' && localStorage.getItem('regenx_lang')) as Lang | null;
-    if (stored === 'fr' || stored === 'en') {
+    if (stored === 'fr' || stored === 'en' || stored === 'it') {
       setLangState(stored);
       document.documentElement.lang = stored;
     }
     // Keep the cookie in sync so server-rendered pages use the same language
-    const effective: Lang = stored === 'en' ? 'en' : 'fr';
-    const match = document.cookie.match(/(?:^|; )regenx_lang=(fr|en)/);
+    const effective: Lang = stored === 'en' || stored === 'it' ? stored : 'fr';
+    const match = document.cookie.match(/(?:^|; )regenx_lang=(fr|en|it)/);
     const cookieLang = match ? match[1] : null;
     if (cookieLang !== effective) {
       writeLangCookie(effective);
-      if (effective === 'en' || cookieLang === 'en') router.refresh();
+      if (effective !== 'fr' || (cookieLang && cookieLang !== 'fr')) router.refresh();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

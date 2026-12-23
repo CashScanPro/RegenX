@@ -14,9 +14,16 @@ const GOLD = '#C8A85A';
 const GOLD_LIGHT = '#E7D3A1';
 const CREAM = '#D8CBB0';
 
+const MESSAGES = {
+  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', withdrawal: 'Droit de rétractation', days: '14 jours' },
+  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', withdrawal: 'Right of withdrawal', days: '14 days' },
+  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', withdrawal: 'Diritto di recesso', days: '14 giorni' },
+};
+
 export default function LandingPage() {
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const msg = MESSAGES[lang];
   const [loading, setLoading] = useState<PlanKey | null>(null);
 
   const featureIcons = [Brain, Dumbbell, Apple, Leaf, Smartphone, Shield];
@@ -41,8 +48,8 @@ export default function LandingPage() {
       if (res.status === 401) { router.push('/register?plan=' + plan); return; }
       const data = await res.json();
       if (data.url) window.location.href = data.url;
-      else alert('Erreur lors de la création de la session.');
-    } catch { alert('Erreur réseau. Veuillez réessayer.'); }
+      else alert(msg.session);
+    } catch { alert(msg.network); }
     finally { setLoading(null); }
   }
 
@@ -142,7 +149,7 @@ export default function LandingPage() {
       {/* Stats */}
       <section style={{ borderTop: '1px solid rgba(200,146,42,0.12)', borderBottom: '1px solid rgba(200,146,42,0.12)', padding: '2.5rem 1.5rem' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '3rem', textAlign: 'center' }}>
-          {[['100%', t.stats.s2], ['14 jours', t.stats.s3], ['EU', t.stats.s4]].map(([n, l]) => (
+          {[['100%', t.stats.s2], [msg.days, t.stats.s3], ['EU', t.stats.s4]].map(([n, l]) => (
             <div key={l}><div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '2.6rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>{n}</div><div style={{ fontSize: '0.7rem', color: 'rgba(216,203,176,0.75)', marginTop: '4px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{l}</div></div>
           ))}
         </div>
@@ -197,7 +204,7 @@ export default function LandingPage() {
             <Image src="/logo RengenX.png" alt="RegenX" width={56} height={56} style={{ objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
-            {[[t.footer.terms, '/terms'], [t.footer.privacy, '/privacy'], [t.footer.legal, '/mentions-legales'], [t.footer.contact, '/contact'], ['Droit de rétractation', '/retractation']].map(([l, h]) => (
+            {[[t.footer.terms, '/terms'], [t.footer.privacy, '/privacy'], [t.footer.legal, '/mentions-legales'], [t.footer.contact, '/contact'], [msg.withdrawal, '/retractation']].map(([l, h]) => (
               <Link key={h} href={h} style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{l}</Link>
             ))}
           </div>

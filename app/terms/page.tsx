@@ -12,7 +12,9 @@ const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
 const EMAIL = 'jlshop06190@gmail.com';
 
 export default function TermsPage() {
-  if (getServerLang() === 'en') return <TermsEn />;
+  const lang = getServerLang();
+  if (lang === 'en') return <TermsEn />;
+  if (lang === 'it') return <TermsIt />;
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Nav */}
@@ -272,6 +274,138 @@ function TermsEn() {
           <Link href="/privacy" className="hover:text-white transition">{"Privacy policy"}</Link>
           <Link href="/contact" className="hover:text-white transition">Contact</Link>
           <Link href="/" className="hover:text-white transition">{"Back to home"}</Link>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function TermsIt() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-white">
+      <nav className="border-b border-white/5 px-4 py-4">
+        <div className="max-w-4xl mx-auto flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
+            <Image src="/logo RengenX.png" alt="RegenX" width={28} height={28} className="rounded-lg object-contain" />
+            <span className="font-black text-lg">RegenX</span>
+          </Link>
+        </div>
+      </nav>
+
+      <div className="max-w-4xl mx-auto px-4 py-16">
+        <h1 className="text-4xl font-black mb-2">Condizioni generali d’uso</h1>
+        <p className="text-slate-400 mb-12">Ultimo aggiornamento: 1° maggio 2026</p>
+
+        <div className="space-y-10 text-slate-300 leading-relaxed">
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">1. Presentazione del servizio</h2>
+            <p>
+              RegenX è una piattaforma SaaS di coaching fitness e nutrizionale assistita dall’IA, edita da <strong>RegenX, impresa individuale (auto-entrepreneur di diritto francese)</strong>, registrata in Francia.
+              {" Il servizio è accessibile dal sito"} <strong>regenx-phi.vercel.app</strong>{" e dall’app mobile per iOS e Android."}
+            </p>
+            <p className="mt-3">
+              {"Creando un account o utilizzando il servizio, accetti senza riserve le presenti Condizioni generali d’uso."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">2. Condizioni di accesso</h2>
+            <p>{"Per utilizzare RegenX, devi:"}</p>
+            <ul className="list-disc list-inside space-y-1 mt-2 text-slate-400">
+              <li>{"Avere almeno 16 anni (o l’età legale del consenso digitale nel tuo Paese)"}</li>
+              <li>{"Fornire informazioni esatte al momento della registrazione"}</li>
+              <li>{"Disporre di una connessione internet funzionante"}</li>
+              <li>{"Non utilizzare il servizio per scopi illeciti"}</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">3. Avvertenza medica</h2>
+            <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-amber-300 text-sm">
+              <strong>Importante:</strong>{" RegenX fornisce informazioni generali a scopo puramente informativo. I programmi generati dalla nostra IA non costituiscono un parere medico professionale. Consulta un medico prima di iniziare qualsiasi programma, in particolare in presenza di patologie preesistenti."}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">4. Abbonamenti e pagamenti</h2>
+            <ul className="list-disc list-inside space-y-1 mt-2 text-slate-400">
+              <li>{"I pagamenti sono gestiti in modo sicuro tramite Stripe"}</li>
+              <li>{"I prezzi sono indicati in euro, tasse incluse"}</li>
+              <li>{"L’abbonamento si rinnova automaticamente alla fine di ogni periodo di fatturazione"}</li>
+              <li>{"Puoi disdire in qualsiasi momento dalla tua area personale"}</li>
+            </ul>
+            <p className="mt-3">
+              <strong>{"Diritto di recesso (UE):"}</strong>{" In conformità con la direttiva 2011/83/UE, hai 14 giorni dalla data di sottoscrizione per esercitare il tuo diritto di recesso."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">5. Proprietà intellettuale</h2>
+            <p>
+              {"Tutti gli elementi di RegenX (codice sorgente, design, algoritmi IA, loghi) sono di proprietà esclusiva di "}
+              {"RegenX, impresa individuale (auto-entrepreneur di diritto francese)"}{" e sono protetti dalle leggi sulla proprietà intellettuale applicabili in Francia e nell’Unione europea."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">6. Comportamenti vietati</h2>
+            <ul className="list-disc list-inside space-y-1 mt-2 text-slate-400">
+              <li>{"Tentare di aggirare, violare o alterare il servizio"}</li>
+              <li>{"Utilizzare bot o script automatizzati non autorizzati"}</li>
+              <li>{"Rivendere o concedere in sublicenza il servizio senza autorizzazione"}</li>
+              <li>{"Usurpare l’identità di un’altra persona"}</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">7. Disponibilità del servizio</h2>
+            <p>
+              {"RegenX si impegna a garantire la massima disponibilità (obiettivo: 99,5% al mese), ma non può garantire un accesso ininterrotto. Il servizio è fornito «così com’è»."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">8. Risoluzione</h2>
+            <p>
+              {"Puoi eliminare il tuo account in qualsiasi momento dalle impostazioni. I tuoi dati saranno quindi cancellati entro 30 giorni, in conformità con il GDPR."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">9. Limitazione di responsabilità</h2>
+            <p>
+              {"Nei limiti consentiti dalla legge, la responsabilità di RegenX non può superare l’importo pagato negli ultimi 12 mesi. RegenX non è responsabile dei danni indiretti."}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">10. Legge applicabile e controversie</h2>
+            <p>
+              {"Le presenti Condizioni generali d’uso sono disciplinate dal diritto francese. In caso di controversia, saranno esclusivamente competenti i tribunali di Roquebrune-Cap-Martin."}
+            </p>
+            <p className="mt-3">
+              {"Risoluzione delle controversie online dell’UE:"}{' '}
+              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">
+                ec.europa.eu/consumers/odr
+              </a>
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">11. Contatti</h2>
+            <p>
+              {"Per qualsiasi domanda sulle presenti Condizioni generali d’uso:"}{' '}
+              <a href={`mailto:${EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">
+                {EMAIL}
+              </a>
+            </p>
+          </section>
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-wrap gap-4 text-sm text-slate-500">
+          <Link href="/privacy" className="hover:text-white transition">{"Informativa sulla privacy"}</Link>
+          <Link href="/contact" className="hover:text-white transition">Contatti</Link>
+          <Link href="/" className="hover:text-white transition">{"Torna alla home"}</Link>
         </div>
       </div>
     </main>

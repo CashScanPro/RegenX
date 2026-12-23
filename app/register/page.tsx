@@ -11,11 +11,18 @@ import { useTranslation } from '@/lib/i18n';
 const GOLD = '#c8a85a';
 const GOLD_LIGHT = '#e7d3a1';
 
+const CONSENT = {
+  fr: { accept: 'J’accepte les', terms: 'conditions générales', and: 'et la', privacy: 'politique de confidentialité' },
+  en: { accept: 'I accept the', terms: 'terms of use', and: 'and the', privacy: 'privacy policy' },
+  it: { accept: 'Accetto le', terms: 'condizioni generali d’uso', and: 'e l’', privacy: 'informativa sulla privacy' },
+};
+
 function RegisterForm() {
   const supabase = createClient();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const k = CONSENT[lang];
   const plan = searchParams.get('plan') || 'pro';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -119,10 +126,10 @@ function RegisterForm() {
                 style={{ marginTop: '0.15rem', accentColor: GOLD, width: '1rem', height: '1rem', flexShrink: 0 }}
               />
               <span>
-                J’accepte les{' '}
-                <Link href="/terms" target="_blank" style={{ color: GOLD_LIGHT, textDecoration: 'underline' }}>conditions générales</Link>
-                {' '}et la{' '}
-                <Link href="/privacy" target="_blank" style={{ color: GOLD_LIGHT, textDecoration: 'underline' }}>politique de confidentialité</Link>.
+                {k.accept}{' '}
+                <Link href="/terms" target="_blank" style={{ color: GOLD_LIGHT, textDecoration: 'underline' }}>{k.terms}</Link>
+                {' '}{k.and}{lang === 'it' ? '' : ' '}
+                <Link href="/privacy" target="_blank" style={{ color: GOLD_LIGHT, textDecoration: 'underline' }}>{k.privacy}</Link>.
               </span>
             </label>
             <button type="submit" disabled={loading || !consent} className="rx-btn w-full" style={{ opacity: (loading || !consent) ? 0.5 : 1, cursor: (loading || !consent) ? 'not-allowed' : 'pointer' }}>

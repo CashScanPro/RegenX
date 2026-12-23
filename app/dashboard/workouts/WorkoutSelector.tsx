@@ -41,12 +41,27 @@ const COPY = {
     errSave: 'Error while saving',
     errUnknown: 'Unknown error',
   },
+  it: {
+    typeLabel: 'Tipo di allenamento',
+    levelLabel: 'Livello',
+    salle: 'Sala pesi',
+    salleDesc: 'Programmi con macchine e pesi liberi',
+    street: 'Street Workout',
+    streetDesc: 'Programmi a corpo libero / calisthenics',
+    home: 'Casa',
+    homeDesc: 'Programmi a casa con poca o nessuna attrezzatura',
+    debutant: 'Principiante',
+    intermediaire: 'Intermedio',
+    avance: 'Avanzato',
+    errSave: 'Errore durante il salvataggio',
+    errUnknown: 'Errore sconosciuto',
+  },
 };
 
 export default function WorkoutSelector({ initialPlanType, initialLevel }: { initialPlanType: PlanType; initialLevel: Level }) {
   const router = useRouter();
   const { lang } = useTranslation();
-  const c = COPY[lang === 'en' ? 'en' : 'fr'];
+  const c = COPY[lang];
   const [planType, setPlanType] = useState<PlanType>(initialPlanType);
   const [level, setLevel] = useState<Level>(initialLevel);
   const [isPending, startTransition] = useTransition();

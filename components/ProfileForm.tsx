@@ -29,6 +29,17 @@ const COPY = {
     save: "Save",
     done: "Profile updated.",
   },
+  it: {
+    err: "Si è verificato un errore.",
+    edit: "Modifica il mio profilo",
+    first: "Nome",
+    firstPh: "Il tuo nome",
+    last: "Cognome",
+    lastPh: "Il tuo cognome",
+    saving: "Salvataggio…",
+    save: "Salva",
+    done: "Profilo aggiornato.",
+  },
 };
 
 const GOLD = '#C8922A';

@@ -50,6 +50,26 @@ const COPY = {
     update: "Update password",
     pwPh: "8+ characters, 1 uppercase letter, 1 number",
   },
+  it: {
+    e8: "La password deve contenere almeno 8 caratteri",
+    eUpper: "Deve contenere almeno una lettera maiuscola",
+    eDigit: "Deve contenere almeno un numero",
+    eMatch: "Le password non corrispondono",
+    doneTitle: "Password aggiornata!",
+    doneDesc: "La tua password è stata reimpostata correttamente. Verrai reindirizzato alla tua dashboard...",
+    toDash: "Vai alla dashboard",
+    checking: "Verifica del link in corso...",
+    invalid: "Link non valido o scaduto?",
+    newLink: "Richiedi un nuovo link",
+    sub: "Nuova password",
+    title: "Scegli una nuova password",
+    rules: "Minimo 8 caratteri, 1 maiuscola, 1 numero.",
+    newPw: "Nuova password",
+    confirmPw: "Conferma la password",
+    updating: "Aggiornamento...",
+    update: "Aggiorna la password",
+    pwPh: "Almeno 8 caratteri, 1 maiuscola, 1 numero",
+  },
 };
 
 const schema = z

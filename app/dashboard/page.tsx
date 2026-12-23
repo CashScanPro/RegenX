@@ -36,6 +36,21 @@ const COPY = {
     quick: "Quick view",
     stats: [["Workouts", "0 this month"], ["Calories", "0 today"], ["Current weight", "Not set"], ["Goal", "Not set"]],
   },
+  it: {
+    nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account", "/dashboard/onboarding": "Il mio profilo"},
+    qa: {"/dashboard/coach": ["Coach IA", "Parla con il tuo coach"], "/dashboard/workouts": ["Allenamento", "Programma di oggi"], "/dashboard/nutrition": ["Nutrizione", "Piano alimentare"], "/dashboard/progress": ["Progressi", "Segui i tuoi risultati"]},
+    athlete: "Atleta",
+    logoAlt: "RegenX — Torna alla home",
+    logout: "Esci",
+    eyebrow: "★ Area membri Premium",
+    hello: "Ciao,",
+    waiting: "Il tuo programma personalizzato ti aspetta.",
+    premium: "Membro Premium",
+    premiumDesc: "Accesso illimitato a tutte le funzionalità",
+    talk: "Parla con il mio coach",
+    quick: "Panoramica rapida",
+    stats: [["Allenamenti", "0 questo mese"], ["Calorie", "0 oggi"], ["Peso attuale", "Non impostato"], ["Obiettivo", "Non impostato"]],
+  },
 };
 
 const GOLD = '#C8922A';

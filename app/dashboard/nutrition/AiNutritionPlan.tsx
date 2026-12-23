@@ -50,6 +50,25 @@ const COPY = {
     subscription: 'Personalized AI meal plan for subscribers only. Standard plan shown.',
     disclaimer: 'These meal plans are for guidance only and do not replace the advice of a doctor or dietitian, especially if you have a medical condition.',
   },
+  it: {
+    loading: 'Caricamento del tuo menu…',
+    generating: 'L’IA sta creando il tuo menu personalizzato della settimana… (circa 30 secondi)',
+    aiBadge: 'Menu IA della settimana',
+    advice: 'Consigli del coach',
+    regenerate: 'Nuovo menu',
+    confirmRegen: 'Generare un nuovo menu per questa settimana? Quello attuale verrà sostituito.',
+    calories: 'Calorie',
+    protein: 'Proteine',
+    carbs: 'Carboidrati',
+    fat: 'Grassi',
+    perDay: 'obiettivo giornaliero',
+    ingredients: 'Ingredienti',
+    errGen: 'La generazione del menu non è riuscita. Viene mostrato il piano standard.',
+    errLimit: 'Limite di 3 generazioni al giorno raggiunto. Riprova domani.',
+    notConfigured: 'Menu IA presto disponibile. Viene mostrato il piano standard.',
+    subscription: 'Menu IA personalizzato riservato agli abbonati. Viene mostrato il piano standard.',
+    disclaimer: 'Questi menu sono puramente indicativi e non sostituiscono il parere di un medico o di un dietista, soprattutto in caso di patologia.',
+  },
 };
 
 export default function AiNutritionPlan({ children }: { children: ReactNode }) {

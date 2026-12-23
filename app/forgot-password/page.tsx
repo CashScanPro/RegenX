@@ -42,6 +42,23 @@ const COPY = {
     remember: "Remember your password?",
     login: "Log in",
   },
+  it: {
+    serverErr: "Errore del server",
+    genericErr: "Si è verificato un errore. Riprova più tardi.",
+    invalidEmail: "Indirizzo email non valido",
+    sentTitle: "Controlla la tua posta!",
+    sentDesc: "Se esiste un account associato a questo indirizzo, riceverai un’email con le istruzioni per reimpostare la password.",
+    backLogin: "Torna al login",
+    subtitle: "Reimpostazione della password",
+    title: "Password dimenticata?",
+    desc: "Inserisci il tuo indirizzo email e ti invieremo un link per reimpostare la password.",
+    emailLabel: "Indirizzo email",
+    emailPh: "tu@esempio.com",
+    sending: "Invio in corso...",
+    submit: "Invia il link di reimpostazione",
+    remember: "Ricordi la tua password?",
+    login: "Accedi",
+  },
 };
 
 const schema = z.object({

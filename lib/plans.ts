@@ -161,6 +161,7 @@ const SAFETY_FR = `Règles de sécurité impératives :
 - Pas de régime extrême, pas de jeûne prolongé, pas de supplément médicamenteux.`;
 
 function langInstruction(lang: Lang) {
+  if (lang === 'it') return 'Scrivi TUTTI i valori testuali in italiano naturale (giorni in italiano, unità metriche).';
   return lang === 'en'
     ? 'Write ALL text values in natural English (day names in English, metric units).'
     : 'Rédige TOUTES les valeurs texte en français naturel (jours en français, unités métriques).';
@@ -222,10 +223,11 @@ Format JSON exact :
 
 export async function generateNutritionPlan(p: UserProfile, lang: Lang): Promise<NutritionPlan> {
   const t = nutritionTargets(p);
-  const week =
-    lang === 'en'
-      ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-      : ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+  const week = {
+    fr: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+    en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    it: ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'],
+  }[lang];
   // Two parallel requests to stay well within serverless time limits
   const [a, b] = await Promise.all([
     generateNutritionDays(p, t, week.slice(0, 4), lang, true),

@@ -25,6 +25,12 @@ const COPY = {
     iosStep: 'Tap Share, then “Add to Home Screen”.',
     close: 'Close',
   },
+  it: {
+    install: 'Installa l’app',
+    iosTitle: 'Installa RegenX sul tuo iPhone',
+    iosStep: 'Tocca Condividi, poi «Aggiungi alla schermata Home».',
+    close: 'Chiudi',
+  },
 };
 
 /** Floating "Install the app" button (Android / Chrome / Edge) and iPhone instructions (Safari). */
