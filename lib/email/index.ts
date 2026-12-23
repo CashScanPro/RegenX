@@ -25,7 +25,7 @@ const COPY = {
     team: 'Équipe', subTitle: (p: string) => `Abonnement ${p} activé`, thanks: (n: string) => `Merci${n} ! Ton abonnement`,
     subIntro: 'est maintenant actif. Profite de toutes les fonctionnalités sans limite.',
     rows: ['Plan', 'Montant', 'Prochaine facturation', 'Paiement'], perMonth: ' / mois TTC', secure: 'Stripe · Sécurisé PCI-DSS',
-    dashboard: 'Accéder au tableau de bord →', manage: 'Gérez votre abonnement depuis', settings: 'Paramètres → Abonnement', noFee: 'Annulation sans frais, sans engagement.',
+    dashboard: 'Accéder au tableau de bord →', createAccount: 'Créer mon compte →', manage: 'Gérez votre abonnement depuis', settings: 'Paramètres → Abonnement', noFee: 'Annulation sans frais, sans engagement.',
     subSubject: (p: string) => `Ton abonnement RegenX ${p} est actif !`,
     cancelTitle: 'Abonnement annulé', cancelA: 'ton abonnement a bien été annulé.', cancelB: "Tu garderas accès à toutes les fonctionnalités Pro jusqu'au",
     reactivateA: 'Tu peux réactiver ton abonnement à tout moment', reactivateB: 'depuis ton espace compte, sans perdre tes données de progression.', reactivate: 'Réactiver mon abonnement',
@@ -52,7 +52,7 @@ const COPY = {
     team: 'Team', subTitle: (p: string) => `${p} subscription activated`, thanks: (n: string) => `Thank you${n}! Your subscription`,
     subIntro: 'is now active. Enjoy all its features.',
     rows: ['Plan', 'Amount', 'Next billing date', 'Payment'], perMonth: ' / month, taxes included', secure: 'Stripe · PCI-DSS secured',
-    dashboard: 'Go to dashboard →', manage: 'Manage your subscription from', settings: 'My account → Subscription', noFee: 'Free cancellation, no commitment.',
+    dashboard: 'Go to dashboard →', createAccount: 'Create my account →', manage: 'Manage your subscription from', settings: 'My account → Subscription', noFee: 'Free cancellation, no commitment.',
     subSubject: (p: string) => `Your RegenX ${p} subscription is active!`,
     cancelTitle: 'Subscription cancelled', cancelA: 'your subscription has been cancelled.', cancelB: 'You will keep access to all your plan’s features until',
     reactivateA: 'You can reactivate your subscription at any time', reactivateB: 'from your account area, without losing your progress data.', reactivate: 'Reactivate my subscription',
@@ -79,7 +79,7 @@ const COPY = {
     team: 'Team', subTitle: (p: string) => `Abbonamento ${p} attivato`, thanks: (n: string) => `Grazie${n}! Il tuo abbonamento`,
     subIntro: 'è ora attivo. Approfitta di tutte le sue funzionalità.',
     rows: ['Piano', 'Importo', 'Prossima fatturazione', 'Pagamento'], perMonth: ' / mese, tasse incluse', secure: 'Stripe · Sicurezza PCI-DSS',
-    dashboard: 'Vai alla dashboard →', manage: 'Gestisci il tuo abbonamento da', settings: 'Il mio account → Abbonamento', noFee: 'Disdetta gratuita, senza impegno.',
+    dashboard: 'Vai alla dashboard →', createAccount: 'Crea il mio account →', manage: 'Gestisci il tuo abbonamento da', settings: 'Il mio account → Abbonamento', noFee: 'Disdetta gratuita, senza impegno.',
     subSubject: (p: string) => `Il tuo abbonamento RegenX ${p} è attivo!`,
     cancelTitle: 'Abbonamento annullato', cancelA: 'il tuo abbonamento è stato annullato.', cancelB: 'Manterrai l’accesso a tutte le funzionalità del tuo piano fino al giorno',
     reactivateA: 'Puoi riattivare il tuo abbonamento in qualsiasi momento', reactivateB: 'dalla tua area personale, senza perdere i dati sui tuoi progressi.', reactivate: 'Riattiva il mio abbonamento',
@@ -381,8 +381,10 @@ export async function sendSubscriptionEmail(params: {
   nextBillingDate: string;
   amount: string;
   lang?: Lang;
+  /** Set when the client paid before having an account. */
+  createAccountUrl?: string;
 }): Promise<SendEmailResult> {
-  const { to, firstName, plan, nextBillingDate, amount, lang = 'fr' } = params;
+  const { to, firstName, plan, nextBillingDate, amount, lang = 'fr', createAccountUrl } = params;
   const c = COPY[lang];
 
   const planLabel = plan === 'starter' ? 'Starter' : plan === 'pro' ? 'Pro' : c.team;
@@ -420,10 +422,10 @@ export async function sendSubscriptionEmail(params: {
     <table cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:24px;">
       <tr>
         <td align="center">
-          <a href="${APP_URL}/dashboard"
+          <a href="${createAccountUrl ?? `${APP_URL}/dashboard`}"
             style="display:inline-block;background:#10b981;color:white;font-weight:700;font-size:16px;
             text-decoration:none;padding:14px 36px;border-radius:10px;">
-            ${c.dashboard}
+            ${createAccountUrl ? c.createAccount : c.dashboard}
           </a>
         </td>
       </tr>

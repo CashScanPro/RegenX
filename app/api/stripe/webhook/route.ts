@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe } from '@/lib/stripe';
+import { stripe, isRegenxSubscription, normalizeCustomerEmail } from '@/lib/stripe';
+import { saveSubscription } from '@/lib/subscriptions';
 import { createAdminClient } from '@/lib/supabase/server';
 import {
   sendSubscriptionEmail,
@@ -45,59 +46,38 @@ export async function POST(req: NextRequest) {
         // One-off shop orders have no subscription
         if (!session.subscription) break;
         const sub = await stripe.subscriptions.retrieve(session.subscription as string);
+        if (!isRegenxSubscription(sub)) break;
+
+        const paidEmail = session.customer_details?.email ?? null;
+        if (paidEmail) await normalizeCustomerEmail(session.customer as string, paidEmail);
+
+        // Without a user id, the client paid before creating an account:
+        // the subscription is attached at first login, once the email is confirmed.
         const userId = session.metadata?.supabase_user_id ?? sub.metadata?.supabase_user_id;
+        // A database error is thrown so that Stripe retries the event
+        if (userId) await saveSubscription(userId, sub);
 
-        if (userId) {
-          const row = {
-            user_id: userId,
-            stripe_customer_id: session.customer as string,
-            stripe_subscription_id: sub.id,
-            stripe_price_id: sub.items.data[0]?.price.id,
-            status: sub.status,
-            current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
-            current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
-            cancel_at_period_end: sub.cancel_at_period_end,
-          };
-          // user_id has no unique constraint, so update or insert explicitly.
-          // A database error is thrown so that Stripe retries the event.
-          const { data: existing, error: readError } = await supabase
-            .from('subscriptions').select('id').eq('user_id', userId).limit(1);
-          if (readError) throw readError;
-          const { error: writeError } = existing?.length
-            ? await supabase.from('subscriptions').update(row).eq('id', existing[0].id)
-            : await supabase.from('subscriptions').insert(row);
-          if (writeError) throw writeError;
-
-          // Envoyer email de confirmation d'abonnement
-          try {
-            const { data: profile } = await supabase
-              .from('profiles')
-              .select('email, full_name')
-              .eq('id', userId)
-              .single();
-
-            if (profile?.email) {
-              const firstName = profile.full_name?.split(' ')[0] ?? 'là';
-              const lang = langOf(sub.metadata);
-              const nextBillingDate = new Date(sub.current_period_end * 1000)
-                .toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
-              const unitAmount = sub.items.data[0]?.price.unit_amount;
-              const amount = unitAmount ? (unitAmount / 100).toFixed(0) + '€' : null;
-
-              if (amount) {
-                await sendSubscriptionEmail({
-                  to: profile.email,
-                  firstName,
-                  plan: sub.metadata?.plan === 'starter' ? 'starter' : sub.metadata?.plan === 'equipe' ? 'team' : 'pro',
-                  nextBillingDate,
-                  amount,
-                  lang,
-                });
-              }
-            }
-          } catch (emailErr) {
-            console.error('[Webhook] Failed to send subscription email:', emailErr);
+        try {
+          const { data: profile } = userId
+            ? await supabase.from('profiles').select('email, full_name').eq('id', userId).single()
+            : { data: null };
+          const to = profile?.email ?? paidEmail;
+          const unitAmount = sub.items.data[0]?.price.unit_amount;
+          if (to && unitAmount) {
+            const lang = langOf(sub.metadata);
+            await sendSubscriptionEmail({
+              to,
+              firstName: profile?.full_name?.split(' ')[0] || 'là',
+              plan: sub.metadata?.plan === 'starter' ? 'starter' : sub.metadata?.plan === 'equipe' ? 'team' : 'pro',
+              nextBillingDate: new Date(sub.current_period_end * 1000)
+                .toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }),
+              amount: (unitAmount / 100).toFixed(0) + '€',
+              lang,
+              createAccountUrl: userId ? undefined : `${req.nextUrl.origin}/register?session_id=${session.id}`,
+            });
           }
+        } catch (emailErr) {
+          console.error('[Webhook] Failed to send subscription email:', emailErr);
         }
         break;
       }

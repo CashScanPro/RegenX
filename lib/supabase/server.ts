@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 
 // ─── Whitelist emails 100% gratuits ───────────────────────────────────────────
 // Ces adresses ont accès complet à toutes les fonctionnalités sans abonnement.
-const FREE_ACCESS_EMAILS = [
+export const FREE_ACCESS_EMAILS = [
   'tugcim06@gmail.com',
   'jlshop06190@gmail.com',
   'greentherapy06@gmail.com',

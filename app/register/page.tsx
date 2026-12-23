@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -12,11 +12,23 @@ import { authErrorMessage } from '@/lib/auth-errors';
 const GOLD = '#c8a85a';
 const GOLD_LIGHT = '#e7d3a1';
 
+const PAID = {
+  fr: { thanks: 'Paiement reçu, merci ! Créez votre compte avec cet email pour accéder à votre abonnement.', note: 'L’inscription est réservée aux abonnés. Utilisez l’email de votre paiement.', choose: 'Choisir un abonnement', none: 'Aucun abonnement trouvé pour cet email. Choisissez d’abord votre abonnement, puis créez votre compte.', failed: 'Vérification de l’abonnement impossible. Réessayez dans un instant.' },
+  en: { thanks: 'Payment received, thank you! Create your account with this email to access your subscription.', note: 'Sign-up is for subscribers only. Use the email you paid with.', choose: 'Choose a plan', none: 'No subscription found for this email. Choose your plan first, then create your account.', failed: 'We could not check your subscription. Please try again in a moment.' },
+  it: { thanks: 'Pagamento ricevuto, grazie! Crea il tuo account con questa email per accedere al tuo abbonamento.', note: 'La registrazione è riservata agli abbonati. Usa l’email del tuo pagamento.', choose: 'Scegli un abbonamento', none: 'Nessun abbonamento trovato per questa email. Scegli prima il tuo abbonamento, poi crea il tuo account.', failed: 'Impossibile verificare l’abbonamento. Riprova tra un istante.' },
+};
+
 const CONSENT = {
   fr: { accept: 'J’accepte les', terms: 'conditions générales', and: 'et la', privacy: 'politique de confidentialité' },
   en: { accept: 'I accept the', terms: 'terms of use', and: 'and the', privacy: 'privacy policy' },
   it: { accept: 'Accetto le', terms: 'condizioni generali d’uso', and: 'e l’', privacy: 'informativa sulla privacy' },
 };
+
+async function checkEligibility(body: { sessionId?: string; email?: string }): Promise<{ allowed: boolean; email?: string | null }> {
+  const res = await fetch('/api/auth/eligibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error('eligibility check failed');
+  return res.json();
+}
 
 function RegisterForm() {
   const supabase = createClient();
@@ -24,7 +36,9 @@ function RegisterForm() {
   const searchParams = useSearchParams();
   const { t, lang } = useTranslation();
   const k = CONSENT[lang];
-  const plan = searchParams.get('plan') || 'pro';
+  const p = PAID[lang];
+  const sessionId = searchParams.get('session_id');
+  const [paid, setPaid] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,10 +47,26 @@ function RegisterForm() {
   const [success, setSuccess] = useState(false);
   const [consent, setConsent] = useState(false);
 
+  // Back from Stripe: use the email that was just used to pay
+  useEffect(() => {
+    if (!sessionId) return;
+    checkEligibility({ sessionId })
+      .then((r) => {
+        if (r.allowed && r.email) { setEmail(r.email); setPaid(true); }
+      })
+      .catch((err) => console.error(err));
+  }, [sessionId]);
+
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError('');
+    try {
+      const { allowed } = await checkEligibility({ email });
+      if (!allowed) { setError(p.none); setLoading(false); return; }
+    } catch {
+      setError(p.failed); setLoading(false); return;
+    }
     const { error } = await supabase.auth.signUp({
       email,
       password,
@@ -104,10 +134,13 @@ function RegisterForm() {
             <div className="rx-eyebrow mb-4">{t.register.formEyebrow}</div>
             <h1 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '2.5rem', fontWeight: 500, color: '#fff', letterSpacing: '0.01em' }}>{t.register.formTitle}</h1>
           </div>
+          <div className="mb-8" style={{ fontSize: '0.85rem', lineHeight: 1.6, padding: '0.9rem 1rem', borderRadius: '6px', border: '1px solid rgba(200,168,90,0.35)', background: 'rgba(200,168,90,0.07)', color: '#F2E8D2' }}>
+            {paid ? p.thanks : (<>{p.note}{' '}<Link href="/pricing" style={{ color: GOLD_LIGHT, textDecoration: 'underline' }}>{p.choose}</Link></>)}
+          </div>
           <form onSubmit={handleRegister} className="space-y-5">
             <div>
               <label className="block rx-eyebrow mb-3" style={{ color: 'var(--txt-muted)' }}>{t.register.emailLabel}</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder={t.register.emailPlaceholder} className="rx-input" />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} readOnly={paid} required placeholder={t.register.emailPlaceholder} className="rx-input" />
             </div>
             <div>
               <label className="block rx-eyebrow mb-3" style={{ color: 'var(--txt-muted)' }}>{t.register.passwordLabel}</label>

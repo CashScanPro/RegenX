@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createCheckoutSession, createOrRetrieveCustomer, getPriceId } from '@/lib/stripe';
+import { createBillingPortalSession, createCheckoutSession, createOrRetrieveCustomer, getPriceId } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase/server';
 import { getServerLang } from '@/lib/i18n-server';
 
@@ -9,10 +9,6 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     // Récupère le plan demandé (starter | pro | equipe)
     // Si absent, fallback sur le plan pro
     let plan: string | undefined;
@@ -31,19 +27,49 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const origin = req.nextUrl.origin;
+    const lang = getServerLang();
+
+    // Pas encore de compte : on paie d'abord, le compte se crée juste après avec le même email
+    if (!user) {
+      const url = await createCheckoutSession({
+        priceId,
+        successUrl: `${origin}/register?session_id={CHECKOUT_SESSION_ID}`,
+        cancelUrl: `${origin}/pricing?checkout=cancel`,
+        lang,
+        plan,
+      });
+      return NextResponse.json({ url });
+    }
+
+    // Déjà abonné : on ouvre la gestion de l'abonnement au lieu de faire payer deux fois
+    const { data: current } = await supabase
+      .from('subscriptions')
+      .select('stripe_customer_id, status')
+      .eq('user_id', user.id)
+      .in('status', ['active', 'trialing'])
+      .limit(1);
+    if (current?.[0]?.stripe_customer_id) {
+      const url = await createBillingPortalSession({
+        customerId: current[0].stripe_customer_id,
+        returnUrl: `${origin}/account`,
+        lang,
+      });
+      return NextResponse.json({ url });
+    }
+
     const customerId = await createOrRetrieveCustomer({
       email: user.email!,
       userId: user.id,
     });
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://regenx.eu';
     const url = await createCheckoutSession({
       userId: user.id,
       customerId,
       priceId,
-      successUrl: `${appUrl}/dashboard?checkout=success`,
-      cancelUrl: `${appUrl}/pricing?checkout=cancel`,
-      lang: getServerLang(),
+      successUrl: `${origin}/dashboard?checkout=success`,
+      cancelUrl: `${origin}/pricing?checkout=cancel`,
+      lang,
       plan,
     });
 
