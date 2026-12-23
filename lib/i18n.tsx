@@ -139,7 +139,7 @@ const fr: Translation = {
     termsPrefix: 'En créant un compte, vous acceptez nos',
     termsLink: 'CGU',
   },
-  cookies: { title: 'Nous utilisons des cookies', desc: 'RegenX utilise uniquement des cookies strictement necessaires (authentification) et des analytics anonymises heberges en Europe (PostHog EU). Aucun cookie publicitaire ou tiers.', learnMore: 'En savoir plus', accept: 'Accepter', decline: 'Refuser', privacy: 'Politique de confidentialite', legal: 'Mentions legales', gdpr: 'Droits RGPD' },
+  cookies: { title: 'Nous utilisons des cookies', desc: 'RegenX utilise uniquement des cookies strictement nécessaires (authentification) et des analytics anonymisés hébergés en Europe (PostHog EU). Aucun cookie publicitaire ou tiers.', learnMore: 'En savoir plus', accept: 'Accepter', decline: 'Refuser', privacy: 'Politique de confidentialité', legal: 'Mentions légales', gdpr: 'Droits RGPD' },
 };
 
 const en: Translation = {

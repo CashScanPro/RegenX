@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
-import { sendPasswordResetEmail } from '@/lib/email';
-import { getServerLang } from '@/lib/i18n-server';
 
 const schema = z.object({
     email: z.string().email(),
@@ -11,8 +9,7 @@ const schema = z.object({
 /**
  * POST /api/auth/reset-password
  *
- * Déclenche la réinitialisation du mot de passe via Supabase
- * et envoie un email personnalisé via Resend.
+ * Déclenche la réinitialisation du mot de passe via Supabase.
  *
  * Body: { email: string }
  */
@@ -35,33 +32,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true }, { status: 200 });
     }
 
-    // Récupérer le prénom depuis les profils si disponible
-    let firstName = 'là';
-    try {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('full_name')
-        .eq('email', email)
-        .maybeSingle();
-
-      if (profile?.full_name) {
-        firstName = profile.full_name.split(' ')[0];
-      }
-    } catch {
-      // Silently ignore — prénom non critique
-    }
-
-    // Envoyer email de reset personnalisé via Resend
-    const resetUrl = `${appUrl}/reset-password`;
-    await sendPasswordResetEmail({
-      to: email,
-      firstName,
-      resetUrl,
-      lang: getServerLang(),
-    }).catch((err) => {
-      console.error('[Reset Password] Email send failed:', err);
-    });
-
+    // Supabase envoie l'email (modèle FR / EN / IT) avec le lien sécurisé.
+    // Un second email partait d'ici avec un lien sans jeton, donc inutilisable : supprimé.
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
     if (error instanceof z.ZodError) {

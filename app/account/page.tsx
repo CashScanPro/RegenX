@@ -98,7 +98,7 @@ const createdAt = new Date(user.created_at).toLocaleDateString(c.locale, { day: 
 const avatarLetter = displayName.charAt(0).toUpperCase();
 return (
 <div className="flex min-h-screen" style={{ backgroundColor: '#0a0a0a', color: '#fff' }}>
-<aside style={{ width: '260px', flexShrink: 0, position: 'fixed', top: 0, left: 0, height: '100vh', backgroundColor: '#0d0d0d', borderRight: '1px solid rgba(200,146,42,0.15)', display: 'flex', flexDirection: 'column', zIndex: 40 }}>
+<aside className="rx-sidebar" style={{ width: '260px', flexShrink: 0, position: 'fixed', top: 0, left: 0, height: '100vh', backgroundColor: '#0d0d0d', borderRight: '1px solid rgba(200,146,42,0.15)', display: 'flex', flexDirection: 'column', zIndex: 40 }}>
 <div style={{ padding: '1.5rem 1.75rem', borderBottom: '1px solid rgba(200,146,42,0.12)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
 <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center' }}>
 <Image src="/logo RengenX.webp" alt={c.logoAlt} width={88} height={88} style={{ objectFit: 'contain' }} />
@@ -126,16 +126,16 @@ return (
 <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.5rem, 4vw, 3.25rem)', fontWeight: 500, letterSpacing: '0.005em', color: '#F7EFDD' }}>{c.title}</h1>
 </div>
 <div className="rx-rule" style={{ marginBottom: '2.5rem', maxWidth: '960px' }} />
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '1.5rem', maxWidth: '960px' }}>
+<div className="rx-account-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '1.5rem', maxWidth: '960px' }}>
 <div className="rx-card rx-fade-up">
 <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)', marginBottom: '1.75rem' }}>{c.profile}</div>
 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem' }}>
 <div style={{ width: '60px', height: '60px', background: 'linear-gradient(135deg, ' + GOLD + ', ' + GOLD_LIGHT + ')', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 600, color: '#0a0a0a', flexShrink: 0, boxShadow: '0 4px 16px rgba(200,146,42,0.3)' }}>
 {avatarLetter}
 </div>
-<div>
+<div style={{ minWidth: 0 }}>
 <div style={{ fontFamily: SERIF, fontSize: '1.35rem', fontWeight: 600, color: '#fff' }}>{displayName}</div>
-<div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300 }}>{email}</div>
+<div style={{ overflowWrap: 'anywhere', fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300 }}>{email}</div>
 </div>
 </div>
 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

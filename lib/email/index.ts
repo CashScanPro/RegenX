@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/i18n';
 
 const COPY = {
   fr: {
-    rights: 'RegenX SAS · Hébergé en EU · Conforme RGPD', privacy: 'Confidentialité', terms: 'CGU', contact: 'Contact',
+    rights: 'RegenX · Hébergé en EU · Conforme RGPD', privacy: 'Confidentialité', terms: 'CGU', contact: 'Contact',
     why: 'Vous recevez cet email car vous avez créé un compte RegenX.', prefs: 'Gérer mes préférences email',
     welcomeTitle: (n: string) => `Bienvenue sur RegenX${n} ! 🎉`,
     welcomeIntro: 'Ton compte est activé. Il est temps de construire le physique dont tu rêves.',
@@ -81,7 +81,7 @@ const COPY = {
     rows: ['Piano', 'Importo', 'Prossima fatturazione', 'Pagamento'], perMonth: ' / mese, tasse incluse', secure: 'Stripe · Sicurezza PCI-DSS',
     dashboard: 'Vai alla dashboard →', manage: 'Gestisci il tuo abbonamento da', settings: 'Il mio account → Abbonamento', noFee: 'Disdetta gratuita, senza impegno.',
     subSubject: (p: string) => `Il tuo abbonamento RegenX ${p} è attivo!`,
-    cancelTitle: 'Abbonamento annullato', cancelA: 'il tuo abbonamento è stato annullato.', cancelB: 'Manterrai l’accesso a tutte le funzionalità del tuo piano fino al',
+    cancelTitle: 'Abbonamento annullato', cancelA: 'il tuo abbonamento è stato annullato.', cancelB: 'Manterrai l’accesso a tutte le funzionalità del tuo piano fino al giorno',
     reactivateA: 'Puoi riattivare il tuo abbonamento in qualsiasi momento', reactivateB: 'dalla tua area personale, senza perdere i dati sui tuoi progressi.', reactivate: 'Riattiva il mio abbonamento',
     questions: 'Hai domande? Scrivici a', cancelSubject: 'Il tuo abbonamento RegenX è stato annullato',
   },

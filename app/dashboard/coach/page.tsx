@@ -84,7 +84,7 @@ if (res.status === 402) { setError(c.subReq); setMessages(next); setLoading(fals
 if (!res.ok || !res.body) { setError(c.serverErr); setLoading(false); return; }
 const reader = res.body.getReader(); const decoder = new TextDecoder(); let acc = '';
 while (true) { const { done, value } = await reader.read(); if (done) break; acc += decoder.decode(value,{stream:true}); setMessages(m=>{const c=[...m];c[c.length-1]={role:'assistant',content:acc};return c;}); }
-} catch (e: unknown) { setError(e instanceof Error ? e.message : 'Erreur'); }
+} catch (e: unknown) { console.error(e); setError(c.serverErr); }
 setLoading(false);
 }
 return (
