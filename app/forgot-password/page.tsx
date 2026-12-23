@@ -92,7 +92,7 @@ const schema = z.object({
 
                                                                                 if (!res.ok) {
                                                                                         const body = await res.json().catch(() => ({}));
-                                                                                                throw new Error(body.error ?? c.serverErr);
+                                                                                                throw new Error((lang === 'fr' && body.error) || c.serverErr);
                                                                                                       }
                                                                                                       
                                                                                                             setSent(true);

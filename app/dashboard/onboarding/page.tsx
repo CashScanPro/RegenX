@@ -285,7 +285,7 @@ export default function OnboardingPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setMsg(`${c.errPrefix}${data.error || c.saveImpossible}`);
+        setMsg(`${c.errPrefix}${(lang === 'fr' && data.error) || c.saveImpossible}`);
       } else {
         setMsg(c.saved);
         setTimeout(() => router.push('/dashboard'), 900);

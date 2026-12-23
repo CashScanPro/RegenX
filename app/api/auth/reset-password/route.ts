@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { sendPasswordResetEmail } from '@/lib/email';
+import { getServerLang } from '@/lib/i18n-server';
 
 const schema = z.object({
     email: z.string().email(),
@@ -56,6 +57,7 @@ export async function POST(request: Request) {
       to: email,
       firstName,
       resetUrl,
+      lang: getServerLang(),
     }).catch((err) => {
       console.error('[Reset Password] Email send failed:', err);
     });

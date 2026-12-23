@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/i18n';
+import { authErrorMessage } from '@/lib/auth-errors';
 
 const COPY = {
   fr: {
@@ -126,7 +127,7 @@ const schema = z
                                                                                                                                                 });
                                                                                                                                                 
                                                                                                                                                     if (error) {
-                                                                                                                                                          setServerError(error.message);
+                                                                                                                                                          setServerError(authErrorMessage(error.message, lang));
                                                                                                                                                                 return;
                                                                                                                                                                     }
                                                                                                                                                                     

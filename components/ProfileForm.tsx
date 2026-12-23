@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Check } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
+import { authErrorMessage } from '@/lib/auth-errors';
 
 const COPY = {
   fr: {
@@ -74,7 +75,7 @@ export function ProfileForm({ initialFirstName, initialLastName }: ProfileFormPr
 
     if (error) {
       setStatus('error');
-      setErrorMsg(error.message || c.err);
+      setErrorMsg(authErrorMessage(error.message, lang));
       return;
     }
 

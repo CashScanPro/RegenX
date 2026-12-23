@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { sendWelcomeEmail } from '@/lib/email';
+import { getServerLang } from '@/lib/i18n-server';
 
 /**
  * POST /api/auth/welcome
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     const emailResult = await sendWelcomeEmail({
       to: user.email!,
       firstName,
+      lang: getServerLang(),
     });
 
     if (!emailResult.success) {
