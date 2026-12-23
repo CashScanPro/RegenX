@@ -4,6 +4,7 @@ import './globals.css';
 import { PHProvider } from './providers';
 import { CookieBanner } from '@/components/CookieBanner';
 import { InstallAppButton } from '@/components/InstallAppButton';
+import { PageTitle } from '@/components/PageTitle';
 import { LanguageProvider } from '@/lib/i18n';
 
 const SITE_URL = 'https://regenx-phi.vercel.app';
@@ -104,6 +105,7 @@ dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
 <body>
 <PHProvider>
 <LanguageProvider>
+<PageTitle />
 {children}
 <CookieBanner />
 <InstallAppButton />

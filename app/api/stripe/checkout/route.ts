@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createCheckoutSession, createOrRetrieveCustomer, getPriceId } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase/server';
+import { getServerLang } from '@/lib/i18n-server';
 
 export const runtime = 'nodejs';
 
@@ -42,6 +43,8 @@ export async function POST(req: NextRequest) {
       priceId,
       successUrl: `${appUrl}/dashboard?checkout=success`,
       cancelUrl: `${appUrl}/pricing?checkout=cancel`,
+      lang: getServerLang(),
+      plan,
     });
 
     return NextResponse.json({ url });

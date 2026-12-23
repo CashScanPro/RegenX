@@ -89,7 +89,7 @@ export default function WorkoutSelector({ initialPlanType, initialLevel }: { ini
       });
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));
-        throw new Error(j.error || c.errSave);
+        throw new Error((lang === 'fr' && j.error) || c.errSave);
       }
       startTransition(() => router.refresh());
     } catch (e) {

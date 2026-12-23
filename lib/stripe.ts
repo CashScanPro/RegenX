@@ -91,13 +91,18 @@ export async function createCheckoutSession({
   userId,
   successUrl,
   cancelUrl,
+  lang = 'fr',
+  plan,
 }: {
   customerId: string;
   priceId: string;
   userId: string;
   successUrl: string;
   cancelUrl: string;
+  lang?: 'fr' | 'en' | 'it';
+  plan?: string;
 }): Promise<string> {
+  const metadata = { supabase_user_id: userId, lang, plan: plan ?? 'pro' };
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
     payment_method_types: ['card'],
@@ -105,12 +110,12 @@ export async function createCheckoutSession({
     line_items: [{ price: priceId, quantity: 1 }],
     mode: 'subscription',
     allow_promotion_codes: true,
-    subscription_data: {
-      metadata: { supabase_user_id: userId },
-    },
+    // On the session too: the webhook reads it on checkout.session.completed
+    metadata,
+    subscription_data: { metadata },
     success_url: successUrl,
     cancel_url: cancelUrl,
-    locale: 'fr',
+    locale: lang,
     currency: 'eur',
   });
   return session.url!;
@@ -119,13 +124,16 @@ export async function createCheckoutSession({
 export async function createBillingPortalSession({
   customerId,
   returnUrl,
+  lang = 'fr',
 }: {
   customerId: string;
   returnUrl: string;
+  lang?: 'fr' | 'en' | 'it';
 }): Promise<string> {
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
     return_url: returnUrl,
+    locale: lang,
   });
   return session.url;
 }

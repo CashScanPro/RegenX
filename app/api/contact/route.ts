@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendContactConfirmation } from '@/lib/email';
+import { getServerLang } from '@/lib/i18n-server';
 
 const contactSchema = z.object({
   name: z.string().min(2),
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
       name: data.name,
       subject: data.subject,
       message: data.message,
+      lang: getServerLang(),
     });
 
     if (!emailResult.success) {

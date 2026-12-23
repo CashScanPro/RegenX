@@ -199,7 +199,7 @@ export default function ContactPage() {
       });
       if (!res.ok) {
         const json = await res.json().catch(() => ({}));
-        throw new Error(json?.error || c.sendErr);
+        throw new Error((lang === 'fr' && json?.error) || c.sendErr);
       }
       setSent(true);
     } catch (err) {

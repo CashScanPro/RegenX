@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff, ArrowRight, Crown, Dumbbell, LineChart, ShieldCheck } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
+import { authErrorMessage } from '@/lib/auth-errors';
 
 const COPY = {
   fr: {
@@ -76,7 +77,7 @@ export default function LoginPage() {
     setLoading(true);
     setError('');
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) { setError(error.message); setLoading(false); }
+    if (error) { setError(authErrorMessage(error.message, lang)); setLoading(false); }
     else { router.push('/dashboard'); router.refresh(); }
   }
 

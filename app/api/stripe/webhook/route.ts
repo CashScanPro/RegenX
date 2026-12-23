@@ -6,9 +6,17 @@ import {
   sendCancellationEmail,
 } from '@/lib/email';
 import type Stripe from 'stripe';
+import type { Lang } from '@/lib/i18n';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const DATE_LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', it: 'it-IT' };
+
+/** Language chosen at checkout (French for older subscriptions). */
+function langOf(metadata: Stripe.Metadata | null | undefined): Lang {
+  return metadata?.lang === 'en' || metadata?.lang === 'it' ? metadata.lang : 'fr';
+}
 
 export async function POST(req: NextRequest) {
   const sig = req.headers.get('stripe-signature');
@@ -34,11 +42,13 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;
-        const userId = session.metadata?.supabase_user_id;
+        // One-off shop orders have no subscription
+        if (!session.subscription) break;
+        const sub = await stripe.subscriptions.retrieve(session.subscription as string);
+        const userId = session.metadata?.supabase_user_id ?? sub.metadata?.supabase_user_id;
 
-        if (userId && session.subscription) {
-          const sub = await stripe.subscriptions.retrieve(session.subscription as string);
-          await supabase.from('subscriptions').upsert({
+        if (userId) {
+          const row = {
             user_id: userId,
             stripe_customer_id: session.customer as string,
             stripe_subscription_id: sub.id,
@@ -47,7 +57,16 @@ export async function POST(req: NextRequest) {
             current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
             current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
             cancel_at_period_end: sub.cancel_at_period_end,
-          }, { onConflict: 'user_id' });
+          };
+          // user_id has no unique constraint, so update or insert explicitly.
+          // A database error is thrown so that Stripe retries the event.
+          const { data: existing, error: readError } = await supabase
+            .from('subscriptions').select('id').eq('user_id', userId).limit(1);
+          if (readError) throw readError;
+          const { error: writeError } = existing?.length
+            ? await supabase.from('subscriptions').update(row).eq('id', existing[0].id)
+            : await supabase.from('subscriptions').insert(row);
+          if (writeError) throw writeError;
 
           // Envoyer email de confirmation d'abonnement
           try {
@@ -59,8 +78,9 @@ export async function POST(req: NextRequest) {
 
             if (profile?.email) {
               const firstName = profile.full_name?.split(' ')[0] ?? 'là';
+              const lang = langOf(sub.metadata);
               const nextBillingDate = new Date(sub.current_period_end * 1000)
-                .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+                .toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
               const unitAmount = sub.items.data[0]?.price.unit_amount;
               const amount = unitAmount ? (unitAmount / 100).toFixed(0) + '€' : null;
 
@@ -68,9 +88,10 @@ export async function POST(req: NextRequest) {
                 await sendSubscriptionEmail({
                   to: profile.email,
                   firstName,
-                  plan: 'pro',
+                  plan: sub.metadata?.plan === 'starter' ? 'starter' : sub.metadata?.plan === 'equipe' ? 'team' : 'pro',
                   nextBillingDate,
                   amount,
+                  lang,
                 });
               }
             }
@@ -108,12 +129,14 @@ export async function POST(req: NextRequest) {
 
               if (profile?.email) {
                 const firstName = profile.full_name?.split(' ')[0] ?? 'là';
+                const lang = langOf(sub.metadata);
                 const endDate = new Date(sub.current_period_end * 1000)
-                  .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+                  .toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
                 await sendCancellationEmail({
                   to: profile.email,
                   firstName,
                   endDate,
+                  lang,
                 });
               }
             }

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Eye, EyeOff, ArrowRight, CheckCircle } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
+import { authErrorMessage } from '@/lib/auth-errors';
 
 const GOLD = '#c8a85a';
 const GOLD_LIGHT = '#e7d3a1';
@@ -39,9 +40,9 @@ function RegisterForm() {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: window.location.origin + '/dashboard' },
+      options: { emailRedirectTo: window.location.origin + '/dashboard', data: { lang } },
     });
-    if (error) { setError(error.message); setLoading(false); }
+    if (error) { setError(authErrorMessage(error.message, lang)); setLoading(false); }
     else { setSuccess(true); }
   }
 
