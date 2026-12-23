@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { CheckCircle, Zap, Shield, Brain, Dumbbell, Apple, Leaf, Star, ArrowRight, Smartphone, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -21,7 +20,6 @@ const MESSAGES = {
 };
 
 export default function LandingPage() {
-  const router = useRouter();
   const { t, lang } = useTranslation();
   const msg = MESSAGES[lang];
   const [loading, setLoading] = useState<PlanKey | null>(null);
@@ -45,7 +43,6 @@ export default function LandingPage() {
     setLoading(plan);
     try {
       const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) });
-      if (res.status === 401) { router.push('/register?plan=' + plan); return; }
       const data = await res.json();
       if (data.url) window.location.href = data.url;
       else alert(msg.session);

@@ -94,17 +94,19 @@ export async function createCheckoutSession({
   lang = 'fr',
   plan,
 }: {
-  customerId: string;
+  /** Absent when the client pays before creating an account: Stripe then asks for the email. */
+  customerId?: string;
   priceId: string;
-  userId: string;
+  userId?: string;
   successUrl: string;
   cancelUrl: string;
   lang?: 'fr' | 'en' | 'it';
   plan?: string;
 }): Promise<string> {
-  const metadata = { supabase_user_id: userId, lang, plan: plan ?? 'pro' };
+  const metadata: Record<string, string> = { app: 'regenx', lang, plan: plan ?? 'pro' };
+  if (userId) metadata.supabase_user_id = userId;
   const session = await stripe.checkout.sessions.create({
-    customer: customerId,
+    ...(customerId ? { customer: customerId } : {}),
     payment_method_types: ['card'],
     billing_address_collection: 'auto',
     line_items: [{ price: priceId, quantity: 1 }],
@@ -136,4 +138,47 @@ export async function createBillingPortalSession({
     locale: lang,
   });
   return session.url;
+}
+
+/** True for a RegenX plan. The Stripe account is shared with other shops, so the price must be checked. */
+export function isRegenxSubscription(sub: Stripe.Subscription): boolean {
+  const known = [
+    ...Object.values(STRIPE_PLANS).map((p) => p.priceId),
+    process.env.STRIPE_PRICE_ID,
+  ].filter(Boolean);
+  return sub.items.data.some((i) => known.includes(i.price.id));
+}
+
+export function isPaidStatus(status: string): boolean {
+  return status === 'active' || status === 'trialing';
+}
+
+/** Finds the paid RegenX subscription bought with this email, if any. */
+export async function findPaidSubscriptionByEmail(email: string): Promise<Stripe.Subscription | null> {
+  const customers = await stripe.customers.list({ email: email.trim().toLowerCase(), limit: 20 });
+  for (const customer of customers.data) {
+    const subs = await stripe.subscriptions.list({ customer: customer.id, status: 'all', limit: 20 });
+    const paid = subs.data.find((s) => isPaidStatus(s.status) && isRegenxSubscription(s));
+    if (paid) return paid;
+  }
+  return null;
+}
+
+/**
+ * Email used for a completed RegenX checkout. It is saved in lower case on the Stripe customer,
+ * because Stripe searches are case-sensitive and accounts use lower case.
+ */
+export async function emailOfPaidCheckout(sessionId: string): Promise<string | null> {
+  const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['subscription'] });
+  const sub = session.subscription as Stripe.Subscription | null;
+  if (session.status !== 'complete' || !sub || !isPaidStatus(sub.status) || !isRegenxSubscription(sub)) return null;
+  const raw = session.customer_details?.email;
+  if (!raw) return null;
+  await normalizeCustomerEmail(session.customer as string, raw);
+  return raw.trim().toLowerCase();
+}
+
+export async function normalizeCustomerEmail(customerId: string, email: string): Promise<void> {
+  const lower = email.trim().toLowerCase();
+  if (lower !== email) await stripe.customers.update(customerId, { email: lower });
 }

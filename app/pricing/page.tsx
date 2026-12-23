@@ -1,8 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { ArrowLeft, Zap, Users, Loader2, Shield, CheckCircle, Crown, Star } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
@@ -20,16 +19,19 @@ const planMeta = [
 const badgeIcons = [Shield, CheckCircle, Star, Crown];
 
 const MESSAGES = {
-  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', team: 'Équipe' },
-  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', team: 'Team' },
-  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', team: 'Team' },
+  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', required: 'L’espace membre est réservé aux abonnés. Choisissez votre forfait, puis créez votre compte.', team: 'Équipe' },
+  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', required: 'The member area is for subscribers. Choose your plan, then create your account.', team: 'Team' },
+  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', required: 'L’area membri è riservata agli abbonati. Scegli il tuo piano, poi crea il tuo account.', team: 'Team' },
 };
 
 export default function PricingPage() {
-  const router = useRouter();
   const { t, lang } = useTranslation();
   const msg = MESSAGES[lang];
   const [loading, setLoading] = useState<PlanKey | null>(null);
+  const [needsPlan, setNeedsPlan] = useState(false);
+  useEffect(() => {
+    setNeedsPlan(new URLSearchParams(window.location.search).get('abonnement') === 'requis');
+  }, []);
 
   const plans = planMeta.map((p, i) => ({
     ...p,
@@ -42,7 +44,6 @@ export default function PricingPage() {
     setLoading(plan);
     try {
       const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) });
-      if (res.status === 401) { router.push('/register?plan=' + plan); return; }
       const data = await res.json();
       if (data.url) window.location.href = data.url;
       else alert(msg.session);
@@ -76,6 +77,11 @@ export default function PricingPage() {
           <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '1rem' }}>
             {t.pricingPage.subtitle}
           </p>
+          {needsPlan && (
+            <p role="status" style={{ maxWidth: '560px', margin: '1.5rem auto 0', padding: '0.9rem 1.1rem', fontSize: '0.88rem', lineHeight: 1.6, color: '#F2E8D2', border: '1px solid rgba(200,146,42,0.4)', borderRadius: '6px', backgroundColor: 'rgba(200,146,42,0.08)' }}>
+              {msg.required}
+            </p>
+          )}
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
