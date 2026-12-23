@@ -603,7 +603,7 @@ const planNutritionIt: Record<number, PlanSemaine> = {
             moment: 'Prima di dormire 22:00',
             nom: 'Caseina e frutta secca',
             description: 'Proteine a lenta digestione per sostenere la sintesi proteica durante il sonno.',
-            ingredients: ['200 ml di latte tiepido', '1 misurino di caseina al cioccolato', '15 g di anacardi'],
+            ingredients: ['200 ml di latte caldo', '1 misurino di caseina al cioccolato', '15 g di anacardi'],
             macros: { kcal: 290, proteines: 28, glucides: 18, lipides: 11 },
             prep: '2 min',
             tag: 'Recupero notturno',

@@ -119,12 +119,6 @@ export default function TermsPage() {
             <p>
               {"Les présentes CGU sont soumises au droit français. En cas de litige, les tribunaux compétents de Roquebrune-Cap-Martin sont seuls compétents."}
             </p>
-            <p className="mt-3">
-              {"Règlement en ligne des litiges (UE) :"}{' '}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">
-                ec.europa.eu/consumers/odr
-              </a>
-            </p>
           </section>
 
           <section>
@@ -251,12 +245,6 @@ function TermsEn() {
             <p>
               {"These Terms of Use are governed by French law. In the event of a dispute, the competent courts of Roquebrune-Cap-Martin shall have exclusive jurisdiction."}
             </p>
-            <p className="mt-3">
-              {"EU online dispute resolution:"}{' '}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">
-                ec.europa.eu/consumers/odr
-              </a>
-            </p>
           </section>
 
           <section>
@@ -382,12 +370,6 @@ function TermsIt() {
             <h2 className="text-xl font-bold text-white mb-3">10. Legge applicabile e controversie</h2>
             <p>
               {"Le presenti Condizioni generali d’uso sono disciplinate dal diritto francese. In caso di controversia, saranno esclusivamente competenti i tribunali di Roquebrune-Cap-Martin."}
-            </p>
-            <p className="mt-3">
-              {"Risoluzione delle controversie online dell’UE:"}{' '}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">
-                ec.europa.eu/consumers/odr
-              </a>
             </p>
           </section>
 

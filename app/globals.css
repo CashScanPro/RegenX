@@ -282,7 +282,9 @@ aside[class*="fixed"][class*="lg:flex"] {
   .flex.min-h-screen:has(> .rx-sidebar) {
     flex-direction: column !important;
   }
+  .rx-account-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .rx-sidebar {
+    display: flex !important;
     position: static !important;
     width: 100% !important;
     height: auto !important;

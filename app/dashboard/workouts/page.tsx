@@ -653,7 +653,7 @@ const programmeExtIt: Record<number, PhaseProg> = {
         { nom: 'Calf raise su una gamba', series: '4×20', repos: '45s' },
       ]},
       { jour: 'Sabato', nom: 'HIIT e core', exercices: [
-        { nom: 'Burpees', series: '5×10', repos: '60s' },
+        { nom: 'Burpee', series: '5×10', repos: '60s' },
         { nom: 'Mountain climber', series: '3×30s', repos: '45s' },
         { nom: 'Squat con salto', series: '3×15', repos: '60s' },
         { nom: 'Plank', series: '4×45s', repos: '45s' },

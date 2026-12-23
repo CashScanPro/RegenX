@@ -13,6 +13,7 @@ const COPY = {
     saved: "Entrée sauvegardée !",
     confirmDel: "Supprimer cette entrée ?",
     logoAlt: "RegenX — Retour à l’accueil",
+    eyebrow: "★ Suivi Premium",
     title: "Ma Progression",
     entries: "entrée(s)",
     close: "Fermer",
@@ -49,6 +50,7 @@ const COPY = {
     saved: "Entry saved!",
     confirmDel: "Delete this entry?",
     logoAlt: "RegenX — Back to home",
+    eyebrow: "★ Premium tracking",
     title: "My Progress",
     entries: "entry(ies)",
     close: "Close",
@@ -85,8 +87,9 @@ const COPY = {
     saved: "Registrazione salvata!",
     confirmDel: "Eliminare questa registrazione?",
     logoAlt: "RegenX — Torna alla home",
+    eyebrow: "★ Monitoraggio Premium",
     title: "I miei progressi",
-    entries: "registrazione/i",
+    entries: "registrazioni",
     close: "Chiudi",
     newEntry: "Nuova registrazione",
     date: "Data",
@@ -189,7 +192,7 @@ export default function ProgressPage() {
         {/* Header */}
         <header className="sticky top-0 z-10 px-6 py-4 flex items-center justify-between" style={{ background:'rgba(10,9,7,0.72)', backdropFilter:'blur(18px) saturate(130%)', WebkitBackdropFilter:'blur(18px) saturate(130%)', borderBottom:'1px solid rgba(200,146,42,0.18)' }}>
           <div>
-            <div className="rx-eyebrow" style={{ marginBottom:'2px' }}>★ Suivi Premium</div>
+            <div className="rx-eyebrow" style={{ marginBottom:'2px' }}>{c.eyebrow}</div>
             <h1 style={{ color:'#fff', fontWeight:800, fontSize:'1.05rem' }}>{c.title}</h1>
             <p style={{ color:'rgba(255,255,255,0.4)', fontSize:'0.72rem' }}>{entries.length} {c.entries}</p>
           </div>
