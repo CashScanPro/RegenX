@@ -6,7 +6,7 @@
 
 - **Nom** : RegenX
 - **Type** : Plateforme SaaS de coaching fitness et nutrition
-- **Langues** : Francais (FR), Portugais (PT)
+- **Langues** : Francais (FR), Anglais (EN), Italien (IT)
 - **Zone** : Europe
 - **Coaching** : programmes personnalises adaptes au niveau du client (debutant, intermediaire, avance), entrainement en salle de musculation ou en Street Workout
 - **Nutrition** : plans nutritionnels personnalises, partenariat Eric Favre

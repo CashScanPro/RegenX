@@ -30,6 +30,18 @@ const COPY = {
     sub: "Subscription →",
     ph: "Ask your question...",
   },
+  it: {
+    nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account"},
+    greeting: "Ciao! Sono il tuo coach IA RegenX. Fammi le tue domande su sport, nutrizione o recupero.",
+    subReq: "Abbonamento richiesto.",
+    serverErr: "Errore del server.",
+    soon: "Coach IA presto disponibile.",
+    logoAlt: "RegenX — Torna alla home",
+    title: "Coach IA RegenX",
+    online: "Online",
+    sub: "Abbonamento →",
+    ph: "Fai la tua domanda...",
+  },
 };
 type Msg = { role: 'user' | 'assistant'; content: string };
 const GOLD = '#C8922A';

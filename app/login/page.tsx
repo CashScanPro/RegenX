@@ -41,6 +41,23 @@ const COPY = {
     f4a: 'Secure &', f4b: 'confidential',
     emailPh: 'your@email.com',
   },
+  it: {
+    eyebrow: 'Area membri',
+    title: 'Accedi',
+    password: 'Password',
+    forgot: 'Dimenticata?',
+    hidePw: 'Nascondi la password',
+    showPw: 'Mostra la password',
+    loading: 'Accesso in corso…',
+    submit: 'Accedi',
+    notMember: 'Non sei ancora membro?',
+    createAccount: 'Crea un account',
+    f1a: 'Coaching IA', f1b: '100% personalizzato',
+    f2a: 'Programmi', f2b: 'su misura',
+    f3a: 'Monitoraggio', f3b: 'e analisi in tempo reale',
+    f4a: 'Sicuro e', f4b: 'riservato',
+    emailPh: 'tua@email.com',
+  },
 };
 
 export default function LoginPage() {

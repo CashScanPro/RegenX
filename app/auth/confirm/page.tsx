@@ -35,6 +35,20 @@ const COPY = {
     s2: "Confirmation",
     s3: "Access",
   },
+  it: {
+    welcome: "Benvenuto in RegenX",
+    title: "Account creato",
+    sent: "Un’email di conferma è stata inviata",
+    to: "a",
+    click: "Clicca sul link per attivare il tuo account.",
+    check: "Controlla la tua casella di posta",
+    spam: "Ricordati di controllare anche lo spam.",
+    access: "VAI AL LOGIN",
+    home: "Torna alla home",
+    s1: "Registrazione",
+    s2: "Conferma",
+    s3: "Accesso",
+  },
 };
 
 function ConfirmContent() {

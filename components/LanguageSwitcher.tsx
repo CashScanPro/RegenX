@@ -9,6 +9,7 @@ const CREAM = '#d8cbb0';
 const LANGS: { code: Lang; label: string; full: string }[] = [
   { code: 'fr', label: 'FR', full: 'Français' },
   { code: 'en', label: 'EN', full: 'English' },
+  { code: 'it', label: 'IT', full: 'Italiano' },
 ];
 
 export function LanguageSwitcher() {
@@ -31,7 +32,7 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Changer de langue / Change language"
+        aria-label="Changer de langue / Change language / Cambia lingua"
         aria-expanded={open}
         style={{
           display: 'flex',

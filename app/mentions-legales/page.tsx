@@ -8,7 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function MentionsLegalesPage() {
-  if (getServerLang() === 'en') return <LegalNoticeEn />;
+  const lang = getServerLang();
+  if (lang === 'en') return <LegalNoticeEn />;
+  if (lang === 'it') return <LegalNoticeIt />;
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
       <header className="border-b border-gray-800 bg-gray-950">
@@ -274,6 +276,138 @@ function LegalNoticeEn() {
 
         <p className="text-gray-500 text-sm text-center mt-12">
           © {new Date().getFullYear()} RegenX — All rights reserved
+        </p>
+      </main>
+    </div>
+  );
+}
+
+function LegalNoticeIt() {
+  return (
+    <div className="min-h-screen bg-gray-950 text-gray-100">
+      <header className="border-b border-gray-800 bg-gray-950">
+        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="text-green-400 font-bold text-xl">RegenX</span>
+          </Link>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-6 py-12">
+        <h1 className="text-3xl font-bold text-white mb-2">Note legali</h1>
+        <p className="text-gray-400 text-sm mb-10">In conformità con la legge francese n. 2004-575 del 21 giugno 2004 (LCEN)</p>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">1. Editore del sito</h2>
+          <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
+            <p><span className="text-gray-400">Nome commerciale:</span> <strong className="text-white">RegenX</strong></p>
+            <p><span className="text-gray-400">Forma giuridica:</span> Impresa individuale (auto-entrepreneur di diritto francese)</p>
+            <p><span className="text-gray-400">Sede legale:</span> 10 Avenue du Maréchal Foch, 06190 Roquebrune-Cap-Martin, Francia</p>
+            <p><span className="text-gray-400">SIRET:</span> 848 732 137 00015</p>
+            <p><span className="text-gray-400">Direttore della pubblicazione:</span> Il titolare dell’impresa individuale RegenX</p>
+            <p><span className="text-gray-400">Contatto:</span>{' '}
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">2. Fornitore di hosting</h2>
+          <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
+            <p><span className="text-gray-400">Società:</span> <strong className="text-white">Vercel Inc.</strong></p>
+            <p><span className="text-gray-400">Indirizzo:</span> 440 N Barranca Ave #4133, Covina, CA 91723, Stati Uniti</p>
+            <p><span className="text-gray-400">Sito web:</span>{' '}
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">vercel.com</a>
+            </p>
+            <p className="text-gray-400 text-sm mt-2">
+              I dati degli utenti sono archiviati su Supabase (infrastruttura AWS EU-West-3 — Parigi), garantendo la conservazione dei dati in Europa in conformità con il GDPR.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">3. Proprietà intellettuale</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              Tutti i contenuti di questo sito (testi, immagini, interfacce, codice sorgente, logo, marchio RegenX) sono di proprietà esclusiva dell’editore o dei suoi aventi diritto e sono protetti dalle leggi francesi e internazionali sulla proprietà intellettuale.
+            </p>
+            <p>
+              Qualsiasi riproduzione, rappresentazione, modifica, pubblicazione o adattamento, totale o parziale, è severamente vietato senza il previo consenso scritto dell’editore.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">4. Dati personali (GDPR)</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              RegenX raccoglie e tratta dati personali per fornire i propri servizi di coaching fitness basati sull’IA. Questo trattamento è effettuato in conformità con il Regolamento generale sulla protezione dei dati (GDPR — UE 2016/679).
+            </p>
+            <p>
+              Hai diritto di accesso, rettifica, cancellazione, portabilità e opposizione al trattamento dei tuoi dati. Per esercitare questi diritti:{' '}
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
+            </p>
+            <p>
+              Per maggiori informazioni, consulta la nostra{' '}
+              <Link href="/privacy" className="text-green-400 hover:underline">Informativa sulla privacy</Link>
+              {' '}e la nostra pagina{' '}
+              <Link href="/gdpr" className="text-green-400 hover:underline">Diritti GDPR</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">5. Cookies</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              Questo sito utilizza cookie tecnici necessari al suo funzionamento (autenticazione, sessione) e cookie analitici (PostHog) soggetti al tuo consenso preventivo.
+            </p>
+            <p>
+              Puoi accettare o rifiutare i cookie analitici tramite il banner di consenso mostrato alla prima visita. La tua scelta viene memorizzata per le visite successive.
+            </p>
+            <p>
+              In linea con le raccomandazioni della CNIL (autorità francese per la protezione dei dati), nessun dato analitico viene raccolto senza il tuo consenso esplicito.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">6. Limitazione di responsabilità</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-3">
+            <p>
+              Le informazioni presenti su questo sito sono fornite a titolo indicativo. RegenX si impegna a garantire l’esattezza e l’aggiornamento delle informazioni pubblicate, ma non può garantirne la completezza o l’assenza di errori.
+            </p>
+            <p>
+              I programmi di allenamento generati dall’IA di RegenX sono forniti a titolo indicativo e non sostituiscono il parere di un professionista della salute o di un coach certificato. Consulta un medico prima di iniziare qualsiasi programma di esercizio fisico.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">7. Legge applicabile</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300">
+            <p>
+              Le presenti note legali sono disciplinate dal diritto francese. In caso di controversia, i tribunali competenti saranno quelli della giurisdizione di Roquebrune-Cap-Martin (Alpi Marittime, Francia), salvo diversa disposizione di legge.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-semibold text-green-400 mb-4">8. Contatti</h2>
+          <div className="bg-gray-900 rounded-xl p-6 text-gray-300 space-y-2">
+            <p>Per qualsiasi domanda sulle presenti note legali:</p>
+            <p>
+              <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline font-medium">jlshop06190@gmail.com</a>
+            </p>
+            <p>
+              Oppure tramite il{' '}
+              <Link href="/contact" className="text-green-400 hover:underline">modulo di contatto</Link>.
+            </p>
+          </div>
+        </section>
+
+        <p className="text-gray-500 text-sm text-center mt-12">
+          © {new Date().getFullYear()} RegenX — Tutti i diritti riservati
         </p>
       </main>
     </div>

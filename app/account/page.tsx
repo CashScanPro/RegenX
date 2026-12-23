@@ -49,6 +49,27 @@ const COPY = {
     privacy: "Privacy policy",
     terms: "Terms of use",
   },
+  it: {
+    nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account", "/dashboard/onboarding": "Il mio profilo"},
+    athlete: "Atleta",
+    locale: "it-IT",
+    logoAlt: "RegenX — Torna alla home",
+    logout: "Esci",
+    eyebrow: "★ Area membri",
+    title: "Il mio account",
+    profile: "Profilo",
+    since: "Membro dal",
+    status: "Stato",
+    active: "Attivo",
+    subscription: "Abbonamento",
+    premiumDesc: "Accesso illimitato — Coach IA 24 ore su 24",
+    features: ["Coach IA illimitato", "Programmi personalizzati", "Piani nutrizionali", "Monitoraggio avanzato", "Assistenza prioritaria"],
+    manage: "Gestisci l’abbonamento",
+    data: "Dati e privacy",
+    legal: "Note legali",
+    privacy: "Informativa sulla privacy",
+    terms: "Condizioni d’uso",
+  },
 };
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';

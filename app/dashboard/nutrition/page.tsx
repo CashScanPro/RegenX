@@ -35,6 +35,20 @@ const COPY = {
     prot: "prot.",
     prep: "Prep time",
   },
+  it: {
+    nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account"},
+    logout: "Esci",
+    eyebrow: "★ Piano nutrizionale",
+    week: "Settimana",
+    calories: "Calorie",
+    protein: "Proteine",
+    carbs: "Carboidrati",
+    fat: "Grassi",
+    phaseGoal: "Obiettivo fase",
+    ingredients: "Ingredienti",
+    prot: "prot.",
+    prep: "Preparazione",
+  },
 };
 
 const GOLD = '#C8922A';
@@ -542,6 +556,244 @@ const planNutritionEn: Record<number, PlanSemaine> = {
   },
 };
 
+const planNutritionIt: Record<number, PlanSemaine> = {
+  1: {
+    phase: 'Fondamenta nutrizionali',
+    objectif: 'Creare buone abitudini, apporto proteico sufficiente',
+    calories: 2400,
+    jours: [
+      {
+        nom: 'Lunedì — Giorno di allenamento Push',
+        repas: [
+          {
+            moment: 'Colazione 7:30',
+            nom: 'Porridge proteico e frutti rossi',
+            description: 'Base di avena integrale per un’energia duratura, arricchita con proteine whey.',
+            ingredients: ['80 g di fiocchi d’avena', '1 misurino di whey alla vaniglia (25 g)', '200 ml di latte parzialmente scremato', '100 g di frutti rossi surgelati', '1 cucchiaio di semi di chia', '5 g di miele'],
+            macros: { kcal: 520, proteines: 38, glucides: 62, lipides: 9 },
+            prep: '5 min',
+            tag: 'Ideale pre-allenamento',
+          },
+          {
+            moment: 'Pranzo 12:30',
+            nom: 'Bowl di pollo alla griglia e quinoa',
+            description: 'Proteine complete e carboidrati complessi per favorire il recupero muscolare.',
+            ingredients: ['180 g di petto di pollo alla griglia', '100 g di quinoa cotta', '80 g di spinaci freschi', '1/2 avocado', '10 pomodorini', '1 cucchiaio di olio d’oliva', 'succo di limone, sale, pepe'],
+            macros: { kcal: 680, proteines: 52, glucides: 48, lipides: 22 },
+            prep: '15 min',
+          },
+          {
+            moment: 'Spuntino 16:00',
+            nom: 'Skyr e mandorle',
+            description: 'Proteine lente e grassi buoni per arrivare fino a cena.',
+            ingredients: ['200 g di skyr bianco', '20 g di mandorle intere', '1 cucchiaino di miele', '1/2 mela'],
+            macros: { kcal: 280, proteines: 22, glucides: 24, lipides: 10 },
+            prep: '2 min',
+          },
+          {
+            moment: 'Cena 19:30',
+            nom: 'Salmone al forno e patata dolce',
+            description: 'Omega-3 antinfiammatori e carboidrati a IG moderato per il recupero notturno.',
+            ingredients: ['200 g di filetto di salmone', '200 g di patata dolce', '150 g di broccoli', '1 cucchiaio di olio di cocco', 'aglio, limone, aneto', 'sale, pepe'],
+            macros: { kcal: 620, proteines: 42, glucides: 45, lipides: 28 },
+            prep: '25 min',
+            tag: 'Antinfiammatorio ✓',
+          },
+          {
+            moment: 'Prima di dormire 22:00',
+            nom: 'Caseina e frutta secca',
+            description: 'Proteine a lenta digestione per sostenere la sintesi proteica durante il sonno.',
+            ingredients: ['200 ml di latte tiepido', '1 misurino di caseina al cioccolato', '15 g di anacardi'],
+            macros: { kcal: 290, proteines: 28, glucides: 18, lipides: 11 },
+            prep: '2 min',
+            tag: 'Recupero notturno',
+          },
+        ],
+      },
+      {
+        nom: 'Martedì — Giorno di allenamento Pull',
+        repas: [
+          {
+            moment: 'Colazione 7:30',
+            nom: 'Uova strapazzate e pane integrale',
+            description: 'Proteine complete con aminoacidi essenziali per iniziare la giornata.',
+            ingredients: ['3 uova intere', '2 fette di pane integrale', '1/2 avocado', '30 g di formaggio fresco magro (0% di grassi)', 'erba cipollina, sale, pepe'],
+            macros: { kcal: 490, proteines: 30, glucides: 38, lipides: 22 },
+            prep: '8 min',
+          },
+          {
+            moment: 'Pranzo 12:30',
+            nom: 'Hamburger di manzo magro e riso basmati',
+            description: 'Ferro, zinco e creatina naturale del manzo per le prestazioni in palestra.',
+            ingredients: ['180 g di macinato di manzo magro (5% di grassi)', '100 g di riso basmati cotto', '200 g di fagiolini', '1/2 cipolla rossa', '1 cucchiaio di salsa di pomodoro fatta in casa', 'erbe di Provenza'],
+            macros: { kcal: 640, proteines: 48, glucides: 54, lipides: 16 },
+            prep: '20 min',
+          },
+          {
+            moment: 'Spuntino 16:00',
+            nom: 'Shake di recupero post-allenamento',
+            description: 'Finestra anabolica: carboidrati rapidi + proteine per ricostruire il muscolo.',
+            ingredients: ['1 misurino di whey al cioccolato', '1 banana', '250 ml di latte d’avena', '5 g di creatina monoidrato'],
+            macros: { kcal: 380, proteines: 32, glucides: 48, lipides: 6 },
+            prep: '2 min',
+            tag: 'Essenziale post-allenamento',
+          },
+          {
+            moment: 'Cena 19:30',
+            nom: 'Petto di tacchino e verdure al forno',
+            description: 'Proteine magre e verdure ricche di micronutrienti per il recupero.',
+            ingredients: ['200 g di petto di tacchino', '150 g di zucchine', '100 g di peperoni', '80 g di funghi', '1 cucchiaio di olio d’oliva', 'timo, rosmarino, aglio'],
+            macros: { kcal: 420, proteines: 45, glucides: 20, lipides: 16 },
+            prep: '25 min',
+          },
+        ],
+      },
+    ],
+  },
+  2: {
+    phase: 'Ottimizzazione metabolica',
+    objectif: 'Aumentare l’apporto calorico di +200 kcal, ottimizzare la tempistica dei nutrienti',
+    calories: 2600,
+    jours: [
+      {
+        nom: 'Lunedì — Giorno Push + Forza',
+        repas: [
+          {
+            moment: 'Colazione 7:00',
+            nom: 'Pancake proteici e sciroppo d’acero',
+            description: 'Una versione sportiva dei pancake per un’energia ottimale prima di un allenamento pesante.',
+            ingredients: ['100 g di farina d’avena', '2 uova', '1 misurino di whey alla vaniglia', '150 ml di latte', '1 cucchiaio di olio di cocco', '15 ml di sciroppo d’acero puro', '100 g di mirtilli'],
+            macros: { kcal: 620, proteines: 44, glucides: 72, lipides: 16 },
+            prep: '12 min',
+            tag: 'Carico di carboidrati ✓',
+          },
+          {
+            moment: 'Pranzo 12:30',
+            nom: 'Tartare di tonno e avocado',
+            description: 'Acidi grassi omega-3 + proteine di alta qualità per prestazioni e recupero.',
+            ingredients: ['200 g di tonno fresco (o al naturale in scatola)', '1 avocado maturo', '1/2 cetriolo', '1 lime', 'salsa di soia leggera', 'zenzero fresco grattugiato', '80 g di riso basmati'],
+            macros: { kcal: 580, proteines: 48, glucides: 32, lipides: 26 },
+            prep: '10 min',
+          },
+          {
+            moment: 'Spuntino 15:30 (pre-allenamento)',
+            nom: 'Gallette di riso e whey',
+            description: 'Carboidrati complessi 90 minuti prima dell’allenamento per mantenere stabile la glicemia.',
+            ingredients: ['100 g di gallette di riso (pronte)', '1 misurino di whey', '1 banana', '10 g di burro di arachidi naturale'],
+            macros: { kcal: 420, proteines: 30, glucides: 56, lipides: 8 },
+            prep: '3 min',
+            tag: 'Pre-allenamento, 90 min prima',
+          },
+          {
+            moment: 'Cena 19:30',
+            nom: 'Costolette d’agnello e patata dolce',
+            description: 'Proteine ricche di leucina e glicogeno muscolare per ricostruire dopo l’allenamento.',
+            ingredients: ['2 costolette d’agnello (250 g)', '200 g di patata dolce al forno', '150 g di asparagi verdi', '1 cucchiaio di olio d’oliva', 'rosmarino fresco, aglio, fior di sale'],
+            macros: { kcal: 720, proteines: 50, glucides: 42, lipides: 34 },
+            prep: '30 min',
+            tag: 'Pasto di recupero premium',
+          },
+          {
+            moment: 'Prima di dormire 22:00',
+            nom: 'Fiocchi di latte e frutta secca',
+            description: 'Caseina naturale dei fiocchi di latte per la sintesi proteica notturna.',
+            ingredients: ['200 g di fiocchi di latte', '30 g di frutta secca mista', '10 g di semi di zucca', '1 cucchiaino di cannella'],
+            macros: { kcal: 340, proteines: 30, glucides: 14, lipides: 18 },
+            prep: '2 min',
+          },
+        ],
+      },
+      {
+        nom: 'Mercoledì — Giorno di riposo attivo',
+        repas: [
+          {
+            moment: 'Colazione 8:00',
+            nom: 'Smoothie bowl verde e semi',
+            description: 'Micronutrienti, antiossidanti e digestione facile per il giorno di recupero.',
+            ingredients: ['150 g di spinaci', '1 banana congelata', '150 ml di latte di cocco', '1 misurino di whey', '2 cucchiai di granola fatta in casa', '10 g di semi di lino', '80 g di kiwi'],
+            macros: { kcal: 480, proteines: 34, glucides: 52, lipides: 14 },
+            prep: '5 min',
+            tag: 'Recupero e detox',
+          },
+          {
+            moment: 'Pranzo 12:30',
+            nom: 'Insalata nizzarda al tonno',
+            description: 'Un pasto leggero ed equilibrato per i giorni senza allenamento intenso.',
+            ingredients: ['150 g di tonno in scatola', '2 uova sode', '100 g di fagiolini', '80 g di pomodori', '50 g di olive', '30 g di insalata mista', '1 cucchiaio di olio d’oliva', 'aceto balsamico'],
+            macros: { kcal: 480, proteines: 42, glucides: 18, lipides: 26 },
+            prep: '10 min',
+          },
+          {
+            moment: 'Cena 19:00',
+            nom: 'Curry di ceci e riso integrale',
+            description: 'Legumi ricchi di fibre, magnesio e proteine vegetali per il recupero digestivo.',
+            ingredients: ['200 g di ceci', '100 g di riso integrale', '150 ml di latte di cocco', '100 g di spinaci', 'cipolla, aglio, zenzero', 'curcuma, cumino, coriandolo'],
+            macros: { kcal: 620, proteines: 24, glucides: 82, lipides: 18 },
+            prep: '25 min',
+            tag: 'Pasto vegetale antinfiammatorio',
+          },
+        ],
+      },
+    ],
+  },
+  3: {
+    phase: 'Prestazione massima',
+    objectif: 'Prestazione massima — carico di carboidrati nei giorni di allenamento, leggero deficit negli altri giorni',
+    calories: 2800,
+    jours: [
+      {
+        nom: 'Lunedì — Allenamento pesante',
+        repas: [
+          {
+            moment: 'Colazione 7:00',
+            nom: 'Bagel integrale con uova e salmone affumicato',
+            description: 'Carico di carboidrati mattutino per preparare l’allenamento pesante della giornata.',
+            ingredients: ['2 bagel integrali', '3 uova in camicia', '100 g di salmone affumicato', '30 g di formaggio spalmabile light', 'capperi, aneto', 'succo di limone'],
+            macros: { kcal: 740, proteines: 52, glucides: 80, lipides: 22 },
+            prep: '15 min',
+            tag: 'Carico massimo di carboidrati',
+          },
+          {
+            moment: 'Pranzo 12:00',
+            nom: 'Macinato di manzo e pasta integrale',
+            description: 'Il carburante ideale prima di una seduta di forza: carboidrati complessi e proteine complete.',
+            ingredients: ['200 g di macinato di manzo magro (5% di grassi)', '120 g di pasta integrale cotta', '150 g di salsa di pomodoro fatta in casa', '50 g di parmigiano', 'basilico fresco', 'aglio, cipolla'],
+            macros: { kcal: 780, proteines: 60, glucides: 72, lipides: 24 },
+            prep: '20 min',
+          },
+          {
+            moment: 'Pre-allenamento 16:00',
+            nom: 'Banana e burro di arachidi',
+            description: 'Carboidrati rapidi + grassi buoni 45 min prima della seduta per un’energia immediata.',
+            ingredients: ['2 banane mature', '25 g di burro di arachidi naturale', '1 caffè nero (facoltativo)'],
+            macros: { kcal: 300, proteines: 8, glucides: 50, lipides: 10 },
+            prep: '1 min',
+            tag: '45 min prima dell’allenamento',
+          },
+          {
+            moment: 'Post-allenamento 19:30',
+            nom: 'Shake di recupero pro',
+            description: 'Ripristina il glicogeno e avvia la sintesi proteica entro 30 min dallo sforzo.',
+            ingredients: ['2 misurini di whey isolate al cioccolato', '300 ml di latte parzialmente scremato', '1 banana', '5 g di creatina', '3 g di beta-alanina'],
+            macros: { kcal: 480, proteines: 56, glucides: 44, lipides: 8 },
+            prep: '2 min',
+            tag: 'ESSENZIALE entro 30 min',
+          },
+          {
+            moment: 'Cena 21:00',
+            nom: 'Filetto di maiale e risotto di quinoa',
+            description: 'Pasto di recupero premium: proteine di alta qualità e carboidrati complessi per la notte.',
+            ingredients: ['200 g di filetto di maiale', '100 g di quinoa', '150 g di funghi', '1 scalogno', '50 ml di panna leggera', 'timo, rosmarino'],
+            macros: { kcal: 650, proteines: 55, glucides: 48, lipides: 22 },
+            prep: '30 min',
+            tag: 'Recupero ottimale',
+          },
+        ],
+      },
+    ],
+  },
+};
+
 export default async function NutritionPage() {
   const lang = getServerLang();
   const c = COPY[lang];
@@ -555,7 +807,7 @@ export default async function NutritionPage() {
   const currentWeek = Math.min(Math.max(diffWeeks + 1, 1), 12);
   const phase = Math.min(Math.ceil(currentWeek / 4), 3) as 1 | 2 | 3;
 
-  const currentPlan = (lang === 'en' ? planNutritionEn : planNutrition)[phase];
+  const currentPlan = { fr: planNutrition, en: planNutritionEn, it: planNutritionIt }[lang][phase];
 
   const macroTotaux = { kcal: currentPlan.calories, proteines: Math.round(currentPlan.calories * 0.35 / 4), glucides: Math.round(currentPlan.calories * 0.45 / 4), lipides: Math.round(currentPlan.calories * 0.20 / 9) };
 
@@ -586,7 +838,7 @@ export default async function NutritionPage() {
 <main style={{ marginLeft: '250px', flex: 1, padding: '3rem 2.5rem' }}>
         <div style={{ marginBottom: '2rem' }}>
           <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD, marginBottom: '0.5rem' }}>{c.eyebrow}</div>
-          <h1 style={{ fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '0.25rem' }}>Nutrition</h1>
+          <h1 style={{ fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '0.25rem' }}>{c.nav['/dashboard/nutrition']}</h1>
           <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.85rem' }}>{currentPlan.phase} — {c.week} {currentWeek}/12</p>
         </div>
 

@@ -13,7 +13,9 @@ const DPO_EMAIL = 'jlshop06190@gmail.com';
 const LEGAL_EMAIL = 'jlshop06190@gmail.com';
 
 export default function PrivacyPage() {
-  if (getServerLang() === 'en') return <PrivacyEn />;
+  const lang = getServerLang();
+  if (lang === 'en') return <PrivacyEn />;
+  if (lang === 'it') return <PrivacyIt />;
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Nav */}
@@ -452,6 +454,225 @@ function PrivacyEn() {
           <Link href="/terms" className="hover:text-white transition">Terms of use</Link>
           <Link href="/contact" className="hover:text-white transition">Contact</Link>
           <Link href="/" className="hover:text-white transition">{"Back to home"}</Link>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function PrivacyIt() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-white">
+      <nav className="border-b border-white/5 px-4 py-4">
+        <div className="max-w-4xl mx-auto flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-7 h-7 bg-emerald-500 rounded-lg flex items-center justify-center">
+              <Zap className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-black text-lg">RegenX</span>
+          </Link>
+        </div>
+      </nav>
+
+      <div className="max-w-4xl mx-auto px-4 py-16">
+        <h1 className="text-4xl font-black mb-2">Informativa sulla privacy</h1>
+        <p className="text-slate-400 mb-4">Ultimo aggiornamento: 1° maggio 2026</p>
+        <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 text-emerald-300 text-sm mb-12">
+          Per RegenX, la protezione dei tuoi dati personali è una priorità.
+          La presente informativa è conforme al <strong>Regolamento generale sulla protezione dei dati (GDPR) — Regolamento (UE) 2016/679</strong>.
+        </div>
+
+        <div className="space-y-10 text-slate-300 leading-relaxed">
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">1. Titolare del trattamento</h2>
+            <p>
+              Il titolare del trattamento è <strong>RegenX, impresa individuale (auto-entrepreneur di diritto francese)</strong>, registrata in Francia.
+              Per qualsiasi domanda sui tuoi dati personali, contatta il nostro Responsabile della protezione dei dati (DPO):{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">2. Dati raccolti</h2>
+            <p className="mb-3">Raccogliamo solo i dati necessari al funzionamento del servizio:</p>
+
+            <div className="space-y-4">
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Dati dell’account</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>Nome e cognome</li>
+                  <li>Indirizzo email</li>
+                  <li>Password (cifrata tramite hash, mai conservata in chiaro)</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Dati del profilo fitness</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>Età, peso, altezza, sesso biologico (per il calcolo dei macronutrienti)</li>
+                  <li>Obiettivi sportivi, livello di forma fisica, restrizioni alimentari</li>
+                  <li>Storico degli allenamenti e monitoraggio dei progressi</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Dati tecnici</h3>
+                <ul className="list-disc list-inside text-slate-400 text-sm space-y-1">
+                  <li>Indirizzo IP (anonimizzato dopo 30 giorni)</li>
+                  <li>Tipo di browser e sistema operativo</li>
+                  <li>Pagine visitate e durata della sessione (statistiche anonime)</li>
+                </ul>
+              </div>
+              <div className="bg-white/3 border border-white/8 rounded-xl p-4">
+                <h3 className="font-semibold text-white mb-2">Dati di pagamento</h3>
+                <p className="text-slate-400 text-sm">
+                  Non conserviamo <strong className="text-white">alcun dato della carta di pagamento</strong>.
+                  I pagamenti sono gestiti esclusivamente da Stripe (certificato PCI-DSS livello 1).
+                  Viene conservato solo un identificativo Stripe anonimizzato.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">3. Basi giuridiche e finalità</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-white/10">
+                    <th className="text-left py-2 pr-4 text-white font-semibold">Finalità</th>
+                    <th className="text-left py-2 pr-4 text-white font-semibold">Base giuridica</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-400">
+                  {[
+                    ['Fornitura del servizio RegenX', 'Esecuzione del contratto (Art. 6.1.b)'],
+                    ['Personalizzazione dei programmi IA', 'Esecuzione del contratto (Art. 6.1.b)'],
+                    ['Invio di email transazionali', 'Esecuzione del contratto (Art. 6.1.b)'],
+                    ['Statistiche anonime (PostHog)', 'Legittimo interesse (Art. 6.1.f)'],
+                    ['Newsletter di marketing (facoltativa)', 'Consenso (Art. 6.1.a)'],
+                    ['Obblighi legali e contabili', 'Obbligo legale (Art. 6.1.c)'],
+                  ].map(([fin, base]) => (
+                    <tr key={fin} className="border-b border-white/5">
+                      <td className="py-2 pr-4">{fin}</td>
+                      <td className="py-2">{base}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">4. Hosting e trasferimento dei dati</h2>
+            <p className="mb-3">
+              I tuoi dati sono ospitati <strong className="text-white">esclusivamente in Europa</strong>:
+            </p>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li><strong className="text-white">Supabase EU</strong> (Parigi, Francia) — database e autenticazione</li>
+              <li><strong className="text-white">Vercel EU</strong> — hosting dell’applicazione web</li>
+              <li><strong className="text-white">PostHog EU</strong> — statistiche anonime, senza cookie di terze parti</li>
+              <li><strong className="text-white">Stripe</strong> — pagamenti sicuri, certificato PCI-DSS</li>
+            </ul>
+            <p className="mt-3">
+              Nessun dato viene trasferito verso Paesi extra UE/SEE senza garanzie adeguate (clausole contrattuali tipo).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">5. Periodi di conservazione</h2>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li>Dati dell’account attivo: conservati per tutta la durata dell’abbonamento + 3 anni</li>
+              <li>Dati dopo l’eliminazione dell’account: cancellati entro 30 giorni</li>
+              <li>Dati di fatturazione: 10 anni (obbligo contabile di legge)</li>
+              <li>Log tecnici: massimo 12 mesi</li>
+              <li>Dati statistici anonimizzati: 24 mesi</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">6. I tuoi diritti GDPR</h2>
+            <p className="mb-3">In base al GDPR, disponi dei seguenti diritti:</p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                ['Diritto di accesso', 'Ottenere una copia di tutti i tuoi dati'],
+                ['Diritto di rettifica', 'Correggere i dati inesatti'],
+                ['Diritto alla cancellazione', 'Eliminare il tuo account e i tuoi dati'],
+                ['Diritto alla portabilità', 'Esportare i tuoi dati in formato JSON/CSV'],
+                ['Diritto di opposizione', 'Opporti ai trattamenti di marketing'],
+                ['Diritto di limitazione', 'Limitare il trattamento dei tuoi dati'],
+              ].map(([droit, desc]) => (
+                <div key={droit} className="bg-white/3 border border-white/8 rounded-lg p-3">
+                  <div className="font-semibold text-white text-sm">{droit}</div>
+                  <div className="text-slate-400 text-xs mt-1">{desc}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4">
+              Per esercitare i tuoi diritti:{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>.
+              Rispondiamo entro un massimo di 30 giorni.
+            </p>
+            <p className="mt-2">
+              Puoi anche presentare un reclamo alla{' '}
+              <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline">CNIL</a>
+              {' '}(l’autorità francese per la protezione dei dati).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">7. Cookie e tracker</h2>
+            <p className="mb-3">Utilizziamo unicamente:</p>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li><strong className="text-white">Cookie di sessione</strong> — essenziali per l’autenticazione (durata: sessione)</li>
+              <li><strong className="text-white">Statistiche PostHog</strong> — senza cookie di terze parti, dati anonimizzati, ospitati nell’UE</li>
+            </ul>
+            <p className="mt-3 text-slate-400">
+              Non utilizziamo <strong className="text-white">alcun cookie pubblicitario o di tracciamento tra siti</strong>.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">8. Sicurezza dei dati</h2>
+            <ul className="list-disc list-inside text-slate-400 space-y-1">
+              <li>Crittografia TLS 1.3 per tutte le comunicazioni</li>
+              <li>Crittografia AES-256 a riposo per i dati sensibili</li>
+              <li>Accesso ai dati limitato al personale autorizzato</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">9. Intelligenza artificiale</h2>
+            <p>
+              RegenX utilizza modelli di IA (Claude, di Anthropic) per generare programmi personalizzati.
+              I dati del tuo profilo fitness (comprese le eventuali informazioni sanitarie che hai scelto di fornire) vengono trasmessi all’API di Anthropic in forma pseudonimizzata, senza il tuo nome né la tua email,
+              unicamente per la generazione dei contenuti. Anthropic è vincolata contrattualmente da obblighi di riservatezza e non utilizza questi dati per addestrare i propri modelli.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">10. Modifiche</h2>
+            <p>
+              Possiamo modificare la presente informativa in qualsiasi momento. In caso di modifica sostanziale, sarai avvisato via email 30 giorni prima della sua entrata in vigore. La versione vigente è sempre disponibile su questa pagina.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">11. Contatto DPO</h2>
+            <p>
+              Responsabile della protezione dei dati:{' '}
+              <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
+              <br />
+              Domande generali:{' '}
+              <a href={`mailto:${LEGAL_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{LEGAL_EMAIL}</a>
+            </p>
+          </section>
+
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-wrap gap-4 text-sm text-slate-500">
+          <Link href="/terms" className="hover:text-white transition">Condizioni d’uso</Link>
+          <Link href="/contact" className="hover:text-white transition">Contatti</Link>
+          <Link href="/" className="hover:text-white transition">{"Torna alla home"}</Link>
         </div>
       </div>
     </main>

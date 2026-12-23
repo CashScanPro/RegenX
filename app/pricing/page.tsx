@@ -19,13 +19,21 @@ const planMeta = [
 
 const badgeIcons = [Shield, CheckCircle, Star, Crown];
 
+const MESSAGES = {
+  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', team: 'Équipe' },
+  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', team: 'Team' },
+  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', team: 'Team' },
+};
+
 export default function PricingPage() {
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const msg = MESSAGES[lang];
   const [loading, setLoading] = useState<PlanKey | null>(null);
 
   const plans = planMeta.map((p, i) => ({
     ...p,
+    name: p.key === 'equipe' ? msg.team : p.name,
     tagline: t.pricingPage.plans[i].tagline,
     features: t.pricingPage.plans[i].features,
   }));
@@ -37,8 +45,8 @@ export default function PricingPage() {
       if (res.status === 401) { router.push('/register?plan=' + plan); return; }
       const data = await res.json();
       if (data.url) window.location.href = data.url;
-      else alert('Erreur lors de la création de la session.');
-    } catch { alert('Erreur réseau. Veuillez réessayer.'); }
+      else alert(msg.session);
+    } catch { alert(msg.network); }
     finally { setLoading(null); }
   }
 
