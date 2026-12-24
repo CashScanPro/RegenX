@@ -19,7 +19,36 @@ interface CartItem {
   name?: string;
   variant?: string;
   productId?: string;
+  label?: string;        // nom traduit, pour l'affichage client uniquement
+  variantLabel?: string; // saveur traduite, pour l'affichage client uniquement
 }
+
+type Lang = 'fr' | 'en' | 'it';
+
+// Textes affiches au client sur la page de paiement
+const TEXTS: Record<Lang, { shipping: string; freeShipping: string; firstName: string; lastName: string; flavors: (list: string) => string }> = {
+  fr: {
+    shipping: 'Colissimo',
+    freeShipping: 'Colissimo offert',
+    firstName: 'Prenom',
+    lastName: 'Nom',
+    flavors: (list) => `Saveur(s) choisie(s) : ${list}. La photo affichee peut differer selon la saveur, votre choix est bien enregistre.`,
+  },
+  en: {
+    shipping: 'Colissimo',
+    freeShipping: 'Free Colissimo delivery',
+    firstName: 'First name',
+    lastName: 'Last name',
+    flavors: (list) => `Selected flavor(s): ${list}. The photo shown may differ depending on the flavor; your choice has been saved.`,
+  },
+  it: {
+    shipping: 'Colissimo',
+    freeShipping: 'Spedizione Colissimo gratuita',
+    firstName: 'Nome',
+    lastName: 'Cognome',
+    flavors: (list) => `Gusto/i scelto/i: ${list}. La foto mostrata può variare in base al gusto; la tua scelta è stata registrata.`,
+  },
+};
 
 // Seuil de livraison offerte et montant des frais (en centimes)
 const FREE_SHIPPING_THRESHOLD = 8500; // 85,00 EUR
@@ -29,6 +58,8 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({} as any));
     const items: CartItem[] = Array.isArray(body?.items) ? body.items : [];
+    const lang: Lang = body?.lang === 'en' || body?.lang === 'it' ? body.lang : 'fr';
+    const text = TEXTS[lang];
 
     if (!items.length) {
       return NextResponse.json({ error: 'Panier vide.' }, { status: 400 });
@@ -67,7 +98,7 @@ export async function POST(req: NextRequest) {
         shipping_rate_data: {
           type: 'fixed_amount' as const,
           fixed_amount: { amount: shippingAmount, currency: 'eur' },
-          display_name: shippingAmount === 0 ? 'Colissimo offert' : 'Colissimo',
+          display_name: shippingAmount === 0 ? text.freeShipping : text.shipping,
           delivery_estimate: {
             minimum: { unit: 'business_day' as const, value: 2 },
             maximum: { unit: 'business_day' as const, value: 4 },
@@ -89,11 +120,12 @@ export async function POST(req: NextRequest) {
     const flavorLines = items
       .filter((it) => it.variant)
       .map((it) => {
-        const label = it.name || it.productId || 'Produit';
-        return `${label} : ${it.variant}`;
+        const label = (lang !== 'fr' && it.label) || it.name || it.productId || 'Produit';
+        const variant = (lang !== 'fr' && it.variantLabel) || it.variant;
+        return lang === 'fr' ? `${label} : ${variant}` : `${label}: ${variant}`;
       });
     const flavorMessage = flavorLines.length
-      ? `Saveur(s) choisie(s) : ${flavorLines.join(' | ')}. La photo affichee peut differer selon la saveur, votre choix est bien enregistre.`
+      ? text.flavors(flavorLines.join(' | '))
       : undefined;
 
     // Origine pour construire les URLs de retour
@@ -121,12 +153,12 @@ export async function POST(req: NextRequest) {
       custom_fields: [
         {
           key: 'prenom',
-          label: { type: 'custom', custom: 'Prenom' },
+          label: { type: 'custom', custom: text.firstName },
           type: 'text',
         },
         {
           key: 'nom',
-          label: { type: 'custom', custom: 'Nom' },
+          label: { type: 'custom', custom: text.lastName },
           type: 'text',
         },
       ],
@@ -136,7 +168,7 @@ export async function POST(req: NextRequest) {
       },
       success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel.html`,
-      locale: 'fr',
+      locale: lang,
     });
 
     return NextResponse.json({ url: session.url });
