@@ -196,6 +196,7 @@
   }
 
   /* ---------- Checkout Stripe ---------- */
+  function tr(text) { return window.RegenXShop ? window.RegenXShop.t(text) : text; }
   function checkout() {
     var cart = getCart();
     if (!cart.length) { showToast('Votre panier est vide.'); return; }
@@ -205,6 +206,9 @@
         quantity: it.qty || 1,
         name: it.variant ? (it.name + ' - ' + it.variant) : it.name,
         variant: it.variant || '',
+        // Libelles traduits, affiches au client sur la page de paiement
+        label: tr(it.name),
+        variantLabel: tr(it.variant || ''),
         productId: it.id
       };
     });
@@ -213,7 +217,7 @@
     fetch('/api/stripe/checkout-boutique', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: items })
+      body: JSON.stringify({ items: items, lang: window.RegenXShop ? window.RegenXShop.lang : 'fr' })
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
@@ -252,7 +256,7 @@
 
   /* ---------- Exposition globale ---------- */
   window.RegenXCart = {
-    get: getCart, save: saveCart, add: addToCart, addWithSize: addToCartWithSize,
+    get: getCart, load: getCart, save: saveCart, add: addToCart, addWithSize: addToCartWithSize,
     setQty: setQty, remove: removeItem, clear: clearCart, total: cartTotal,
     updateCount: updateCartCount, show: showCart, close: closeCart,
     checkout: checkout, lineKey: lineKey
