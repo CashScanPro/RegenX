@@ -350,3 +350,25 @@ aside[class*="fixed"][class*="lg:flex"] {
     padding: 0.45rem 0.5rem !important;
   }
 }
+
+/* ============================================
+   BOUTON DE LANGUE (FR / EN / IT) - toutes les pages
+   Place en haut a droite ; les en-tetes qui ont deja
+   un element a droite lui laissent la place.
+   ============================================ */
+.rx-lang-global { position: absolute; top: 13px; right: 16px; z-index: 60; }
+.rx-lang-global > div > button { background: rgba(12, 11, 9, 0.9) !important; }
+
+/* Espace client : en-tetes avec un bouton a droite */
+@media (min-width: 861px) {
+  .rx-lang-global ~ .min-h-screen header.sticky { padding-right: 72px; }
+}
+/* Tarifs et contact : lien a droite de l'en-tete */
+@media (max-width: 1300px) {
+  .rx-lang-global ~ div > nav:first-of-type,
+  .rx-lang-global ~ .min-h-screen > header.sticky { padding-right: 56px; }
+}
+/* Espace client sur mobile : barre de menu en haut */
+@media (max-width: 860px) {
+  .rx-lang-global ~ .min-h-screen .rx-sidebar { padding-right: 62px; }
+}
