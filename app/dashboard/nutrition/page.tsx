@@ -795,7 +795,7 @@ const planNutritionIt: Record<number, PlanSemaine> = {
 };
 
 export default async function NutritionPage() {
-  const lang = getServerLang();
+  const lang = await getServerLang();
   const c = COPY[lang];
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();

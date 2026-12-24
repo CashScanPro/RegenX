@@ -15,7 +15,7 @@ async function context() {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  const lang = getServerLang();
+  const lang = await getServerLang();
   return { supabase, user, lang, key: nutritionKey(lang) };
 }
 

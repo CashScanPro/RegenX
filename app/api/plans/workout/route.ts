@@ -17,7 +17,7 @@ async function context() {
   if (!user) return null;
   const profile = await loadProfile(supabase, user.id);
   const { mode, level } = getModeAndLevel(user, profile);
-  const lang = getServerLang();
+  const lang = await getServerLang();
   return { supabase, user, profile, mode, level, lang, key: workoutKey(lang, mode, level) };
 }
 

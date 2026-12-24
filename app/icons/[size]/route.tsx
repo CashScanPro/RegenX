@@ -1,14 +1,23 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+// The three icons are generated once, at build time.
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ size: '180' }, { size: '192' }, { size: '512' }];
+}
 
 // Square PNG app icons generated from the RegenX logo, for the installable app (PWA).
 // URLs: /icons/192, /icons/512, /icons/180 (Apple)
-export async function GET(req: Request, { params }: { params: { size: string } }) {
+export async function GET(_req: Request, { params }: { params: Promise<{ size: string }> }) {
   const allowed = [180, 192, 512];
-  const n = Number(params.size);
+  const n = Number((await params).size);
   const size = allowed.includes(n) ? n : 192;
-  const logo = new URL('/logo%20RengenX.png', req.url).toString();
+  const file = await readFile(join(process.cwd(), 'public', 'logo RengenX.png'));
+  // The file is named .png but contains a JPEG image
+  const logo = `data:image/jpeg;base64,${file.toString('base64')}`;
   // The logo image has grey side bars: crop to the central area on a black square
   const scale = (0.96 * size) / 800;
   const w = Math.round(987 * scale);

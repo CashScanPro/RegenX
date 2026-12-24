@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-    domains: ['xsgbnvtjdolnqgdwqxbm.supabase.co'],
+    remotePatterns: [{ protocol: 'https', hostname: 'xsgbnvtjdolnqgdwqxbm.supabase.co' }],
       },
         async headers() {
     return [
