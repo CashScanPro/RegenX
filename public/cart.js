@@ -71,11 +71,22 @@
     showToast((variant ? name + ' (' + variant + ')' : name) + ' ajoute au panier');
   }
 
+  // Packs avec plusieurs saveurs a choisir : nom du champ -> produit concerne
+  var PACK_FLAVORS = { 'flavor-gainer': 'Mass Gainer', 'flavor-bcaa': 'BCAA' };
+
+  // Ex : "Mass Gainer : Chocolat + BCAA : Tropical" (vide si la fiche n'est pas un pack)
+  function packVariant(scope) {
+    return Object.keys(PACK_FLAVORS).map(function (name) {
+      var input = scope.querySelector('input[name="' + name + '"]:checked');
+      return input ? PACK_FLAVORS[name] + ' : ' + input.value : '';
+    }).filter(Boolean).join(' + ');
+  }
+
   // Lit la saveur choisie sur la fiche produit (input[name="flavor"]:checked)
   function addToCartWithSize(btn) {
     var scope = btn.closest('[data-product]') || document;
     var checked = scope.querySelector('input[name="flavor"]:checked, input[name="size"]:checked');
-    var variant = checked ? checked.value : '';
+    var variant = checked ? checked.value : packVariant(scope);
     var priceId = (checked && checked.getAttribute('data-price-id')) ||
                   btn.getAttribute('data-product-id');
     addToCart(
@@ -238,7 +249,7 @@
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         // Si une saveur est presente sur la page, on passe par addToCartWithSize
-        if (document.querySelector('input[name="flavor"], input[name="size"]')) {
+        if (document.querySelector('input[name="flavor"], input[name="size"], input[name^="flavor-"]')) {
           addToCartWithSize(btn);
         } else {
           addToCart(
