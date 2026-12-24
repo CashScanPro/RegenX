@@ -123,7 +123,7 @@
     if (!t) {
       t = document.createElement('div');
       t.id = 'regenx-toast';
-      t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#c8a85a,#e7d3a1);color:#0a0a0c;padding:14px 28px;border-radius:3px;font-family:Jost,sans-serif;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;z-index:9999;opacity:0;transition:all .35s ease;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);';
+      t.style.cssText = 'position:fixed;pointer-events:none;width:max-content;max-width:90vw;box-sizing:border-box;text-align:center;top:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#c8a85a,#e7d3a1);color:#0a0a0c;padding:14px 28px;border-radius:3px;font-family:Jost,sans-serif;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;z-index:9999;opacity:0;transition:all .35s ease;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);';
       document.body.appendChild(t);
     }
     t.textContent = message;
