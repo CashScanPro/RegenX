@@ -71,11 +71,22 @@
     showToast((variant ? name + ' (' + variant + ')' : name) + ' ajoute au panier');
   }
 
+  // Packs avec plusieurs saveurs a choisir : nom du champ -> produit concerne
+  var PACK_FLAVORS = { 'flavor-gainer': 'Mass Gainer', 'flavor-bcaa': 'BCAA' };
+
+  // Ex : "Mass Gainer : Chocolat + BCAA : Tropical" (vide si la fiche n'est pas un pack)
+  function packVariant(scope) {
+    return Object.keys(PACK_FLAVORS).map(function (name) {
+      var input = scope.querySelector('input[name="' + name + '"]:checked');
+      return input ? PACK_FLAVORS[name] + ' : ' + input.value : '';
+    }).filter(Boolean).join(' + ');
+  }
+
   // Lit la saveur choisie sur la fiche produit (input[name="flavor"]:checked)
   function addToCartWithSize(btn) {
     var scope = btn.closest('[data-product]') || document;
     var checked = scope.querySelector('input[name="flavor"]:checked, input[name="size"]:checked');
-    var variant = checked ? checked.value : '';
+    var variant = checked ? checked.value : packVariant(scope);
     var priceId = (checked && checked.getAttribute('data-price-id')) ||
                   btn.getAttribute('data-product-id');
     addToCart(
@@ -112,7 +123,7 @@
     if (!t) {
       t = document.createElement('div');
       t.id = 'regenx-toast';
-      t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#c8a85a,#e7d3a1);color:#0a0a0c;padding:14px 28px;border-radius:3px;font-family:Jost,sans-serif;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;z-index:9999;opacity:0;transition:all .35s ease;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);';
+      t.style.cssText = 'position:fixed;pointer-events:none;width:max-content;max-width:90vw;box-sizing:border-box;text-align:center;top:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#c8a85a,#e7d3a1);color:#0a0a0c;padding:14px 28px;border-radius:3px;font-family:Jost,sans-serif;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;z-index:9999;opacity:0;transition:all .35s ease;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);';
       document.body.appendChild(t);
     }
     t.textContent = message;
@@ -238,7 +249,7 @@
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         // Si une saveur est presente sur la page, on passe par addToCartWithSize
-        if (document.querySelector('input[name="flavor"], input[name="size"]')) {
+        if (document.querySelector('input[name="flavor"], input[name="size"], input[name^="flavor-"]')) {
           addToCartWithSize(btn);
         } else {
           addToCart(

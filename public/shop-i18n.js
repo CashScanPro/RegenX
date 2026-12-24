@@ -34,6 +34,7 @@
     if (Object.prototype.hasOwnProperty.call(dict, s)) return dict[s];
     var m;
     if ((m = s.match(/^Saveur : (.+)$/))) return fill('Saveur : {x}', t(m[1]));
+    if ((m = s.match(/^Mass Gainer : (.+) \+ BCAA : (.+)$/))) return 'Mass Gainer: ' + t(m[1]) + ' + BCAA: ' + t(m[2]);
     if ((m = s.match(/^(.+) \/ unite$/))) return fill('{x} / unite', price(m[1]));
     if ((m = s.match(/^(.+) ajoute au panier$/))) {
       var parts = m[1].match(/^(.+) \((.+)\)$/);
