@@ -4,6 +4,7 @@ import './globals.css';
 import { PHProvider } from './providers';
 import { CookieBanner } from '@/components/CookieBanner';
 import { InstallAppButton } from '@/components/InstallAppButton';
+import { GlobalLanguageSwitcher } from '@/components/GlobalLanguageSwitcher';
 import { PageTitle } from '@/components/PageTitle';
 import { LanguageProvider } from '@/lib/i18n';
 
@@ -106,6 +107,7 @@ dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
 <PHProvider>
 <LanguageProvider>
 <PageTitle />
+<GlobalLanguageSwitcher />
 {children}
 <CookieBanner />
 <InstallAppButton />
