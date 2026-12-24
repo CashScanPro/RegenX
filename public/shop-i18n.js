@@ -101,7 +101,7 @@
     '#rx-lang .rx-menu button{display:block;width:100%;text-align:left;padding:11px 16px;background:none;border:none;color:#efece4;font-size:.8rem}' +
     '#rx-lang .rx-menu b{display:inline-block;width:26px;color:#c8a85a;font-weight:500}' +
     '#rx-lang .rx-menu button:hover,#rx-lang .rx-menu .on{background:rgba(200,168,90,.12)}' +
-    '@media(max-width:600px){.header{flex-wrap:wrap;gap:14px}.nav-actions{flex-wrap:wrap}}';
+    '@media(max-width:600px){.header{flex-wrap:wrap;gap:14px}.nav-actions{flex-wrap:wrap;gap:10px;margin-left:0}.nav-actions .back-btn,.nav-actions .cart-link{padding:11px 13px;letter-spacing:1.5px}}';
   document.head.appendChild(css);
 
   window.RegenXShop = { lang: lang, t: t, setLang: setLang };
