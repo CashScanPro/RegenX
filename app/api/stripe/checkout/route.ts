@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const origin = req.nextUrl.origin;
-    const lang = getServerLang();
+    const lang = await getServerLang();
 
     // Pas encore de compte : on paie d'abord, le compte se crée juste après avec le même email
     if (!user) {

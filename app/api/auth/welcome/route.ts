@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const emailResult = await sendWelcomeEmail({
       to: user.email!,
       firstName,
-      lang: getServerLang(),
+      lang: await getServerLang(),
     });
 
     if (!emailResult.success) {

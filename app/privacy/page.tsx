@@ -12,8 +12,8 @@ const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
 const DPO_EMAIL = 'jlshop06190@gmail.com';
 const LEGAL_EMAIL = 'jlshop06190@gmail.com';
 
-export default function PrivacyPage() {
-  const lang = getServerLang();
+export default async function PrivacyPage() {
+  const lang = await getServerLang();
   if (lang === 'en') return <PrivacyEn />;
   if (lang === 'it') return <PrivacyIt />;
   return (

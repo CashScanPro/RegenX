@@ -11,8 +11,8 @@ const LAST_UPDATED = '1er mai 2026';
 const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
 const EMAIL = 'jlshop06190@gmail.com';
 
-export default function TermsPage() {
-  const lang = getServerLang();
+export default async function TermsPage() {
+  const lang = await getServerLang();
   if (lang === 'en') return <TermsEn />;
   if (lang === 'it') return <TermsIt />;
   return (

@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       name: data.name,
       subject: data.subject,
       message: data.message,
-      lang: getServerLang(),
+      lang: await getServerLang(),
     });
 
     if (!emailResult.success) {

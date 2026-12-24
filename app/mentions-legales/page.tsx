@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: 'Mentions légales de RegenX — éditeur, hébergeur, propriété intellectuelle.',
 };
 
-export default function MentionsLegalesPage() {
-  const lang = getServerLang();
+export default async function MentionsLegalesPage() {
+  const lang = await getServerLang();
   if (lang === 'en') return <LegalNoticeEn />;
   if (lang === 'it') return <LegalNoticeIt />;
   return (

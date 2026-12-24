@@ -84,7 +84,7 @@ const navItems = [
 { href: '/account', label: 'Mon compte', icon: User },
 ];
 export default async function AccountPage() {
-  const lang = getServerLang();
+  const lang = await getServerLang();
   const c = COPY[lang];
 const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
