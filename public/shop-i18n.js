@@ -102,6 +102,11 @@
     '#rx-lang .rx-menu button{display:block;width:100%;text-align:left;padding:11px 16px;background:none;border:none;color:#efece4;font-size:.8rem}' +
     '#rx-lang .rx-menu b{display:inline-block;width:26px;color:#c8a85a;font-weight:500}' +
     '#rx-lang .rx-menu button:hover,#rx-lang .rx-menu .on{background:rgba(200,168,90,.12)}' +
+    '#rx-install{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:9px 10px 9px 18px;background:rgba(12,11,9,.95);border:1px solid #c8a85a;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
+    "#rx-install button{font-family:'Jost',sans-serif;background:none;border:none;cursor:pointer}" +
+    '#rx-install .rx-go{color:#e7d3a1;font-size:.88rem;font-weight:500;text-align:left}' +
+    '#rx-install .rx-go strong,#rx-install .rx-go span{display:block}#rx-install .rx-go span{color:#efece4;font-weight:400}' +
+    '#rx-install .rx-x{color:#a7a299;font-size:1.2rem;line-height:1;padding:4px 6px}' +
     '@media(max-width:600px){.header{flex-wrap:wrap;gap:14px}.nav-actions{flex-wrap:wrap;gap:10px;margin-left:0}.nav-actions .back-btn,.nav-actions .cart-link{padding:11px 13px;letter-spacing:1.5px}}';
   document.head.appendChild(css);
 
@@ -112,7 +117,100 @@
     else fn();
   }
 
+  /* ---------- Bouton « Installer l'application » (boutique et fiches produits) ----------
+     Meme fonctionnement et meme memoire que le bouton du reste du site (InstallAppButton). */
+  var INSTALL = {
+    fr: { btn: 'Installer l’application', title: 'Installer RegenX sur ton iPhone', step: 'Appuie sur Partager puis « Sur l’écran d’accueil ».', close: 'Fermer' },
+    en: { btn: 'Install the app', title: 'Install RegenX on your iPhone', step: 'Tap Share, then “Add to Home Screen”.', close: 'Close' },
+    it: { btn: 'Installa l’app', title: 'Installa RegenX sul tuo iPhone', step: 'Tocca Condividi, poi «Aggiungi alla schermata Home».', close: 'Chiudi' }
+  }[lang];
+  var DISMISS_KEY = 'regenx_install_dismissed';
+
+  function setupInstall() {
+    if (!/^\/(boutique\.html$|produits\/)/.test(window.location.pathname)) return;
+    try {
+      if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+      if (localStorage.getItem(DISMISS_KEY) === '1') return;
+    } catch (e) {}
+
+    // La page doit declarer l'application pour etre installable
+    onReady(function () {
+      if (document.querySelector('link[rel="manifest"]')) return;
+      var manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = '/manifest.json';
+      document.head.appendChild(manifest);
+    });
+
+    var deferred = null;
+    function remove() {
+      var el = document.getElementById('rx-install');
+      if (el) el.remove();
+    }
+    function showButton(onClick) {
+      onReady(function () {
+        if (document.getElementById('rx-install')) return;
+        var box = document.createElement('div');
+        box.id = 'rx-install';
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', INSTALL.btn);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rx-go';
+        btn.textContent = INSTALL.btn;
+        btn.addEventListener('click', function () { onClick(btn); });
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'rx-x';
+        close.setAttribute('aria-label', INSTALL.close);
+        close.textContent = '×';
+        close.addEventListener('click', function () {
+          try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+          remove();
+        });
+        box.appendChild(btn);
+        box.appendChild(close);
+        document.body.appendChild(box);
+      });
+    }
+
+    // Android, Chrome, Edge : le navigateur propose l'installation
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      showButton(function () {
+        if (!deferred) return;
+        deferred.prompt();
+        deferred = null;
+        remove();
+      });
+    });
+    window.addEventListener('appinstalled', remove);
+
+    // iPhone (Safari) : pas d'installation en un clic, on affiche la marche a suivre
+    var ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua) && !/crios|fxios|edgios/i.test(ua)) {
+      onReady(function () {
+        var icon = document.querySelector('link[rel="apple-touch-icon"]') || document.createElement('link');
+        icon.rel = 'apple-touch-icon';
+        icon.href = '/icons/180';
+        document.head.appendChild(icon);
+      });
+      showButton(function (btn) {
+        if (btn.querySelector('strong')) { btn.textContent = INSTALL.btn; return; }
+        btn.textContent = '';
+        var title = document.createElement('strong');
+        title.textContent = INSTALL.title;
+        var step = document.createElement('span');
+        step.textContent = INSTALL.step;
+        btn.appendChild(title);
+        btn.appendChild(step);
+      });
+    }
+  }
+
   onReady(addSwitcher);
+  setupInstall();
   if (lang === 'fr') return;
 
   root.lang = lang;
