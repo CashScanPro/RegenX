@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 const LAST_UPDATED = '31 décembre 2026';
-const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
+const COMPANY = 'RegenX — JLShop06, LAURO Jérôme, entrepreneur individuel (EI)';
 const DPO_EMAIL = 'jlshop06190@gmail.com';
 const LEGAL_EMAIL = 'jlshop06190@gmail.com';
 
@@ -43,7 +43,7 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Responsable du traitement</h2>
             <p>
-              Le responsable du traitement est <strong>{COMPANY}</strong>, immatriculée en France.
+              Le responsable du traitement est <strong>{COMPANY}</strong>, immatriculé en France.
               Pour toute question relative à vos données personnelles, contactez notre Délégué à la Protection des Données (DPO) :{' '}
               <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
             </p>
@@ -268,7 +268,7 @@ function PrivacyEn() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Data controller</h2>
             <p>
-              The data controller is <strong>RegenX, sole proprietorship (French auto-entrepreneur)</strong>, registered in France.
+              The data controller is <strong>RegenX — JLShop06, LAURO Jérôme, sole trader (EI)</strong>, registered in France.
               For any question about your personal data, contact our Data Protection Officer (DPO):{' '}
               <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
             </p>
@@ -493,7 +493,7 @@ function PrivacyIt() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Titolare del trattamento</h2>
             <p>
-              Il titolare del trattamento è <strong>RegenX, impresa individuale (auto-entrepreneur di diritto francese)</strong>, registrata in Francia.
+              Il titolare del trattamento è <strong>RegenX — JLShop06, LAURO Jérôme, imprenditore individuale (EI)</strong>, registrato in Francia.
               Per qualsiasi domanda sui tuoi dati personali, contatta il nostro Responsabile della protezione dei dati (DPO):{' '}
               <a href={`mailto:${DPO_EMAIL}`} className="text-emerald-400 hover:text-emerald-300 underline">{DPO_EMAIL}</a>
             </p>
