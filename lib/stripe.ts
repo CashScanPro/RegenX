@@ -6,6 +6,39 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   typescript: true,
 });
 
+/** First Stripe version that accepts branding_settings on a Checkout session. */
+const BRANDING_API_VERSION = '2025-09-30.clover';
+
+/**
+ * The Stripe account is shared with another shop, whose name and logo are the account defaults.
+ * This opens the payment page under the RegenX name instead.
+ * If Stripe refuses the branding, the client can still pay on the default page.
+ */
+export async function createBrandedCheckout(
+  params: Stripe.Checkout.SessionCreateParams,
+): Promise<Stripe.Checkout.Session> {
+  const branded = {
+    ...params,
+    branding_settings: {
+      display_name: 'RegenX',
+      icon: { type: 'url', url: 'https://regenx-phi.vercel.app/regenx-icon.png' },
+      background_color: '#ffffff',
+      button_color: '#c8922a',
+    },
+    // Keeps the subscriptions working as before: the newer version changes the default billing mode
+    ...(params.mode === 'subscription'
+      ? { subscription_data: { ...params.subscription_data, billing_mode: { type: 'classic' } } }
+      : {}),
+  } as Stripe.Checkout.SessionCreateParams;
+  try {
+    return await stripe.checkout.sessions.create(branded, { apiVersion: BRANDING_API_VERSION });
+  } catch (err) {
+    if (!(err instanceof Stripe.errors.StripeInvalidRequestError)) throw err;
+    console.error('RegenX branding refused by Stripe:', err.message);
+    return stripe.checkout.sessions.create(params);
+  }
+}
+
 // Les 2 forfaits RegenX. La clé interne du Basique reste « starter » (variables Vercel, métadonnées Stripe).
 export const STRIPE_PLANS = {
   starter: {
@@ -90,7 +123,7 @@ export async function createCheckoutSession({
     metadata.partner = partner;
     metadata.partner_name = partnerName(partner);
   }
-  const session = await stripe.checkout.sessions.create({
+  const session = await createBrandedCheckout({
     ...(customerId ? { customer: customerId } : {}),
     payment_method_types: ['card'],
     billing_address_collection: 'auto',
