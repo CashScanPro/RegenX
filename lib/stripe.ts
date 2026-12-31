@@ -96,6 +96,14 @@ export async function createOrRetrieveCustomer({
   return customer.id;
 }
 
+// Replaces Stripe's own sentence, which names the other shop of the account
+const SITE = 'https://regenx-phi.vercel.app';
+const PAYMENT_AGREEMENT = {
+  fr: `En vous abonnant, vous autorisez RegenX à vous débiter chaque mois jusqu’à votre résiliation, selon les [conditions générales](${SITE}/terms) et la [politique de confidentialité](${SITE}/privacy) de RegenX.`,
+  en: `By subscribing, you authorise RegenX to charge you every month until you cancel, under the RegenX [terms](${SITE}/terms) and [privacy policy](${SITE}/privacy).`,
+  it: `Abbonandoti, autorizzi RegenX ad addebitarti l’importo ogni mese fino alla disdetta, secondo le [condizioni generali](${SITE}/terms) e l’[informativa sulla privacy](${SITE}/privacy) di RegenX.`,
+};
+
 export async function createCheckoutSession({
   customerId,
   priceId,
@@ -130,6 +138,8 @@ export async function createCheckoutSession({
     line_items: [{ price: priceId, quantity: 1 }],
     mode: 'subscription',
     allow_promotion_codes: true,
+    consent_collection: { payment_method_reuse_agreement: { position: 'hidden' } },
+    custom_text: { submit: { message: PAYMENT_AGREEMENT[lang] } },
     // On the session too: the webhook reads it on checkout.session.completed
     metadata,
     subscription_data: { metadata },
