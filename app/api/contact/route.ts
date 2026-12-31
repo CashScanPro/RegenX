@@ -27,7 +27,8 @@ export async function POST(request: Request) {
 
     if (!emailResult.success) {
       console.error('[Contact API] Email send failed:', emailResult.error);
-      // On ne bloque pas la réponse si l'email échoue — log interne suffisant
+      // Sans email, le message serait perdu : on le dit au client au lieu d'afficher « envoyé »
+      return NextResponse.json({ error: 'Le message n’a pas pu être envoyé. Réessayez dans un instant.' }, { status: 502 });
     }
 
     return NextResponse.json({ success: true }, { status: 200 });

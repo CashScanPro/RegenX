@@ -13,7 +13,7 @@
     "react-dom": "19.3.1",
     "@supabase/supabase-js": "^2.43.0",
     "@supabase/ssr": "^0.3.0",
-    "resend": "^6.0.0",
+    "nodemailer": "^11.4.1",
     "stripe": "^15.7.0",
     "openai": "^4.47.0",
     "posthog-js": "^1.131.0",
@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.19",
