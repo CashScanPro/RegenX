@@ -9,7 +9,7 @@
    reels Stripe (securise : on ne fait pas confiance au navigateur).
 ============================================================ */
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe } from '@/lib/stripe';
+import { createBrandedCheckout, stripe } from '@/lib/stripe';
 
 export const runtime = 'nodejs';
 
@@ -135,8 +135,10 @@ export async function POST(req: NextRequest) {
       req.headers.get('origin') ||
       'https://regenx.eu';
 
-    const session = await stripe.checkout.sessions.create({
+    const session = await createBrandedCheckout({
       mode: 'payment',
+      // Bank statement: « <account prefix>* REGENX »
+      payment_intent_data: { statement_descriptor_suffix: 'REGENX' },
       line_items,
       shipping_options,
       phone_number_collection: { enabled: true },
