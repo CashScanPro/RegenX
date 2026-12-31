@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Shield, FileText, ChevronRight, Check, ClipboardList } from 'lucide-react';
 import { ProfileForm } from '@/components/ProfileForm';
+import { canEnterMemberArea, getMemberPlan } from '@/lib/access';
 import { getServerLang } from '@/lib/i18n-server';
 
 const COPY = {
@@ -19,9 +20,13 @@ const COPY = {
     since: "Membre depuis",
     status: "Statut",
     active: "Actif",
+    inactive: "Inactif",
+    noPlan: { name: "Aucun abonnement", desc: "Choisissez un forfait pour accéder à l’espace membre.", features: [] as string[] },
     subscription: "Abonnement",
-    premiumDesc: "Accès illimité — Coach IA 24h/24",
-    features: ["Coach IA illimitée", "Programmes personnalisés", "Plans nutritionnels", "Suivi avancé", "Support prioritaire"],
+    plans: {
+      starter: { name: "Basique", desc: "Programme du mois créé par l’IA et suivi", features: ["Programme d’entraînement du mois créé par l’IA", "Suivi des séances, des charges et de la progression", "Menus standards", "1 modification du programme par mois"] },
+      pro: { name: "Pro", desc: "Coach IA 24h/24, programme et menus personnalisés", features: ["Tout le forfait Basique", "Coach IA 24h/24 pour toutes vos questions", "Menus de la semaine créés par l’IA selon votre profil", "Programme et menus modifiables jusqu’à 3 fois par jour", "Support prioritaire"] },
+    },
     manage: "Gérer l’abonnement",
     data: "Données & confidentialité",
     legal: "Mentions légales",
@@ -40,9 +45,13 @@ const COPY = {
     since: "Member since",
     status: "Status",
     active: "Active",
+    inactive: "Inactive",
+    noPlan: { name: "No subscription", desc: "Choose a plan to access the member area.", features: [] as string[] },
     subscription: "Subscription",
-    premiumDesc: "Unlimited access — 24/7 AI Coach",
-    features: ["Unlimited AI Coach", "Personalized programs", "Nutrition plans", "Advanced tracking", "Priority support"],
+    plans: {
+      starter: { name: "Basic", desc: "AI-created monthly program and tracking", features: ["Monthly training program created by the AI", "Workout, load and progress tracking", "Standard menus", "1 program change per month"] },
+      pro: { name: "Pro", desc: "24/7 AI Coach, personalized program and menus", features: ["Everything in Basic", "24/7 AI Coach for all your questions", "Weekly menus created by the AI for your profile", "Program and menus can be changed up to 3 times a day", "Priority support"] },
+    },
     manage: "Manage subscription",
     data: "Data & privacy",
     legal: "Legal notice",
@@ -61,9 +70,13 @@ const COPY = {
     since: "Membro dal",
     status: "Stato",
     active: "Attivo",
+    inactive: "Non attivo",
+    noPlan: { name: "Nessun abbonamento", desc: "Scegli un piano per accedere all’area membri.", features: [] as string[] },
     subscription: "Abbonamento",
-    premiumDesc: "Accesso illimitato — Coach IA 24 ore su 24",
-    features: ["Coach IA illimitato", "Programmi personalizzati", "Piani nutrizionali", "Monitoraggio avanzato", "Assistenza prioritaria"],
+    plans: {
+      starter: { name: "Base", desc: "Programma del mese creato dall’IA e monitoraggio", features: ["Programma di allenamento del mese creato dall’IA", "Monitoraggio di allenamenti, carichi e progressi", "Menu standard", "1 modifica del programma al mese"] },
+      pro: { name: "Pro", desc: "Coach IA 24 ore su 24, programma e menu personalizzati", features: ["Tutto il piano Base", "Coach IA 24 ore su 24 per tutte le tue domande", "Menu della settimana creati dall’IA in base al tuo profilo", "Programma e menu modificabili fino a 3 volte al giorno", "Assistenza prioritaria"] },
+    },
     manage: "Gestisci l’abbonamento",
     data: "Dati e privacy",
     legal: "Note legali",
@@ -89,6 +102,10 @@ export default async function AccountPage() {
 const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) redirect('/login');
+// Attaches a subscription paid before sign-up, if needed
+await canEnterMemberArea(user);
+const memberPlan = await getMemberPlan(user);
+const plan = memberPlan ? c.plans[memberPlan] : c.noPlan;
 const email = user.email || '';
 const rawFirstName = user.user_metadata?.first_name || '';
 const rawLastName = user.user_metadata?.last_name || '';
@@ -139,10 +156,10 @@ return (
 </div>
 </div>
 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-{[[c.since, createdAt], [c.status, c.active]].map(([l, v]) => (
+{[[c.since, createdAt], [c.status, memberPlan ? c.active : c.inactive]].map(([l, v]) => (
 <div key={l} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
 <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300 }}>{l}</span>
-<span style={{ fontSize: '0.85rem', fontWeight: 500, color: l === c.status ? '#4ade80' : '#fff' }}>{v}</span>
+<span style={{ fontSize: '0.85rem', fontWeight: 500, color: l === c.status && memberPlan ? '#4ade80' : '#fff' }}>{v}</span>
 </div>
 ))}
 </div>
@@ -154,11 +171,11 @@ return (
 <div className="rx-eyebrow">{c.subscription}</div>
 </div>
 <div style={{ marginBottom: '1.75rem' }}>
-<div style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>Premium</div>
-<div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '6px', fontWeight: 300 }}>{c.premiumDesc}</div>
+<div style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>{plan.name}</div>
+<div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '6px', fontWeight: 300 }}>{plan.desc}</div>
 </div>
 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', marginBottom: '2rem' }}>
-{c.features.map(f => (
+{plan.features.map(f => (
 <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', fontWeight: 300 }}>
 <Check style={{ width: '15px', height: '15px', color: GOLD, flexShrink: 0 }} strokeWidth={1.6} />{f}
 </div>

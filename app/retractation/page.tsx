@@ -24,7 +24,7 @@ const COPY = {
     fName: "Nom et prénom",
     select: "Sélectionner...",
     perMonth: "EUR/mois",
-    team: "Équipe",
+    basic: "Basique",
     submit: "Envoyer ma demande de rétractation",
     note: "En cliquant sur le bouton, votre messagerie s’ouvre avec un e-mail pré-rempli à destination de notre service. Aucune donnée n’est transmise automatiquement.",
   },
@@ -47,7 +47,7 @@ const COPY = {
     fName: "Full name",
     select: "Select...",
     perMonth: "EUR/month",
-    team: "Team",
+    basic: "Basic",
     submit: "Send my withdrawal request",
     note: "When you click the button, your email software opens with a pre-filled email addressed to our team. No data is sent automatically.",
   },
@@ -70,7 +70,7 @@ const COPY = {
     fName: "Nome e cognome",
     select: "Seleziona...",
     perMonth: "EUR/mese",
-    team: "Team",
+    basic: "Base",
     submit: "Invia la mia richiesta di recesso",
     note: "Cliccando sul pulsante, il tuo programma di posta si apre con un’email precompilata indirizzata al nostro team. Nessun dato viene inviato automaticamente.",
   },
@@ -171,9 +171,8 @@ export default function RetractationPage() {
               className={inputClass}
             >
               <option value="">{c.select}</option>
-              <option value="Starter (29 EUR/mois)">Starter (29 {c.perMonth})</option>
-              <option value="Pro (99 EUR/mois)">Pro (99 {c.perMonth})</option>
-              <option value="Équipe (149 EUR/mois)">{c.team} (149 {c.perMonth})</option>
+              <option value="Basique (19 EUR/mois)">{c.basic} (19 {c.perMonth})</option>
+              <option value="Pro (59 EUR/mois)">Pro (59 {c.perMonth})</option>
             </select>
           </div>
           <div>

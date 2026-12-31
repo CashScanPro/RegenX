@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient, isSubscriptionActive } from '@/lib/supabase/server';
+import { createClient } from '@/lib/supabase/server';
+import { getMemberPlan } from '@/lib/access';
 import { claudeStream, isClaudeConfigured, type ChatMessage } from '@/lib/claude';
 import { coachContext, COACH_SYSTEM } from '@/lib/plans';
 
@@ -15,9 +16,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const active = await isSubscriptionActive(user.id);
-    if (!active) {
+    const plan = await getMemberPlan(user);
+    if (!plan) {
       return NextResponse.json({ error: 'Subscription required', code: 'SUBSCRIPTION_REQUIRED' }, { status: 402 });
+    }
+    if (plan !== 'pro') {
+      return NextResponse.json({ error: 'Pro plan required', code: 'PRO_REQUIRED' }, { status: 403 });
     }
     if (!isClaudeConfigured()) {
       return NextResponse.json({ error: 'AI not configured', code: 'NOT_CONFIGURED' }, { status: 503 });

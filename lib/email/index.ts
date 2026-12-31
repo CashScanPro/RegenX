@@ -22,7 +22,7 @@ const COPY = {
     resetButton: 'Réinitialiser mon mot de passe', resetLink: 'Si le bouton ne fonctionne pas, copie ce lien dans ton navigateur :',
     resetIgnoreA: "Si tu n'as pas demandé cette réinitialisation, ignore cet email.", resetIgnoreB: 'Ton mot de passe restera inchangé.',
     resetSubject: 'Réinitialisation de ton mot de passe RegenX',
-    team: 'Équipe', subTitle: (p: string) => `Abonnement ${p} activé`, thanks: (n: string) => `Merci${n} ! Ton abonnement`,
+    basic: 'Basique', subTitle: (p: string) => `Abonnement ${p} activé`, thanks: (n: string) => `Merci${n} ! Ton abonnement`,
     subIntro: 'est maintenant actif. Profite de toutes les fonctionnalités sans limite.',
     rows: ['Plan', 'Montant', 'Prochaine facturation', 'Paiement'], perMonth: ' / mois TTC', secure: 'Stripe · Sécurisé PCI-DSS',
     dashboard: 'Accéder au tableau de bord →', createAccount: 'Créer mon compte →', manage: 'Gérez votre abonnement depuis', settings: 'Paramètres → Abonnement', noFee: 'Annulation sans frais, sans engagement.',
@@ -49,7 +49,7 @@ const COPY = {
     resetButton: 'Reset my password', resetLink: 'If the button does not work, copy this link into your browser:',
     resetIgnoreA: 'If you did not request this reset, ignore this email.', resetIgnoreB: 'Your password will stay the same.',
     resetSubject: 'Reset your RegenX password',
-    team: 'Team', subTitle: (p: string) => `${p} subscription activated`, thanks: (n: string) => `Thank you${n}! Your subscription`,
+    basic: 'Basic', subTitle: (p: string) => `${p} subscription activated`, thanks: (n: string) => `Thank you${n}! Your subscription`,
     subIntro: 'is now active. Enjoy all its features.',
     rows: ['Plan', 'Amount', 'Next billing date', 'Payment'], perMonth: ' / month, taxes included', secure: 'Stripe · PCI-DSS secured',
     dashboard: 'Go to dashboard →', createAccount: 'Create my account →', manage: 'Manage your subscription from', settings: 'My account → Subscription', noFee: 'Free cancellation, no commitment.',
@@ -76,7 +76,7 @@ const COPY = {
     resetButton: 'Reimposta la mia password', resetLink: 'Se il pulsante non funziona, copia questo link nel tuo browser:',
     resetIgnoreA: 'Se non hai richiesto questa reimpostazione, ignora questa email.', resetIgnoreB: 'La tua password resterà invariata.',
     resetSubject: 'Reimpostazione della tua password RegenX',
-    team: 'Team', subTitle: (p: string) => `Abbonamento ${p} attivato`, thanks: (n: string) => `Grazie${n}! Il tuo abbonamento`,
+    basic: 'Base', subTitle: (p: string) => `Abbonamento ${p} attivato`, thanks: (n: string) => `Grazie${n}! Il tuo abbonamento`,
     subIntro: 'è ora attivo. Approfitta di tutte le sue funzionalità.',
     rows: ['Piano', 'Importo', 'Prossima fatturazione', 'Pagamento'], perMonth: ' / mese, tasse incluse', secure: 'Stripe · Sicurezza PCI-DSS',
     dashboard: 'Vai alla dashboard →', createAccount: 'Crea il mio account →', manage: 'Gestisci il tuo abbonamento da', settings: 'Il mio account → Abbonamento', noFee: 'Disdetta gratuita, senza impegno.',
@@ -377,7 +377,7 @@ export async function sendPasswordResetEmail(params: {
 export async function sendSubscriptionEmail(params: {
   to: string;
   firstName: string;
-  plan: 'starter' | 'pro' | 'team';
+  plan: 'starter' | 'pro';
   nextBillingDate: string;
   amount: string;
   lang?: Lang;
@@ -387,8 +387,8 @@ export async function sendSubscriptionEmail(params: {
   const { to, firstName, plan, nextBillingDate, amount, lang = 'fr', createAccountUrl } = params;
   const c = COPY[lang];
 
-  const planLabel = plan === 'starter' ? 'Starter' : plan === 'pro' ? 'Pro' : c.team;
-  const planEmoji = plan === 'team' ? '🤝' : '⚡';
+  const planLabel = plan === 'starter' ? c.basic : 'Pro';
+  const planEmoji = '⚡';
 
   const html = baseTemplate(`
     <h1 style="color:white;font-size:24px;font-weight:900;margin:0 0 8px;">

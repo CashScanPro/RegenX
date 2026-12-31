@@ -36,9 +36,8 @@ const fr: Translation = {
     cta: 'Commencer',
     legalNote: 'TVA non applicable, art. 293 B du CGI — Sans engagement — Remboursement sous 14 jours — Conforme RGPD',
     plans: [
-      { tagline: 'Pour débuter votre transformation', features: ['Coach IA 2h/jour', 'Programmes sport de base', 'Plans nutritionnels simples', 'Suivi basique', 'App mobile incluse', 'Conforme RGPD'] },
-      { tagline: 'L’expérience premium complète', features: ['Coach IA illimitée 24h/24', 'Programmes personnalisés', 'Plans nutritionnels adaptés', 'Suivi avancé', 'App mobile incluse', 'Support prioritaire', 'Conforme RGPD'] },
-      { tagline: 'Pour coachs & équipes sportives', features: ['Tout le forfait Pro', 'Tableau de bord coach', 'Suivi équipe temps réel', 'Rapports de performance', 'Support dédié 24h/24', 'Conforme RGPD'] },
+      { tagline: 'Pour débuter votre transformation', features: ['Programme d’entraînement du mois créé par l’IA', 'Suivi des séances, des charges et de la progression', 'Menus standards', '1 modification du programme par mois', 'Conforme RGPD'] },
+      { tagline: 'L’expérience premium complète', features: ['Tout le forfait Basique', 'Coach IA 24h/24 pour toutes vos questions', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire', 'Conforme RGPD'] },
     ],
     badges: [
       { label: 'Conforme RGPD', sub: 'Hébergé en Europe' },
@@ -99,9 +98,8 @@ const fr: Translation = {
     subscribe: 'S’abonner',
     note: 'TVA non applicable, art. 293 B du CGI — Sans engagement — Remboursement sous 14 jours — Conforme RGPD',
     plans: [
-      { name: 'Starter', desc: 'Pour débuter votre transformation', features: ['IA Coach 2h/jour', 'Programmes sport de base', 'Plans nutritionnels simples', 'Suivi progression basique', 'App mobile incluse'] },
-      { name: 'Pro', desc: 'L’expérience premium complète', badge: 'Populaire', features: ['IA Coach illimitée 24h/24', 'Programmes sport personnalisés', 'Plans nutritionnels adaptés', 'Suivi progression avancé', 'Support prioritaire'] },
-      { name: 'Équipe', desc: 'Pour coachs et équipes sportives', features: ['Tout le forfait Pro', 'Tableau de bord coach', 'Suivi équipe en temps réel', 'Rapports de performance', 'Support dédié 24h/24'] },
+      { name: 'Basique', desc: 'Pour débuter votre transformation', features: ['Programme d’entraînement du mois créé par l’IA', 'Suivi des séances, des charges et de la progression', 'Menus standards', '1 modification du programme par mois'] },
+      { name: 'Pro', desc: 'L’expérience premium complète', badge: 'Populaire', features: ['Tout le forfait Basique', 'Coach IA 24h/24 pour toutes vos questions', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire'] },
     ],
   },
   cta: {
@@ -154,9 +152,8 @@ const en: Translation = {
     cta: 'Get started',
     legalNote: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
-      { tagline: 'To start your transformation', features: ['AI Coach 2h/day', 'Basic training programs', 'Simple nutrition plans', 'Basic tracking', 'Mobile app included', 'GDPR compliant'] },
-      { tagline: 'The complete premium experience', features: ['Unlimited 24/7 AI Coach', 'Personalized programs', 'Tailored nutrition plans', 'Advanced tracking', 'Mobile app included', 'Priority support', 'GDPR compliant'] },
-      { tagline: 'For coaches & sports teams', features: ['Everything in Pro', 'Coach dashboard', 'Real-time team tracking', 'Performance reports', 'Dedicated 24/7 support', 'GDPR compliant'] },
+      { tagline: 'To start your transformation', features: ['Monthly training program created by the AI', 'Workout, load and progress tracking', 'Standard menus', '1 program change per month', 'GDPR compliant'] },
+      { tagline: 'The complete premium experience', features: ['Everything in Basic', '24/7 AI Coach for all your questions', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support', 'GDPR compliant'] },
     ],
     badges: [
       { label: 'GDPR compliant', sub: 'Hosted in Europe' },
@@ -217,9 +214,8 @@ const en: Translation = {
     subscribe: 'Subscribe',
     note: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
-      { name: 'Starter', desc: 'To start your transformation', features: ['AI Coach 2h/day', 'Basic training programs', 'Simple nutrition plans', 'Basic progress tracking', 'Mobile app included'] },
-      { name: 'Pro', desc: 'The complete premium experience', badge: 'Popular', features: ['Unlimited 24/7 AI Coach', 'Personalized training programs', 'Tailored nutrition plans', 'Advanced progress tracking', 'Priority support'] },
-      { name: 'Team', desc: 'For coaches and sports teams', features: ['Everything in Pro', 'Coach dashboard', 'Real-time team tracking', 'Performance reports', 'Dedicated 24/7 support'] },
+      { name: 'Basic', desc: 'To start your transformation', features: ['Monthly training program created by the AI', 'Workout, load and progress tracking', 'Standard menus', '1 program change per month'] },
+      { name: 'Pro', desc: 'The complete premium experience', badge: 'Popular', features: ['Everything in Basic', '24/7 AI Coach for all your questions', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support'] },
     ],
   },
   cta: {
@@ -272,9 +268,8 @@ const it: Translation = {
     cta: 'Inizia',
     legalNote: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
     plans: [
-      { tagline: 'Per iniziare la tua trasformazione', features: ['Coach IA 2 ore al giorno', 'Programmi sportivi di base', 'Piani nutrizionali semplici', 'Monitoraggio di base', 'App mobile inclusa', 'Conforme al GDPR'] },
-      { tagline: 'L’esperienza premium completa', features: ['Coach IA illimitato 24 ore su 24', 'Programmi personalizzati', 'Piani nutrizionali su misura', 'Monitoraggio avanzato', 'App mobile inclusa', 'Assistenza prioritaria', 'Conforme al GDPR'] },
-      { tagline: 'Per coach e squadre sportive', features: ['Tutto il piano Pro', 'Dashboard per il coach', 'Monitoraggio del team in tempo reale', 'Report sulle prestazioni', 'Assistenza dedicata 24 ore su 24', 'Conforme al GDPR'] },
+      { tagline: 'Per iniziare la tua trasformazione', features: ['Programma di allenamento del mese creato dall’IA', 'Monitoraggio di allenamenti, carichi e progressi', 'Menu standard', '1 modifica del programma al mese', 'Conforme al GDPR'] },
+      { tagline: 'L’esperienza premium completa', features: ['Tutto il piano Base', 'Coach IA 24 ore su 24 per tutte le tue domande', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria', 'Conforme al GDPR'] },
     ],
     badges: [
       { label: 'Conforme al GDPR', sub: 'Ospitato in Europa' },
@@ -335,9 +330,8 @@ const it: Translation = {
     subscribe: 'Abbonati',
     note: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
     plans: [
-      { name: 'Starter', desc: 'Per iniziare la tua trasformazione', features: ['Coach IA 2 ore al giorno', 'Programmi sportivi di base', 'Piani nutrizionali semplici', 'Monitoraggio dei progressi di base', 'App mobile inclusa'] },
-      { name: 'Pro', desc: 'L’esperienza premium completa', badge: 'Popolare', features: ['Coach IA illimitato 24 ore su 24', 'Programmi sportivi personalizzati', 'Piani nutrizionali su misura', 'Monitoraggio dei progressi avanzato', 'Assistenza prioritaria'] },
-      { name: 'Team', desc: 'Per coach e squadre sportive', features: ['Tutto il piano Pro', 'Dashboard per il coach', 'Monitoraggio del team in tempo reale', 'Report sulle prestazioni', 'Assistenza dedicata 24 ore su 24'] },
+      { name: 'Base', desc: 'Per iniziare la tua trasformazione', features: ['Programma di allenamento del mese creato dall’IA', 'Monitoraggio di allenamenti, carichi e progressi', 'Menu standard', '1 modifica del programma al mese'] },
+      { name: 'Pro', desc: 'L’esperienza premium completa', badge: 'Popolare', features: ['Tutto il piano Base', 'Coach IA 24 ore su 24 per tutte le tue domande', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria'] },
     ],
   },
   cta: {

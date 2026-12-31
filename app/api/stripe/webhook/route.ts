@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe, isRegenxSubscription, normalizeCustomerEmail } from '@/lib/stripe';
+import { stripe, isRegenxSubscription, normalizeCustomerEmail, planOfPrice } from '@/lib/stripe';
 import { saveSubscription } from '@/lib/subscriptions';
 import { createAdminClient } from '@/lib/supabase/server';
 import {
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
             await sendSubscriptionEmail({
               to,
               firstName: profile?.full_name?.split(' ')[0] || 'là',
-              plan: sub.metadata?.plan === 'starter' ? 'starter' : sub.metadata?.plan === 'equipe' ? 'team' : 'pro',
+              plan: planOfPrice(sub.items.data[0]?.price.id),
               nextBillingDate: new Date(sub.current_period_end * 1000)
                 .toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }),
               amount: (unitAmount / 100).toFixed(0) + '€',
@@ -86,6 +86,8 @@ export async function POST(req: NextRequest) {
         const sub = event.data.object as Stripe.Subscription;
         await supabase.from('subscriptions').update({
           status: sub.status,
+          // Keeps the member's rights in line when the client switches between Basique and Pro
+          stripe_price_id: sub.items.data[0]?.price.id,
           current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
           current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
           cancel_at_period_end: sub.cancel_at_period_end,
@@ -131,6 +133,8 @@ export async function POST(req: NextRequest) {
         const sub = event.data.object as Stripe.Subscription;
         await supabase.from('subscriptions').update({
           status: sub.status,
+          // Keeps the member's rights in line when the client switches between Basique and Pro
+          stripe_price_id: sub.items.data[0]?.price.id,
           current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
           current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
           cancel_at_period_end: sub.cancel_at_period_end,

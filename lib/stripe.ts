@@ -5,53 +5,30 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   typescript: true,
 });
 
-// Les 3 forfaits RegenX
+// Les 2 forfaits RegenX. La clé interne du Basique reste « starter » (variables Vercel, métadonnées Stripe).
 export const STRIPE_PLANS = {
   starter: {
     priceId: process.env.STRIPE_PRICE_ID_STARTER!,
-    name: 'RegenX Starter',
-    price: 2900, // 29€ en centimes
+    name: 'RegenX Basique',
+    price: 1900, // 19€ en centimes
     currency: 'eur',
     interval: 'month' as Stripe.Price.Recurring.Interval,
-    features: [
-      'IA Coach 2h/jour',
-      'Programmes sport de base',
-      'Plans nutritionnels simples',
-      'Suivi progression basique',
-      'App mobile incluse',
-    ],
   },
   pro: {
     priceId: process.env.STRIPE_PRICE_ID_PRO!,
     name: 'RegenX Pro',
-    price: 9900, // 99€ en centimes
+    price: 5900, // 59€ en centimes
     currency: 'eur',
     interval: 'month' as Stripe.Price.Recurring.Interval,
-    features: [
-      'IA Coach illimitée 24h/24',
-      'Programmes sport personnalisés',
-      'Plans nutritionnels adaptés',
-      'Suivi progression avancé',
-      'Support prioritaire',
-    ],
-  },
-  equipe: {
-    priceId: process.env.STRIPE_PRICE_ID_EQUIPE!,
-    name: 'RegenX Équipe',
-    price: 14900, // 149€ en centimes
-    currency: 'eur',
-    interval: 'month' as Stripe.Price.Recurring.Interval,
-    features: [
-      'Tout le forfait Pro',
-      'Tableau de bord coach',
-      'Suivi équipe en temps réel',
-      'Rapports de performance',
-      'Support dédié 24h/24',
-    ],
   },
 } as const;
 
 export type PlanKey = keyof typeof STRIPE_PLANS;
+
+/** Plan matching a Stripe price. Only the Basique price is restricted; any other RegenX price is Pro. */
+export function planOfPrice(priceId: string | null | undefined): PlanKey {
+  return priceId && priceId === STRIPE_PLANS.starter.priceId ? 'starter' : 'pro';
+}
 
 // Retourne le priceId Stripe correspondant au plan demandé
 // Fallback sur STRIPE_PRICE_ID pour compatibilité ascendante

@@ -39,6 +39,7 @@ const COPY = {
     noHistory: 'Pas encore de performance notée.',
     errSave: 'Erreur lors de l’enregistrement',
     errGen: 'La génération du programme a échoué. Programme standard affiché.',
+    errBasic: 'Avec le forfait Basique, le programme peut être refait une fois par mois. Passe au Pro pour le refaire jusqu’à 3 fois par jour.',
     errLimit: 'Limite de 3 générations par jour atteinte. Réessaie demain.',
     notConfigured: 'Programme IA bientôt disponible. Programme standard affiché.',
     subscription: 'Programme IA personnalisé réservé aux abonnés. Programme standard affiché.',
@@ -69,6 +70,7 @@ const COPY = {
     noHistory: 'No performance logged yet.',
     errSave: 'Error while saving',
     errGen: 'Program generation failed. Standard program shown.',
+    errBasic: 'On the Basic plan, the program can be redone once a month. Go Pro to redo it up to 3 times a day.',
     errLimit: 'Limit of 3 generations per day reached. Try again tomorrow.',
     notConfigured: 'AI program coming soon. Standard program shown.',
     subscription: 'Personalized AI program for subscribers only. Standard program shown.',
@@ -99,6 +101,7 @@ const COPY = {
     noHistory: 'Nessuna prestazione annotata.',
     errSave: 'Errore durante il salvataggio',
     errGen: 'La generazione del programma non è riuscita. Viene mostrato il programma standard.',
+    errBasic: 'Con il piano Base puoi rifare il programma una volta al mese. Passa a Pro per rifarlo fino a 3 volte al giorno.',
     errLimit: 'Limite di 3 generazioni al giorno raggiunto. Riprova domani.',
     notConfigured: 'Programma IA presto disponibile. Viene mostrato il programma standard.',
     subscription: 'Programma IA personalizzato riservato agli abbonati. Viene mostrato il programma standard.',
@@ -232,7 +235,7 @@ export default function AiWorkoutPlan({ fallbackPlan, planKey }: { fallbackPlan:
         setState('ready');
         return;
       }
-      setNotice(j.code === 'LIMIT' ? c.errLimit : j.code === 'SUBSCRIPTION_REQUIRED' ? c.subscription : j.code === 'NOT_CONFIGURED' ? c.notConfigured : c.errGen);
+      setNotice(j.code === 'BASIC_LIMIT' ? c.errBasic : j.code === 'LIMIT' ? c.errLimit : j.code === 'SUBSCRIPTION_REQUIRED' ? c.subscription : j.code === 'NOT_CONFIGURED' ? c.notConfigured : c.errGen);
     } catch {
       setNotice(c.errGen);
     }

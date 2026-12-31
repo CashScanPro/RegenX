@@ -74,7 +74,7 @@ export default function NutritionScreen() {
     if (!hasSubscription) {
       Alert.alert(
         'Abonnement requis',
-        'Génère des plans nutritionnels personnalisés avec RegenX Premium (99€/mois).',
+        'Génère des plans nutritionnels personnalisés avec RegenX Pro (59€/mois).',
         [{ text: 'OK' }]
       );
       return;

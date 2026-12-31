@@ -12,6 +12,11 @@
 - **Nutrition** : plans nutritionnels personnalises, partenariat Eric Favre
 - **Confidentialite** : conforme RGPD, sans engagement
 
+## Tarifs
+
+- **Basique** : 19 EUR/mois. Programme d'entrainement du mois cree par l'IA selon le profil, suivi des seances, des charges et de la progression, menus standards
+- **Pro** : 59 EUR/mois. Tout le Basique, plus le coach IA 24h/24, les menus de la semaine crees par l'IA et jusqu'a 3 modifications par jour
+
 ## Pages principales
 
 - [Accueil](https://regenx-phi.vercel.app/) : presentation de la plateforme et des offres
