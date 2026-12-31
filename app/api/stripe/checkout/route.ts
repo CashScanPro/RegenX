@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createBillingPortalSession, createCheckoutSession, createOrRetrieveCustomer, getPriceId } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase/server';
 import { getServerLang } from '@/lib/i18n-server';
+import { partnerKey } from '@/lib/partners';
 
 export const runtime = 'nodejs';
 
@@ -12,9 +13,11 @@ export async function POST(req: NextRequest) {
     // Récupère le plan demandé (starter = Basique | pro)
     // Si absent, fallback sur le plan pro
     let plan: string | undefined;
+    let partner: string | undefined;
     try {
       const body = await req.json();
       plan = body?.plan === 'starter' ? 'starter' : 'pro';
+      partner = partnerKey(body?.ref);
     } catch {
       // body vide ou non-JSON : on utilise le fallback
     }
@@ -35,9 +38,10 @@ export async function POST(req: NextRequest) {
       const url = await createCheckoutSession({
         priceId,
         successUrl: `${origin}/register?session_id={CHECKOUT_SESSION_ID}`,
-        cancelUrl: `${origin}/pricing?checkout=cancel`,
+        cancelUrl: `${origin}/pricing?checkout=cancel${partner ? `&ref=${partner}` : ''}`,
         lang,
         plan,
+        partner,
       });
       return NextResponse.json({ url });
     }
@@ -68,9 +72,10 @@ export async function POST(req: NextRequest) {
       customerId,
       priceId,
       successUrl: `${origin}/dashboard?checkout=success`,
-      cancelUrl: `${origin}/pricing?checkout=cancel`,
+      cancelUrl: `${origin}/pricing?checkout=cancel${partner ? `&ref=${partner}` : ''}`,
       lang,
       plan,
+      partner,
     });
 
     return NextResponse.json({ url });

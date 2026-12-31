@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { partnerName } from './partners';
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2024-04-10',
@@ -70,6 +71,7 @@ export async function createCheckoutSession({
   cancelUrl,
   lang = 'fr',
   plan,
+  partner,
 }: {
   /** Absent when the client pays before creating an account: Stripe then asks for the email. */
   customerId?: string;
@@ -79,9 +81,15 @@ export async function createCheckoutSession({
   cancelUrl: string;
   lang?: 'fr' | 'en' | 'it';
   plan?: string;
+  /** Partner that brought the client (see lib/partners.ts): written on the subscription for the commission. */
+  partner?: string;
 }): Promise<string> {
   const metadata: Record<string, string> = { app: 'regenx', lang, plan: plan ?? 'pro' };
   if (userId) metadata.supabase_user_id = userId;
+  if (partner) {
+    metadata.partner = partner;
+    metadata.partner_name = partnerName(partner);
+  }
   const session = await stripe.checkout.sessions.create({
     ...(customerId ? { customer: customerId } : {}),
     payment_method_types: ['card'],
