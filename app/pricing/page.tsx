@@ -42,7 +42,9 @@ export default function PricingPage() {
   async function handleSubscribe(plan: PlanKey) {
     setLoading(plan);
     try {
-      const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) });
+      // Partner link or QR code: /pricing?ref=<partner>
+      const ref = new URLSearchParams(window.location.search).get('ref') ?? undefined;
+      const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan, ref }) });
       const data = await res.json();
       if (data.url) window.location.href = data.url;
       else alert(msg.session);
