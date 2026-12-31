@@ -7,7 +7,7 @@ import { CheckCircle, Zap, Shield, Brain, Dumbbell, Apple, Leaf, Star, ArrowRigh
 import { useTranslation } from '@/lib/i18n';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
-type PlanKey = 'starter' | 'pro' | 'equipe';
+type PlanKey = 'starter' | 'pro';
 
 const GOLD = '#C8A85A';
 const GOLD_LIGHT = '#E7D3A1';
@@ -27,8 +27,8 @@ export default function LandingPage() {
   const featureIcons = [Brain, Dumbbell, Apple, Leaf, Smartphone, Shield];
   const features = t.features.items.map((f, i) => ({ icon: featureIcons[i], title: f.title, desc: f.desc }));
 
-  const planKeys: PlanKey[] = ['starter', 'pro', 'equipe'];
-  const planPrices = ['29', '99', '149'];
+  const planKeys: PlanKey[] = ['starter', 'pro'];
+  const planPrices = ['19', '59'];
   const plans = t.pricing.plans.map((p, i) => ({
     key: planKeys[i],
     name: p.name,
@@ -121,7 +121,7 @@ export default function LandingPage() {
             <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: GOLD, marginBottom: '1rem' }}>{t.pricing.eyebrow}</div>
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 500, letterSpacing: '0.01em', color: '#F2E8D2' }}>{t.pricing.title}</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', maxWidth: '760px', margin: '0 auto' }}>
             {plans.map(p => (
               <div key={p.name} style={{ position: 'relative', backgroundColor: p.highlight ? 'rgba(200,146,42,0.05)' : '#111111', border: p.highlight ? '1px solid rgba(200,146,42,0.35)' : '1px solid rgba(255,255,255,0.06)', borderRadius: '4px', padding: '2rem', display: 'flex', flexDirection: 'column' }}>
                 {p.badge && <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', backgroundColor: GOLD, color: '#0a0a0a', fontSize: '0.6rem', fontWeight: 700, padding: '3px 12px', borderRadius: '2px', letterSpacing: '0.15em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{p.badge}</div>}

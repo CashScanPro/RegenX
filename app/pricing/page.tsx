@@ -2,26 +2,25 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Zap, Users, Loader2, Shield, CheckCircle, Crown, Star } from 'lucide-react';
+import { ArrowLeft, Zap, Loader2, Shield, CheckCircle, Crown, Star } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
-type PlanKey = 'starter' | 'pro' | 'equipe';
+type PlanKey = 'starter' | 'pro';
 
 const GOLD = '#C8922A';
 const GOLD_LIGHT = '#E8B84B';
 
 const planMeta = [
-  { key: 'starter' as PlanKey, name: 'Starter', price: 29, icon: Zap, highlight: false },
-  { key: 'pro' as PlanKey, name: 'Pro', price: 99, icon: Crown, highlight: true },
-  { key: 'equipe' as PlanKey, name: 'Équipe', price: 149, icon: Users, highlight: false },
+  { key: 'starter' as PlanKey, name: 'Basique', price: 19, icon: Zap, highlight: false },
+  { key: 'pro' as PlanKey, name: 'Pro', price: 59, icon: Crown, highlight: true },
 ];
 
 const badgeIcons = [Shield, CheckCircle, Star, Crown];
 
 const MESSAGES = {
-  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', required: 'L’espace membre est réservé aux abonnés. Choisissez votre forfait, puis créez votre compte.', team: 'Équipe' },
-  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', required: 'The member area is for subscribers. Choose your plan, then create your account.', team: 'Team' },
-  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', required: 'L’area membri è riservata agli abbonati. Scegli il tuo piano, poi crea il tuo account.', team: 'Team' },
+  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', required: 'L’espace membre est réservé aux abonnés. Choisissez votre forfait, puis créez votre compte.', basic: 'Basique' },
+  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', required: 'The member area is for subscribers. Choose your plan, then create your account.', basic: 'Basic' },
+  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', required: 'L’area membri è riservata agli abbonati. Scegli il tuo piano, poi crea il tuo account.', basic: 'Base' },
 };
 
 export default function PricingPage() {
@@ -35,7 +34,7 @@ export default function PricingPage() {
 
   const plans = planMeta.map((p, i) => ({
     ...p,
-    name: p.key === 'equipe' ? msg.team : p.name,
+    name: p.key === 'starter' ? msg.basic : p.name,
     tagline: t.pricingPage.plans[i].tagline,
     features: t.pricingPage.plans[i].features,
   }));
@@ -84,7 +83,7 @@ export default function PricingPage() {
           )}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', maxWidth: '800px', margin: '0 auto 3rem' }}>
           {plans.map(plan => {
             const Icon = plan.icon;
             return (

@@ -18,7 +18,7 @@ export default function CoachScreen() {
     setLoading(true);
     try {
       const res = await fetch(API_BASE + '/api/ai/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: [...messages, userMsg].map(m=>({role:m.role,content:m.content})) }) });
-      if (res.status === 402) { setMessages(prev => [...prev, { id:(Date.now()+1).toString(), role:'assistant', content:'Abonnement Premium requis (99EUR/mois).' }]); return; }
+      if (res.status === 402 || res.status === 403) { setMessages(prev => [...prev, { id:(Date.now()+1).toString(), role:'assistant', content:'Le coach IA est réservé au forfait Pro (59 €/mois).' }]); return; }
       if (!res.ok) throw new Error('err');
       const data = await res.json();
       setMessages(prev => [...prev, { id:(Date.now()+1).toString(), role:'assistant', content: data.content || 'OK' }]);

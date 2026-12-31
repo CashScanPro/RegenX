@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient, isSubscriptionActive } from '@/lib/supabase/server';
+import { createClient } from '@/lib/supabase/server';
+import { getMemberPlan } from '@/lib/access';
 import { getServerLang } from '@/lib/i18n-server';
 import { isClaudeConfigured } from '@/lib/claude';
-import { loadProfile, getModeAndLevel, workoutKey, monthStart, generateWorkoutPlan } from '@/lib/plans';
+import { loadProfile, getModeAndLevel, workoutKey, monthKey, monthStart, generateWorkoutPlan } from '@/lib/plans';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const MAX_GENERATIONS_PER_DAY = 3;
+// Basique: one plan per month plus one change
+const BASIC_GENERATIONS_PER_MONTH = 2;
 const DIFFICULTY = { debutant: 'beginner', intermediaire: 'intermediate', avance: 'advanced' } as const;
 
 async function context() {
@@ -33,7 +36,7 @@ export async function GET() {
     .eq('notes', ctx.key)
     .order('created_at', { ascending: false })
     .limit(1);
-  const active = await isSubscriptionActive(ctx.user.id);
+  const active = Boolean(await getMemberPlan(ctx.user));
   return NextResponse.json({
     plan: data?.[0]?.exercises ?? null,
     createdAt: data?.[0]?.created_at ?? null,
@@ -46,7 +49,8 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const ctx = await context();
   if (!ctx) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if (!(await isSubscriptionActive(ctx.user.id))) {
+  const memberPlan = await getMemberPlan(ctx.user);
+  if (!memberPlan) {
     return NextResponse.json({ error: 'Subscription required', code: 'SUBSCRIPTION_REQUIRED' }, { status: 402 });
   }
   if (!isClaudeConfigured()) {
@@ -63,6 +67,18 @@ export async function POST(req: NextRequest) {
     .limit(1);
   if (existing?.[0] && !body?.regenerate) {
     return NextResponse.json({ plan: existing[0].exercises });
+  }
+
+  if (memberPlan === 'starter') {
+    const { count: used } = await ctx.supabase
+      .from('workouts')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', ctx.user.id)
+      .eq('ai_generated', true)
+      .like('notes', `plan:${monthKey()}|${ctx.lang}|%`);
+    if ((used ?? 0) >= BASIC_GENERATIONS_PER_MONTH) {
+      return NextResponse.json({ error: 'Basique limit reached', code: 'BASIC_LIMIT' }, { status: 429 });
+    }
   }
 
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();

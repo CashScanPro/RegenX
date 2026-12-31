@@ -97,7 +97,7 @@ export default function HomeScreen() {
         <View style={styles.premiumBanner}>
           <Text style={styles.premiumTitle}>🚀 Débloque RegenX Premium</Text>
           <Text style={styles.premiumText}>
-            Coach IA, programmes personnalisés, nutrition. 99€/mois.
+            Programme personnalisé dès 19€/mois. Coach IA et menus personnalisés avec le Pro à 59€/mois.
           </Text>
           <TouchableOpacity style={styles.premiumBtn}>
             <Text style={styles.premiumBtnText}>S'abonner →</Text>

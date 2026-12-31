@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, ChevronRight, Zap, Crown, ClipboardList } from 'lucide-react';
+import { getMemberPlan } from '@/lib/access';
 import { getServerLang } from '@/lib/i18n-server';
 
 const COPY = {
@@ -15,9 +16,12 @@ const COPY = {
     eyebrow: "★ Espace Membre Premium",
     hello: "Bonjour,",
     waiting: "Votre programme personnalisé vous attend.",
-    premium: "Membre Premium",
+    premium: "Membre Pro",
     premiumDesc: "Accès illimité à toutes les fonctionnalités",
     talk: "Parler à mon coach",
+    basic: "Membre Basique",
+    basicDesc: "Programme du mois et suivi. Le Pro ajoute le coach IA et les menus personnalisés.",
+    program: "Voir mon programme",
     quick: "Vue rapide",
     stats: [["Entraînements", "0 ce mois"], ["Calories", "0 aujourd’hui"], ["Poids actuel", "Non renseigné"], ["Objectif", "Non défini"]],
   },
@@ -30,9 +34,12 @@ const COPY = {
     eyebrow: "★ Premium member area",
     hello: "Hello,",
     waiting: "Your personalized program is waiting for you.",
-    premium: "Premium Member",
+    premium: "Pro Member",
     premiumDesc: "Unlimited access to all features",
     talk: "Talk to my coach",
+    basic: "Basic Member",
+    basicDesc: "Monthly program and tracking. Pro adds the AI Coach and personalized menus.",
+    program: "See my program",
     quick: "Quick view",
     stats: [["Workouts", "0 this month"], ["Calories", "0 today"], ["Current weight", "Not set"], ["Goal", "Not set"]],
   },
@@ -45,9 +52,12 @@ const COPY = {
     eyebrow: "★ Area membri Premium",
     hello: "Ciao,",
     waiting: "Il tuo programma personalizzato ti aspetta.",
-    premium: "Membro Premium",
+    premium: "Membro Pro",
     premiumDesc: "Accesso illimitato a tutte le funzionalità",
     talk: "Parla con il mio coach",
+    basic: "Membro Base",
+    basicDesc: "Programma del mese e monitoraggio. Pro aggiunge il Coach IA e i menu personalizzati.",
+    program: "Vedi il mio programma",
     quick: "Panoramica rapida",
     stats: [["Allenamenti", "0 questo mese"], ["Calorie", "0 oggi"], ["Peso attuale", "Non impostato"], ["Obiettivo", "Non impostato"]],
   },
@@ -79,6 +89,7 @@ export default async function DashboardPage() {
 const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) redirect('/login');
+const isPro = (await getMemberPlan(user)) === 'pro';
 
 const firstName = user.user_metadata?.first_name || user.email?.split('@')[0] || c.athlete;
 const displayName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
@@ -134,12 +145,12 @@ return (
 <Crown style={{ width: '24px', height: '24px', color: '#0a0a0a' }} strokeWidth={1.5} />
 </div>
 <div>
-<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.35rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>{c.premium}</div>
-<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', fontWeight: 300, marginTop: '2px' }}>{c.premiumDesc}</div>
+<div style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '1.35rem', fontWeight: 600, color: GOLD, letterSpacing: '0.01em' }}>{isPro ? c.premium : c.basic}</div>
+<div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', fontWeight: 300, marginTop: '2px' }}>{isPro ? c.premiumDesc : c.basicDesc}</div>
 </div>
 </div>
-<Link href="/dashboard/coach" className="rx-btn" style={{ textDecoration: 'none' }}>
-{c.talk} <ChevronRight style={{ width: '15px', height: '15px' }} />
+<Link href={isPro ? '/dashboard/coach' : '/dashboard/workouts'} className="rx-btn" style={{ textDecoration: 'none' }}>
+{isPro ? c.talk : c.program} <ChevronRight style={{ width: '15px', height: '15px' }} />
 </Link>
 </div>
 

@@ -1,6 +1,6 @@
 # RegenX — Plateforme SaaS Fitness IA
 
-> Coach fitness IA personnalisé, disponible sur **Web** et **Mobile**. 3 forfaits : Starter 29€, Pro 99€, Équipe 149€/mois.
+> Coach fitness IA personnalisé, disponible sur **Web** et **Mobile**. 2 forfaits : Basique 19€, Pro 59€/mois.
 
 **Site en ligne :** https://regenx-phi.vercel.app
 **Éditeur / Exploitant :** RegenX — entreprise individuelle (auto-entrepreneur)
@@ -81,7 +81,6 @@ STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
 STRIPE_PRICE_ID_STARTER=
 STRIPE_PRICE_ID_PRO=
-STRIPE_PRICE_ID_EQUIPE=
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 OPENAI_API_KEY=
 NEXT_PUBLIC_POSTHOG_KEY=
@@ -103,9 +102,8 @@ vercel --prod
 
 ## Modèle Commercial
 
-- **Starter** : 29€/mois — Accès de base
-- **Pro** : 99€/mois — Accès complet
-- **Équipe** : 149€/mois — Multi-utilisateurs
+- **Basique** (clé interne `starter`) : 19€/mois — Programme du mois (1 modification) et suivi, menus standards
+- **Pro** : 59€/mois — Tout le Basique + coach IA + menus IA de la semaine + 3 modifications par jour
 - Sans engagement, remboursement si rétractation sous 14 jours
 
 ## Partenaires

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient, isSubscriptionActive } from '@/lib/supabase/server';
+import { createClient } from '@/lib/supabase/server';
+import { getMemberPlan } from '@/lib/access';
 import { getServerLang } from '@/lib/i18n-server';
 import { isClaudeConfigured } from '@/lib/claude';
 import { loadProfile, nutritionKey, generateNutritionPlan } from '@/lib/plans';
@@ -31,7 +32,12 @@ export async function GET() {
     .eq('name', ctx.key)
     .order('created_at', { ascending: false })
     .limit(1);
-  const active = await isSubscriptionActive(ctx.user.id);
+  const memberPlan = await getMemberPlan(ctx.user);
+  // AI menus are a Pro feature: Basique members see the standard menu
+  if (memberPlan === 'starter') {
+    return NextResponse.json({ plan: null, createdAt: null, canGenerate: false, reason: 'pro' });
+  }
+  const active = memberPlan === 'pro';
   return NextResponse.json({
     plan: data?.[0]?.meals ?? null,
     createdAt: data?.[0]?.created_at ?? null,
@@ -44,8 +50,12 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const ctx = await context();
   if (!ctx) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if (!(await isSubscriptionActive(ctx.user.id))) {
+  const memberPlan = await getMemberPlan(ctx.user);
+  if (!memberPlan) {
     return NextResponse.json({ error: 'Subscription required', code: 'SUBSCRIPTION_REQUIRED' }, { status: 402 });
+  }
+  if (memberPlan !== 'pro') {
+    return NextResponse.json({ error: 'Pro plan required', code: 'PRO_REQUIRED' }, { status: 403 });
   }
   if (!isClaudeConfigured()) {
     return NextResponse.json({ error: 'AI not configured', code: 'NOT_CONFIGURED' }, { status: 503 });

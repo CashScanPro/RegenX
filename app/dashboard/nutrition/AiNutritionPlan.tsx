@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import { Flame, Fish, Leaf, Droplets, Clock, Sparkles, RefreshCw } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
@@ -26,6 +27,8 @@ const COPY = {
     perDay: 'objectif / jour',
     ingredients: 'Ingrédients',
     errGen: 'La génération du menu a échoué. Menu standard affiché.',
+    proOnly: 'Menu standard affiché. Avec le forfait Pro, l’IA crée chaque semaine un menu adapté à ton profil, à tes objectifs et à ton alimentation.',
+    goPro: 'Passer au Pro',
     errLimit: 'Limite de 3 générations par jour atteinte. Réessaie demain.',
     notConfigured: 'Menu IA bientôt disponible. Menu standard affiché.',
     subscription: 'Menu IA personnalisé réservé aux abonnés. Menu standard affiché.',
@@ -45,6 +48,8 @@ const COPY = {
     perDay: 'daily target',
     ingredients: 'Ingredients',
     errGen: 'Meal plan generation failed. Standard plan shown.',
+    proOnly: 'Standard menu shown. With the Pro plan, the AI creates a menu every week tailored to your profile, goals and diet.',
+    goPro: 'Go Pro',
     errLimit: 'Limit of 3 generations per day reached. Try again tomorrow.',
     notConfigured: 'AI meal plan coming soon. Standard plan shown.',
     subscription: 'Personalized AI meal plan for subscribers only. Standard plan shown.',
@@ -64,6 +69,8 @@ const COPY = {
     perDay: 'obiettivo giornaliero',
     ingredients: 'Ingredienti',
     errGen: 'La generazione del menu non è riuscita. Viene mostrato il piano standard.',
+    proOnly: 'Viene mostrato il menu standard. Con il piano Pro, l’IA crea ogni settimana un menu su misura per il tuo profilo, i tuoi obiettivi e la tua alimentazione.',
+    goPro: 'Passa a Pro',
     errLimit: 'Limite di 3 generazioni al giorno raggiunto. Riprova domani.',
     notConfigured: 'Menu IA presto disponibile. Viene mostrato il piano standard.',
     subscription: 'Menu IA personalizzato riservato agli abbonati. Viene mostrato il piano standard.',
@@ -96,7 +103,7 @@ export default function AiNutritionPlan({ children }: { children: ReactNode }) {
         setState('ready');
         return;
       }
-      setNotice(j.code === 'LIMIT' ? c.errLimit : j.code === 'SUBSCRIPTION_REQUIRED' ? c.subscription : j.code === 'NOT_CONFIGURED' ? c.notConfigured : c.errGen);
+      setNotice(j.code === 'PRO_REQUIRED' ? c.proOnly : j.code === 'LIMIT' ? c.errLimit : j.code === 'SUBSCRIPTION_REQUIRED' ? c.subscription : j.code === 'NOT_CONFIGURED' ? c.notConfigured : c.errGen);
     } catch {
       setNotice(c.errGen);
     }
@@ -120,7 +127,7 @@ export default function AiNutritionPlan({ children }: { children: ReactNode }) {
         } else if (p.canGenerate) {
           generate(false);
         } else {
-          setNotice(p.reason === 'subscription' ? c.subscription : p.reason === 'not_configured' ? c.notConfigured : null);
+          setNotice(p.reason === 'pro' ? c.proOnly : p.reason === 'subscription' ? c.subscription : p.reason === 'not_configured' ? c.notConfigured : null);
           setState('fallback');
         }
       } catch {
@@ -134,7 +141,7 @@ export default function AiNutritionPlan({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const noticeBox = notice ? (
-    <div style={{ marginBottom: '1.25rem', padding: '0.8rem 1.2rem', borderRadius: '12px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.75)', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>{notice}</div>
+    <div style={{ marginBottom: '1.25rem', padding: '0.8rem 1.2rem', borderRadius: '12px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.75)', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>{notice}{notice === c.proOnly && <> <Link href="/pricing" style={{ color: GOLD_LIGHT, fontWeight: 600, whiteSpace: 'nowrap' }}>{c.goPro} →</Link></>}</div>
   ) : null;
 
   if (state === 'loading' || state === 'generating') {

@@ -9,12 +9,12 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    // Récupère le plan demandé (starter | pro | equipe)
+    // Récupère le plan demandé (starter = Basique | pro)
     // Si absent, fallback sur le plan pro
     let plan: string | undefined;
     try {
       const body = await req.json();
-      plan = body?.plan;
+      plan = body?.plan === 'starter' ? 'starter' : 'pro';
     } catch {
       // body vide ou non-JSON : on utilise le fallback
     }
