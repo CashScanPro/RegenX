@@ -5,16 +5,16 @@
 
 ## Priorité 1 — Bloquant lancement
 
-- [ ] Dashboard « Vue rapide » : les tuiles POIDS ACTUEL et OBJECTIF affichent « Non » au lieu d'une valeur / d'un tiret (mauvaise gestion des valeurs vides).
+- [x] Dashboard « Vue rapide » : les tuiles POIDS ACTUEL et OBJECTIF affichent « Non » au lieu d'une valeur / d'un tiret (mauvaise gestion des valeurs vides).
 - [ ] Contraste des textes : sous-titres gris clair illisibles sur les images de fond (pages Entraînements, Nutrition, Dashboard). Ajouter un voile sombre + ombre/couleur plus contrastée.
 - [x] Cohérence abonnement : aligner le nom du plan affiché dans « Mon compte » (actuellement « Premium ») avec la grille tarifaire réelle (Basique / Pro).
-- [ ] Afficher le statut d'abonnement réel (basé sur la table subscriptions / whitelist) au lieu d'un « Premium / Actif » codé en dur.
+- [x] Afficher le statut d’abonnement réel (basé sur la table subscriptions / whitelist) au lieu d'un « Premium / Actif » codé en dur.
 
 ## Priorité 2 — Contenu & cohérence
 
 - [x] Deux forfaits : Basique 19€ et Pro 59€, descriptions revues.
 - [ ] Harmoniser les avantages annoncés entre la landing et l'espace membre (ex. « IA Coach 2h/jour » vs « 24h/24 »).
-- [ ] Mentions légales : corriger la région d'hébergement Supabase (indiqué « AWS EU-West-3 Paris » -> vérifier : projet réel en eu-west-1 / Irlande).
+- [x] Mentions légales : corriger la région d'hébergement Supabase (indiqué « AWS EU-West-3 Paris » -> vérifier : projet réel en eu-west-1 / Irlande).
 
 ## Priorité 3 — Finitions UX
 

@@ -7,7 +7,7 @@ export const metadata = {
   description: "CGU de RegenX - Conditions générales d'utilisation de la plateforme.",
 };
 
-const LAST_UPDATED = '1er mai 2026';
+const LAST_UPDATED = '31 décembre 2026';
 const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
 const EMAIL = 'jlshop06190@gmail.com';
 
@@ -37,7 +37,7 @@ export default async function TermsPage() {
             <h2 className="text-xl font-bold text-white mb-3">1. Présentation du service</h2>
             <p>
               RegenX est une plateforme SaaS de coaching fitness et nutritionnel assisté par intelligence artificielle, éditée par <strong>{COMPANY}</strong>, immatriculée en France.
-              {" L'accès au service est proposé via le site web"} <strong>regenx-phi.vercel.app</strong>{" et l'application mobile disponible sur iOS et Android."}
+              {" L'accès au service est proposé via le site web"} <strong>regenx-phi.vercel.app</strong>{", installable sur téléphone."}
             </p>
             <p className="mt-3">
               {"En créant un compte ou en utilisant le service, vous acceptez sans réserve les présentes CGU."}
@@ -68,7 +68,7 @@ export default async function TermsPage() {
               <li>{"Les paiements sont traités de manière sécurisée via Stripe"}</li>
               <li>{"Les prix sont indiqués TTC en euros"}</li>
               <li>{"L'abonnement est renouvelé automatiquement à chaque échéance"}</li>
-              <li>{"Vous pouvez annuler à tout moment depuis votre espace compte"}</li>
+              <li>{"Vous pouvez résilier à tout moment depuis votre compte ou la page « Résilier votre contrat »"}</li>
             </ul>
             <p className="mt-3">
               <strong>{"Droit de rétractation (EU) :"}</strong>{" Conformément à la directive 2011/83/UE, vous disposez d'un délai de 14 jours à compter de la souscription pour exercer votre droit de rétractation."}
@@ -103,7 +103,7 @@ export default async function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">8. Résiliation</h2>
             <p>
-              {"Vous pouvez supprimer votre compte à tout moment depuis les paramètres. Cette suppression entraîne l'effacement de vos données dans un délai de 30 jours, conformément au RGPD."}
+              {"Vous pouvez supprimer votre compte à tout moment depuis la page « Mes droits RGPD ». Cette suppression arrête immédiatement votre abonnement et entraîne l'effacement de vos données dans un délai de 30 jours, conformément au RGPD."}
             </p>
           </section>
 
@@ -156,14 +156,14 @@ function TermsEn() {
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-black mb-2">Terms of Use</h1>
-        <p className="text-slate-400 mb-12">Last updated: 1 May 2026</p>
+        <p className="text-slate-400 mb-12">Last updated: 31 December 2026</p>
 
         <div className="space-y-10 text-slate-300 leading-relaxed">
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. About the service</h2>
             <p>
               RegenX is an AI-assisted fitness and nutrition coaching SaaS platform, published by <strong>RegenX, sole proprietorship (French auto-entrepreneur)</strong>, registered in France.
-              {" The service is available through the website"} <strong>regenx-phi.vercel.app</strong>{" and the mobile app for iOS and Android."}
+              {" The service is available through the website"} <strong>regenx-phi.vercel.app</strong>{", which can be installed on a phone."}
             </p>
             <p className="mt-3">
               {"By creating an account or using the service, you accept these Terms of Use without reservation."}
@@ -194,7 +194,7 @@ function TermsEn() {
               <li>{"Payments are processed securely through Stripe"}</li>
               <li>{"Prices are shown in euros, all taxes included"}</li>
               <li>{"Your subscription renews automatically at the end of each billing period"}</li>
-              <li>{"You can cancel at any time from your account area"}</li>
+              <li>{"You can cancel at any time from your account or the “Cancel your contract” page"}</li>
             </ul>
             <p className="mt-3">
               <strong>{"Right of withdrawal (EU):"}</strong>{" In accordance with Directive 2011/83/EU, you have 14 days from the date you subscribe to exercise your right of withdrawal."}
@@ -229,7 +229,7 @@ function TermsEn() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">8. Termination</h2>
             <p>
-              {"You can delete your account at any time from your settings. Your data will then be erased within 30 days, in accordance with the GDPR."}
+              {"You can delete your account at any time from the “My GDPR rights” page. This stops your subscription at once. Your data will then be erased within 30 days, in accordance with the GDPR."}
             </p>
           </section>
 
@@ -282,14 +282,14 @@ function TermsIt() {
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-black mb-2">Condizioni generali d’uso</h1>
-        <p className="text-slate-400 mb-12">Ultimo aggiornamento: 1° maggio 2026</p>
+        <p className="text-slate-400 mb-12">Ultimo aggiornamento: 31 dicembre 2026</p>
 
         <div className="space-y-10 text-slate-300 leading-relaxed">
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Presentazione del servizio</h2>
             <p>
               RegenX è una piattaforma SaaS di coaching fitness e nutrizionale assistita dall’IA, edita da <strong>RegenX, impresa individuale (auto-entrepreneur di diritto francese)</strong>, registrata in Francia.
-              {" Il servizio è accessibile dal sito"} <strong>regenx-phi.vercel.app</strong>{" e dall’app mobile per iOS e Android."}
+              {" Il servizio è accessibile dal sito"} <strong>regenx-phi.vercel.app</strong>{", installabile sul telefono."}
             </p>
             <p className="mt-3">
               {"Creando un account o utilizzando il servizio, accetti senza riserve le presenti Condizioni generali d’uso."}
@@ -320,7 +320,7 @@ function TermsIt() {
               <li>{"I pagamenti sono gestiti in modo sicuro tramite Stripe"}</li>
               <li>{"I prezzi sono indicati in euro, tasse incluse"}</li>
               <li>{"L’abbonamento si rinnova automaticamente alla fine di ogni periodo di fatturazione"}</li>
-              <li>{"Puoi disdire in qualsiasi momento dalla tua area personale"}</li>
+              <li>{"Puoi disdire in qualsiasi momento dal tuo account o dalla pagina «Disdici il contratto»"}</li>
             </ul>
             <p className="mt-3">
               <strong>{"Diritto di recesso (UE):"}</strong>{" In conformità con la direttiva 2011/83/UE, hai 14 giorni dalla data di sottoscrizione per esercitare il tuo diritto di recesso."}
@@ -355,7 +355,7 @@ function TermsIt() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">8. Risoluzione</h2>
             <p>
-              {"Puoi eliminare il tuo account in qualsiasi momento dalle impostazioni. I tuoi dati saranno quindi cancellati entro 30 giorni, in conformità con il GDPR."}
+              {"Puoi eliminare il tuo account in qualsiasi momento dalla pagina «I miei diritti GDPR». L’abbonamento si interrompe subito. I tuoi dati saranno quindi cancellati entro 30 giorni, in conformità con il GDPR."}
             </p>
           </section>
 

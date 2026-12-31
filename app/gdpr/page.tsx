@@ -7,7 +7,8 @@ import { useTranslation } from '@/lib/i18n';
 const COPY = {
   fr: {
     file: "regenx-mes-donnees.json",
-    confirm: "Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.",
+    confirm: "Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Votre abonnement s’arrête tout de suite et cette action est irréversible.",
+    failed: "La suppression n’a pas abouti. Votre compte existe toujours : réessayez dans un instant ou écrivez-nous.",
     title: "Mes droits RGPD",
     sub: "Gérez vos données personnelles",
     export: "Exporter mes données",
@@ -18,7 +19,8 @@ const COPY = {
   },
   en: {
     file: "regenx-my-data.json",
-    confirm: "Are you sure you want to permanently delete your account? This action cannot be undone.",
+    confirm: "Are you sure you want to permanently delete your account? Your subscription stops at once and this action cannot be undone.",
+    failed: "The deletion did not go through. Your account still exists: please try again in a moment or write to us.",
     title: "My GDPR rights",
     sub: "Manage your personal data",
     export: "Export my data",
@@ -29,7 +31,8 @@ const COPY = {
   },
   it: {
     file: "regenx-i-miei-dati.json",
-    confirm: "Vuoi davvero eliminare definitivamente il tuo account? Questa azione è irreversibile.",
+    confirm: "Vuoi davvero eliminare definitivamente il tuo account? Il tuo abbonamento si interrompe subito e questa azione è irreversibile.",
+    failed: "L’eliminazione non è riuscita. Il tuo account esiste ancora: riprova tra un istante o scrivici.",
     title: "I miei diritti GDPR",
     sub: "Gestisci i tuoi dati personali",
     export: "Esporta i miei dati",
@@ -44,6 +47,7 @@ export default function GDPRPage() {
   const { lang } = useTranslation();
   const c = COPY[lang];
   const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [exported, setExported] = useState(false);
 
   const handleExport = async () => {
@@ -60,8 +64,11 @@ export default function GDPRPage() {
   const handleDelete = async () => {
     if (!confirm(c.confirm)) return;
     setDeleting(true);
-    await fetch('/api/gdpr', { method: 'DELETE' });
-    window.location.href = '/';
+    setFailed(false);
+    const res = await fetch('/api/gdpr', { method: 'DELETE' }).catch(() => null);
+    if (res?.ok) { window.location.href = '/'; return; }
+    setDeleting(false);
+    setFailed(true);
   };
 
   return (
@@ -90,6 +97,7 @@ export default function GDPRPage() {
             <button onClick={handleDelete} disabled={deleting} className="bg-red-500 text-white px-6 py-2.5 rounded-lg">
               {deleting ? c.deleting : c.delete}
             </button>
+            {failed && <p role="alert" className="mt-4 text-red-300">{c.failed}</p>}
           </div>
         </div>
       </div>

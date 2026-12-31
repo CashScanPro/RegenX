@@ -104,15 +104,27 @@ export async function createBillingPortalSession({
   customerId,
   returnUrl,
   lang = 'fr',
+  cancelSubscriptionId,
 }: {
   customerId: string;
   returnUrl: string;
   lang?: 'fr' | 'en' | 'it';
+  /** Opens the page directly on the cancellation of this subscription. */
+  cancelSubscriptionId?: string;
 }): Promise<string> {
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
     return_url: returnUrl,
     locale: lang,
+    ...(cancelSubscriptionId
+      ? {
+          flow_data: {
+            type: 'subscription_cancel' as const,
+            subscription_cancel: { subscription: cancelSubscriptionId },
+            after_completion: { type: 'redirect' as const, redirect: { return_url: returnUrl } },
+          },
+        }
+      : {}),
   });
   return session.url;
 }
@@ -158,4 +170,26 @@ export async function emailOfPaidCheckout(sessionId: string): Promise<string | n
 export async function normalizeCustomerEmail(customerId: string, email: string): Promise<void> {
   const lower = email.trim().toLowerCase();
   if (lower !== email) await stripe.customers.update(customerId, { email: lower });
+}
+
+/**
+ * Stops at once every running RegenX subscription of a person who deletes their account.
+ * Throws if Stripe cannot be reached: the account must then be kept, or the client would go on paying.
+ */
+export async function cancelAllSubscriptions({ email, customerId, userId }: { email?: string | null; customerId?: string | null; userId: string }): Promise<void> {
+  const customerIds = new Set<string>();
+  if (customerId) customerIds.add(customerId);
+  if (email) {
+    const found = await stripe.customers.list({ email: email.trim().toLowerCase(), limit: 100 });
+    found.data.forEach((c) => customerIds.add(c.id));
+  }
+  for (const id of Array.from(customerIds)) {
+    const subs = await stripe.subscriptions.list({ customer: id, status: 'all', limit: 100 });
+    for (const sub of subs.data) {
+      const owner = sub.metadata?.supabase_user_id;
+      const ended = sub.status === 'canceled' || sub.status === 'incomplete_expired';
+      if (ended || !isRegenxSubscription(sub) || (owner && owner !== userId)) continue;
+      await stripe.subscriptions.cancel(sub.id);
+    }
+  }
 }
