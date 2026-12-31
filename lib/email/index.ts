@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 import type { Lang } from '@/lib/i18n';
 
 // ─── Texts (fr / en / it) ─────────────────────────────────────────────────────
@@ -94,11 +94,23 @@ function named(lang: Lang, firstName: string, sep: string): string {
 
 // ─── Client ──────────────────────────────────────────────────────────────────
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// RegenX has no domain name yet: emails leave from the owner's Gmail account, shown as "RegenX".
+const GMAIL_USER = process.env.GMAIL_USER || 'jlshop06190@gmail.com';
+const SUPPORT_EMAIL = GMAIL_USER;
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://regenx-phi.vercel.app';
 
-const FROM_EMAIL = 'RegenX <noreply@regenx.app>';
-const SUPPORT_EMAIL = 'support@regenx.app';
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://regenx.app';
+/** Sends one email. Throws when Gmail is not configured or refuses the message. */
+async function sendMail(mail: { to: string; subject: string; html: string; replyTo?: string }): Promise<void> {
+  // Google shows app passwords in groups of four letters: spaces are not part of the password
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
+  if (!pass) throw new Error('GMAIL_APP_PASSWORD is not configured');
+  const transport = nodemailer.createTransport({ service: 'gmail', auth: { user: GMAIL_USER, pass } });
+  await transport.sendMail({ from: { name: 'RegenX', address: GMAIL_USER }, replyTo: SUPPORT_EMAIL, ...mail });
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -228,8 +240,7 @@ export async function sendWelcomeEmail(params: {
   `, lang);
 
   try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to,
       subject: c.welcomeSubject(named(lang, firstName, ', ')),
       html,
@@ -250,7 +261,10 @@ export async function sendContactConfirmation(params: {
   message: string;
   lang?: Lang;
 }): Promise<SendEmailResult> {
-  const { to, name, subject, message, lang = 'fr' } = params;
+  const { to, subject, lang = 'fr' } = params;
+  // Typed by anyone on the public form: never let it act as HTML in an email sent from this account
+  const name = escapeHtml(params.name);
+  const message = escapeHtml(params.message);
   const c = COPY[lang];
 
   // The internal notification stays in French; the client's copy uses their language
@@ -290,19 +304,17 @@ export async function sendContactConfirmation(params: {
 
   // Also send internal notification to support team
   try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to: SUPPORT_EMAIL,
       replyTo: to,
-      subject: `[Contact RegenX] ${subjectLabels[subject] ?? subject} - ${name}`,
+      subject: `[Contact RegenX] ${subjectLabels[subject] ?? subject} - ${params.name}`,
       html: `<p><strong>De:</strong> ${name} (${to})</p>
              <p><strong>Sujet:</strong> ${subjectLabels[subject] ?? subject}</p>
              <p><strong>Message:</strong></p>
              <blockquote>${message}</blockquote>`,
     });
 
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to,
       subject: c.contactSubject,
       html,
@@ -359,8 +371,7 @@ export async function sendPasswordResetEmail(params: {
   `, lang);
 
   try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to,
       subject: c.resetSubject,
       html,
@@ -439,8 +450,7 @@ export async function sendSubscriptionEmail(params: {
   `, lang);
 
   try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to,
       subject: `${planEmoji} ${c.subSubject(planLabel)}`,
       html,
@@ -503,8 +513,7 @@ export async function sendCancellationEmail(params: {
   `, lang);
 
   try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
+    await sendMail({
       to,
       subject: c.cancelSubject,
       html,

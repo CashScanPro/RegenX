@@ -19,7 +19,7 @@ export async function POST(request: Request) {
           const { email } = schema.parse(body);
 
           const supabase = await createClient();
-          const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://regenx.app';
+          const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://regenx-phi.vercel.app';
 
           // Déclencher le reset Supabase (envoie aussi son propre email)
           const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
