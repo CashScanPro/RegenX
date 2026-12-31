@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 const LAST_UPDATED = '31 décembre 2026';
-const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
+const COMPANY = 'RegenX — JLShop06, LAURO Jérôme, entrepreneur individuel (EI)';
 const EMAIL = 'jlshop06190@gmail.com';
 
 export default async function TermsPage() {
@@ -36,7 +36,7 @@ export default async function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Présentation du service</h2>
             <p>
-              RegenX est une plateforme SaaS de coaching fitness et nutritionnel assisté par intelligence artificielle, éditée par <strong>{COMPANY}</strong>, immatriculée en France.
+              RegenX est une plateforme SaaS de coaching fitness et nutritionnel assisté par intelligence artificielle, éditée par <strong>{COMPANY}</strong>, immatriculé en France.
               {" L'accès au service est proposé via le site web"} <strong>regenx-phi.vercel.app</strong>{", installable sur téléphone."}
             </p>
             <p className="mt-3">
@@ -162,7 +162,7 @@ function TermsEn() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. About the service</h2>
             <p>
-              RegenX is an AI-assisted fitness and nutrition coaching SaaS platform, published by <strong>RegenX, sole proprietorship (French auto-entrepreneur)</strong>, registered in France.
+              RegenX is an AI-assisted fitness and nutrition coaching SaaS platform, published by <strong>RegenX — JLShop06, LAURO Jérôme, sole trader (EI)</strong>, registered in France.
               {" The service is available through the website"} <strong>regenx-phi.vercel.app</strong>{", which can be installed on a phone."}
             </p>
             <p className="mt-3">
@@ -205,7 +205,7 @@ function TermsEn() {
             <h2 className="text-xl font-bold text-white mb-3">5. Intellectual property</h2>
             <p>
               {"All elements of RegenX (source code, design, AI algorithms, logos) are the exclusive property of "}
-              {"RegenX, sole proprietorship (French auto-entrepreneur)"}{" and are protected by the intellectual property laws applicable in France and the European Union."}
+              {"RegenX — JLShop06, LAURO Jérôme, sole trader (EI)"}{" and are protected by the intellectual property laws applicable in France and the European Union."}
             </p>
           </section>
 
@@ -288,7 +288,7 @@ function TermsIt() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Presentazione del servizio</h2>
             <p>
-              RegenX è una piattaforma SaaS di coaching fitness e nutrizionale assistita dall’IA, edita da <strong>RegenX, impresa individuale (auto-entrepreneur di diritto francese)</strong>, registrata in Francia.
+              RegenX è una piattaforma SaaS di coaching fitness e nutrizionale assistita dall’IA, edita da <strong>RegenX — JLShop06, LAURO Jérôme, imprenditore individuale (EI)</strong>, registrato in Francia.
               {" Il servizio è accessibile dal sito"} <strong>regenx-phi.vercel.app</strong>{", installabile sul telefono."}
             </p>
             <p className="mt-3">
@@ -331,7 +331,7 @@ function TermsIt() {
             <h2 className="text-xl font-bold text-white mb-3">5. Proprietà intellettuale</h2>
             <p>
               {"Tutti gli elementi di RegenX (codice sorgente, design, algoritmi IA, loghi) sono di proprietà esclusiva di "}
-              {"RegenX, impresa individuale (auto-entrepreneur di diritto francese)"}{" e sono protetti dalle leggi sulla proprietà intellettuale applicabili in Francia e nell’Unione europea."}
+              {"RegenX — JLShop06, LAURO Jérôme, imprenditore individuale (EI)"}{" e sono protetti dalle leggi sulla proprietà intellettuale applicabili in Francia e nell’Unione europea."}
             </p>
           </section>
 

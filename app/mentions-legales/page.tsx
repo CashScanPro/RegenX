@@ -30,10 +30,12 @@ export default async function MentionsLegalesPage() {
           <h2 className="text-xl font-semibold text-green-400 mb-4">1. Éditeur du site</h2>
           <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
             <p><span className="text-gray-400">Nom commercial :</span> <strong className="text-white">RegenX</strong></p>
-            <p><span className="text-gray-400">Statut juridique :</span> Auto-entrepreneur (entreprise individuelle)</p>
+            <p><span className="text-gray-400">Responsable :</span> M. LAURO Jérôme, entrepreneur individuel (EI)</p>
+            <p><span className="text-gray-400">Statut juridique :</span> Auto-entrepreneur (micro-entreprise)</p>
+            <p><span className="text-gray-400">Entreprise :</span> JLShop06 — entreprise individuelle LAURO Jérôme</p>
             <p><span className="text-gray-400">Siège social :</span> 10 Avenue du Maréchal Foch, 06190 Roquebrune-Cap-Martin, France</p>
             <p><span className="text-gray-400">SIRET :</span> 848 732 137 00015</p>
-            <p><span className="text-gray-400">Directeur de la publication :</span> Le titulaire de l'entreprise individuelle RegenX</p>
+            <p><span className="text-gray-400">Directeur de la publication :</span> M. LAURO Jérôme</p>
             <p><span className="text-gray-400">Contact :</span>{' '}
               <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
             </p>
@@ -169,10 +171,12 @@ function LegalNoticeEn() {
           <h2 className="text-xl font-semibold text-green-400 mb-4">1. Site publisher</h2>
           <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
             <p><span className="text-gray-400">Trade name:</span> <strong className="text-white">RegenX</strong></p>
-            <p><span className="text-gray-400">Legal status:</span> Sole trader (French auto-entrepreneur)</p>
+            <p><span className="text-gray-400">Owner:</span> Mr LAURO Jérôme, sole trader (“entrepreneur individuel”, EI)</p>
+            <p><span className="text-gray-400">Legal status:</span> French auto-entrepreneur (micro-enterprise)</p>
+            <p><span className="text-gray-400">Business:</span> JLShop06 — sole proprietorship LAURO Jérôme</p>
             <p><span className="text-gray-400">Registered office:</span> 10 Avenue du Maréchal Foch, 06190 Roquebrune-Cap-Martin, France</p>
             <p><span className="text-gray-400">SIRET:</span> 848 732 137 00015</p>
-            <p><span className="text-gray-400">Publication director:</span> The owner of the sole proprietorship RegenX</p>
+            <p><span className="text-gray-400">Publication director:</span> Mr LAURO Jérôme</p>
             <p><span className="text-gray-400">Contact:</span>{' '}
               <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
             </p>
@@ -301,10 +305,12 @@ function LegalNoticeIt() {
           <h2 className="text-xl font-semibold text-green-400 mb-4">1. Editore del sito</h2>
           <div className="bg-gray-900 rounded-xl p-6 space-y-2 text-gray-300">
             <p><span className="text-gray-400">Nome commerciale:</span> <strong className="text-white">RegenX</strong></p>
-            <p><span className="text-gray-400">Forma giuridica:</span> Impresa individuale (auto-entrepreneur di diritto francese)</p>
+            <p><span className="text-gray-400">Responsabile:</span> Sig. LAURO Jérôme, imprenditore individuale (“entrepreneur individuel”, EI)</p>
+            <p><span className="text-gray-400">Forma giuridica:</span> Auto-entrepreneur di diritto francese (microimpresa)</p>
+            <p><span className="text-gray-400">Impresa:</span> JLShop06 — impresa individuale LAURO Jérôme</p>
             <p><span className="text-gray-400">Sede legale:</span> 10 Avenue du Maréchal Foch, 06190 Roquebrune-Cap-Martin, Francia</p>
             <p><span className="text-gray-400">SIRET:</span> 848 732 137 00015</p>
-            <p><span className="text-gray-400">Direttore della pubblicazione:</span> Il titolare dell’impresa individuale RegenX</p>
+            <p><span className="text-gray-400">Direttore della pubblicazione:</span> Sig. LAURO Jérôme</p>
             <p><span className="text-gray-400">Contatto:</span>{' '}
               <a href="mailto:jlshop06190@gmail.com" className="text-green-400 hover:underline">jlshop06190@gmail.com</a>
             </p>
