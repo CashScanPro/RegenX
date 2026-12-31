@@ -14,9 +14,9 @@ const GOLD_LIGHT = '#E7D3A1';
 const CREAM = '#D8CBB0';
 
 const MESSAGES = {
-  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', withdrawal: 'Droit de rétractation', days: '14 jours' },
-  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', withdrawal: 'Right of withdrawal', days: '14 days' },
-  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', withdrawal: 'Diritto di recesso', days: '14 giorni' },
+  fr: { session: 'Erreur lors de la création de la session.', network: 'Erreur réseau. Veuillez réessayer.', withdrawal: 'Droit de rétractation', cancel: 'Résilier votre contrat', days: '14 jours' },
+  en: { session: 'Error while creating the session.', network: 'Network error. Please try again.', withdrawal: 'Right of withdrawal', cancel: 'Cancel your contract', days: '14 days' },
+  it: { session: 'Errore durante la creazione della sessione.', network: 'Errore di rete. Riprova.', withdrawal: 'Diritto di recesso', cancel: 'Disdici il contratto', days: '14 giorni' },
 };
 
 export default function LandingPage() {
@@ -201,7 +201,7 @@ export default function LandingPage() {
             <Image src="/logo RengenX.png" alt="RegenX" width={56} height={56} style={{ objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
-            {[[t.footer.terms, '/terms'], [t.footer.privacy, '/privacy'], [t.footer.legal, '/mentions-legales'], [t.footer.contact, '/contact'], [msg.withdrawal, '/retractation']].map(([l, h]) => (
+            {[[t.footer.terms, '/terms'], [t.footer.privacy, '/privacy'], [t.footer.legal, '/mentions-legales'], [t.footer.contact, '/contact'], [msg.withdrawal, '/retractation'], [msg.cancel, '/resilier']].map(([l, h]) => (
               <Link key={h} href={h} style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', textDecoration: 'none', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{l}</Link>
             ))}
           </div>

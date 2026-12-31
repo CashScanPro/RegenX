@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, ChevronRight, Zap, Crown, ClipboardList } from 'lucide-react';
 import { getMemberPlan } from '@/lib/access';
+import { quickStats } from '@/lib/quick-stats';
 import { getServerLang } from '@/lib/i18n-server';
 
 const COPY = {
@@ -23,7 +24,8 @@ const COPY = {
     basicDesc: "Programme du mois et suivi. Le Pro ajoute le coach IA et les menus personnalisés.",
     program: "Voir mon programme",
     quick: "Vue rapide",
-    stats: [["Entraînements", "0 ce mois"], ["Calories", "0 aujourd’hui"], ["Poids actuel", "Non renseigné"], ["Objectif", "Non défini"]],
+    stats: ["Entraînements ce mois", "Calories par jour", "Poids actuel", "Objectif"],
+    goals: {"perte_poids": "Perte de poids", "prise_muscle": "Prise de muscle", "force": "Force", "endurance": "Endurance", "mobilite": "Mobilité", "forme_generale": "Forme générale"} as Record<string, string>,
   },
   en: {
     nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account", "/dashboard/onboarding": "My profile"},
@@ -41,7 +43,8 @@ const COPY = {
     basicDesc: "Monthly program and tracking. Pro adds the AI Coach and personalized menus.",
     program: "See my program",
     quick: "Quick view",
-    stats: [["Workouts", "0 this month"], ["Calories", "0 today"], ["Current weight", "Not set"], ["Goal", "Not set"]],
+    stats: ["Workouts this month", "Calories per day", "Current weight", "Goal"],
+    goals: {"perte_poids": "Weight loss", "prise_muscle": "Muscle gain", "force": "Strength", "endurance": "Endurance", "mobilite": "Mobility", "forme_generale": "General fitness"} as Record<string, string>,
   },
   it: {
     nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account", "/dashboard/onboarding": "Il mio profilo"},
@@ -59,7 +62,8 @@ const COPY = {
     basicDesc: "Programma del mese e monitoraggio. Pro aggiunge il Coach IA e i menu personalizzati.",
     program: "Vedi il mio programma",
     quick: "Panoramica rapida",
-    stats: [["Allenamenti", "0 questo mese"], ["Calorie", "0 oggi"], ["Peso attuale", "Non impostato"], ["Obiettivo", "Non impostato"]],
+    stats: ["Allenamenti questo mese", "Calorie al giorno", "Peso attuale", "Obiettivo"],
+    goals: {"perte_poids": "Perdita di peso", "prise_muscle": "Aumento muscolare", "force": "Forza", "endurance": "Resistenza", "mobilite": "Mobilità", "forme_generale": "Forma generale"} as Record<string, string>,
   },
 };
 
@@ -90,6 +94,7 @@ const supabase = await createClient();
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) redirect('/login');
 const isPro = (await getMemberPlan(user)) === 'pro';
+const values = await quickStats(supabase, user.id, c.goals, lang);
 
 const firstName = user.user_metadata?.first_name || user.email?.split('@')[0] || c.athlete;
 const displayName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
@@ -175,9 +180,9 @@ return (
 <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.32)', width: '100%', marginBottom: '0.5rem' }}>
 {c.quick}
 </div>
-{c.stats.map(([l, v]) => (
+{c.stats.map((l, i) => (
 <div key={l}>
-<div className="rx-gold-text" style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '2.1rem', fontWeight: 600, letterSpacing: '0.01em' }}>{v.split(' ')[0]}</div>
+<div className="rx-gold-text" style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: '2.1rem', fontWeight: 600, letterSpacing: '0.01em' }}>{values[i]}</div>
 <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.42)', marginTop: '7px', textTransform: 'uppercase', letterSpacing: '0.15em' }}>{l}</div>
 </div>
 ))}

@@ -50,7 +50,7 @@ export default async function MentionsLegalesPage() {
               <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">vercel.com</a>
             </p>
             <p className="text-gray-400 text-sm mt-2">
-              Les données utilisateurs sont stockées sur Supabase (infrastructure AWS EU-West-3 — Paris), garantissant la résidence des données en Europe conformément au RGPD.
+              Les données utilisateurs sont stockées sur Supabase, dans l'Union européenne.
             </p>
           </div>
         </section>
@@ -188,7 +188,7 @@ function LegalNoticeEn() {
               <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">vercel.com</a>
             </p>
             <p className="text-gray-400 text-sm mt-2">
-              User data is stored on Supabase (AWS EU-West-3 infrastructure — Paris), ensuring data residency in Europe in accordance with the GDPR.
+              User data is stored on Supabase, in the European Union.
             </p>
           </div>
         </section>
@@ -320,7 +320,7 @@ function LegalNoticeIt() {
               <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">vercel.com</a>
             </p>
             <p className="text-gray-400 text-sm mt-2">
-              I dati degli utenti sono archiviati su Supabase (infrastruttura AWS EU-West-3 — Parigi), garantendo la conservazione dei dati in Europa in conformità con il GDPR.
+              I dati degli utenti sono archiviati su Supabase, nell’Unione europea.
             </p>
           </div>
         </section>

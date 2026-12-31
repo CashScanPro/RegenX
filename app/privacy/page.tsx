@@ -7,7 +7,7 @@ export const metadata = {
   description: 'Politique de confidentialité et protection des données personnelles de RegenX, conforme au RGPD.',
 };
 
-const LAST_UPDATED = '1er mai 2026';
+const LAST_UPDATED = '31 décembre 2026';
 const COMPANY = 'RegenX, entreprise individuelle (auto-entrepreneur)';
 const DPO_EMAIL = 'jlshop06190@gmail.com';
 const LEGAL_EMAIL = 'jlshop06190@gmail.com';
@@ -104,7 +104,8 @@ export default async function PrivacyPage() {
                     ['Fourniture du service RegenX', "Exécution du contrat (Art. 6.1.b)"],
                     ['Personnalisation des programmes IA', "Exécution du contrat (Art. 6.1.b)"],
                     ['Envoi d\'emails transactionnels', "Exécution du contrat (Art. 6.1.b)"],
-                    ['Analytics anonymes (PostHog)', "Intérêt légitime (Art. 6.1.f)"],
+                    ['Informations de santé (facultatives)', "Consentement explicite (Art. 9.2.a)"],
+                    ['Analytics anonymes (PostHog)', "Consentement (Art. 6.1.a)"],
                     ['Newsletter marketing (optionnel)', "Consentement (Art. 6.1.a)"],
                     ['Obligations légales et comptables', "Obligation légale (Art. 6.1.c)"],
                   ].map(([fin, base]) => (
@@ -121,16 +122,18 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">4. Hébergement et transferts de données</h2>
             <p className="mb-3">
-              Vos données sont hébergées <strong className="text-white">exclusivement en Europe</strong> :
+              Votre base de données est hébergée <strong className="text-white">dans l'Union européenne</strong>. Prestataires utilisés :
             </p>
             <ul className="list-disc list-inside text-slate-400 space-y-1">
-              <li><strong className="text-white">Supabase EU</strong> (Paris, France) — base de données et authentification</li>
-              <li><strong className="text-white">Vercel EU</strong> — hébergement de l'application web</li>
+              <li><strong className="text-white">Supabase EU</strong> — base de données et authentification</li>
+              <li><strong className="text-white">Vercel</strong> (société américaine) — hébergement de l'application web</li>
               <li><strong className="text-white">PostHog EU</strong> — analytics anonymes, sans cookies tiers</li>
               <li><strong className="text-white">Stripe</strong> — paiements sécurisés, certifié PCI-DSS</li>
+              <li><strong className="text-white">Anthropic</strong> (société américaine) — intelligence artificielle, voir le point 9</li>
+              <li><strong className="text-white">Google (Gmail)</strong> (société américaine) — envoi et réception des emails</li>
             </ul>
             <p className="mt-3">
-              Aucun transfert de données vers des pays hors UE/EEE n'est effectué sans garanties appropriées (clauses contractuelles types).
+              Certaines données peuvent donc être traitées hors de l'UE/EEE, avec des garanties appropriées (clauses contractuelles types).
             </p>
           </section>
 
@@ -254,7 +257,7 @@ function PrivacyEn() {
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-black mb-2">Privacy Policy</h1>
-        <p className="text-slate-400 mb-4">Last updated: 1 May 2026</p>
+        <p className="text-slate-400 mb-4">Last updated: 31 December 2026</p>
         <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 text-emerald-300 text-sm mb-12">
           At RegenX, protecting your personal data is a priority.
           This policy complies with the <strong>General Data Protection Regulation (GDPR) — Regulation (EU) 2016/679</strong>.
@@ -326,7 +329,8 @@ function PrivacyEn() {
                     ['Providing the RegenX service', 'Performance of a contract (Art. 6.1.b)'],
                     ['Personalizing AI programs', 'Performance of a contract (Art. 6.1.b)'],
                     ['Sending transactional emails', 'Performance of a contract (Art. 6.1.b)'],
-                    ['Anonymous analytics (PostHog)', 'Legitimate interest (Art. 6.1.f)'],
+                    ['Health information (optional)', 'Explicit consent (Art. 9.2.a)'],
+                    ['Anonymous analytics (PostHog)', 'Consent (Art. 6.1.a)'],
                     ['Marketing newsletter (optional)', 'Consent (Art. 6.1.a)'],
                     ['Legal and accounting obligations', 'Legal obligation (Art. 6.1.c)'],
                   ].map(([fin, base]) => (
@@ -343,16 +347,18 @@ function PrivacyEn() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">4. Hosting and data transfers</h2>
             <p className="mb-3">
-              Your data is hosted <strong className="text-white">exclusively in Europe</strong>:
+              Your database is hosted <strong className="text-white">in the European Union</strong>. Providers we use:
             </p>
             <ul className="list-disc list-inside text-slate-400 space-y-1">
-              <li><strong className="text-white">Supabase EU</strong> (Paris, France) — database and authentication</li>
-              <li><strong className="text-white">Vercel EU</strong> — web app hosting</li>
+              <li><strong className="text-white">Supabase EU</strong> — database and authentication</li>
+              <li><strong className="text-white">Vercel</strong> (US company) — web app hosting</li>
               <li><strong className="text-white">PostHog EU</strong> — anonymous analytics, no third-party cookies</li>
               <li><strong className="text-white">Stripe</strong> — secure payments, PCI-DSS certified</li>
+              <li><strong className="text-white">Anthropic</strong> (US company) — artificial intelligence, see section 9</li>
+              <li><strong className="text-white">Google (Gmail)</strong> (US company) — sending and receiving emails</li>
             </ul>
             <p className="mt-3">
-              No data is transferred to countries outside the EU/EEA without appropriate safeguards (standard contractual clauses).
+              Some data may therefore be processed outside the EU/EEA, with appropriate safeguards (standard contractual clauses).
             </p>
           </section>
 
@@ -476,7 +482,7 @@ function PrivacyIt() {
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-black mb-2">Informativa sulla privacy</h1>
-        <p className="text-slate-400 mb-4">Ultimo aggiornamento: 1° maggio 2026</p>
+        <p className="text-slate-400 mb-4">Ultimo aggiornamento: 31 dicembre 2026</p>
         <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 text-emerald-300 text-sm mb-12">
           Per RegenX, la protezione dei tuoi dati personali è una priorità.
           La presente informativa è conforme al <strong>Regolamento generale sulla protezione dei dati (GDPR) — Regolamento (UE) 2016/679</strong>.
@@ -548,7 +554,8 @@ function PrivacyIt() {
                     ['Fornitura del servizio RegenX', 'Esecuzione del contratto (Art. 6.1.b)'],
                     ['Personalizzazione dei programmi IA', 'Esecuzione del contratto (Art. 6.1.b)'],
                     ['Invio di email transazionali', 'Esecuzione del contratto (Art. 6.1.b)'],
-                    ['Statistiche anonime (PostHog)', 'Legittimo interesse (Art. 6.1.f)'],
+                    ['Informazioni sulla salute (facoltative)', 'Consenso esplicito (Art. 9.2.a)'],
+                    ['Statistiche anonime (PostHog)', 'Consenso (Art. 6.1.a)'],
                     ['Newsletter di marketing (facoltativa)', 'Consenso (Art. 6.1.a)'],
                     ['Obblighi legali e contabili', 'Obbligo legale (Art. 6.1.c)'],
                   ].map(([fin, base]) => (
@@ -565,16 +572,18 @@ function PrivacyIt() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">4. Hosting e trasferimento dei dati</h2>
             <p className="mb-3">
-              I tuoi dati sono ospitati <strong className="text-white">esclusivamente in Europa</strong>:
+              Il tuo database è ospitato <strong className="text-white">nell’Unione europea</strong>. Fornitori utilizzati:
             </p>
             <ul className="list-disc list-inside text-slate-400 space-y-1">
-              <li><strong className="text-white">Supabase EU</strong> (Parigi, Francia) — database e autenticazione</li>
-              <li><strong className="text-white">Vercel EU</strong> — hosting dell’applicazione web</li>
+              <li><strong className="text-white">Supabase EU</strong> — database e autenticazione</li>
+              <li><strong className="text-white">Vercel</strong> (società statunitense) — hosting dell’applicazione web</li>
               <li><strong className="text-white">PostHog EU</strong> — statistiche anonime, senza cookie di terze parti</li>
               <li><strong className="text-white">Stripe</strong> — pagamenti sicuri, certificato PCI-DSS</li>
+              <li><strong className="text-white">Anthropic</strong> (società statunitense) — intelligenza artificiale, vedi il punto 9</li>
+              <li><strong className="text-white">Google (Gmail)</strong> (società statunitense) — invio e ricezione delle email</li>
             </ul>
             <p className="mt-3">
-              Nessun dato viene trasferito verso Paesi extra UE/SEE senza garanzie adeguate (clausole contrattuali tipo).
+              Alcuni dati possono quindi essere trattati fuori dall’UE/SEE, con garanzie adeguate (clausole contrattuali tipo).
             </p>
           </section>
 

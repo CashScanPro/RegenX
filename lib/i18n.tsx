@@ -37,7 +37,7 @@ const fr: Translation = {
     legalNote: 'TVA non applicable, art. 293 B du CGI — Sans engagement — Remboursement sous 14 jours — Conforme RGPD',
     plans: [
       { tagline: 'Pour débuter votre transformation', features: ['Programme d’entraînement du mois créé par l’IA', 'Suivi des séances, des charges et de la progression', 'Menus standards', '1 modification du programme par mois', 'Conforme RGPD'] },
-      { tagline: 'L’expérience premium complète', features: ['Tout le forfait Basique', 'Coach IA 24h/24 pour toutes vos questions', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire', 'Conforme RGPD'] },
+      { tagline: 'L’expérience premium complète', features: ['Tout le forfait Basique', 'Coach IA illimité, 24h/24', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire', 'Conforme RGPD'] },
     ],
     badges: [
       { label: 'Conforme RGPD', sub: 'Hébergé en Europe' },
@@ -78,8 +78,8 @@ const fr: Translation = {
       { title: 'Programmes Entraînement', desc: 'Des séances générées automatiquement : musculation, cardio, HIIT, mobilité à la maison ou en salle.' },
       { title: 'Plans Nutritionnels', desc: 'Menus hebdomadaires équilibrés avec macros calculés selon ton profil et tes restrictions alimentaires.' },
       { title: 'Suivi de Progression', desc: 'Visualise tes gains, ta charge d’entraînement et tes tendances nutritionnelles semaine après semaine.' },
-      { title: 'App Mobile iOS & Android', desc: 'Accède à tout depuis ton téléphone. Mode hors-ligne disponible pour t’entraîner n’importe où.' },
-      { title: 'Données 100 % RGPD', desc: 'Hébergement en Europe, chiffrement de bout en bout. Tes données t’appartiennent.' },
+      { title: 'Sur ton téléphone', desc: 'Installe RegenX sur ton écran d’accueil en un geste. Les applications iOS et Android arrivent plus tard.' },
+      { title: 'Données 100 % RGPD', desc: 'Base de données en Europe, connexion chiffrée. Tes données t’appartiennent.' },
     ],
   },
   testimonials: {
@@ -99,7 +99,7 @@ const fr: Translation = {
     note: 'TVA non applicable, art. 293 B du CGI — Sans engagement — Remboursement sous 14 jours — Conforme RGPD',
     plans: [
       { name: 'Basique', desc: 'Pour débuter votre transformation', features: ['Programme d’entraînement du mois créé par l’IA', 'Suivi des séances, des charges et de la progression', 'Menus standards', '1 modification du programme par mois'] },
-      { name: 'Pro', desc: 'L’expérience premium complète', badge: 'Populaire', features: ['Tout le forfait Basique', 'Coach IA 24h/24 pour toutes vos questions', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire'] },
+      { name: 'Pro', desc: 'L’expérience premium complète', badge: 'Populaire', features: ['Tout le forfait Basique', 'Coach IA illimité, 24h/24', 'Menus de la semaine créés par l’IA selon votre profil', 'Programme et menus modifiables jusqu’à 3 fois par jour', 'Support prioritaire'] },
     ],
   },
   cta: {
@@ -123,7 +123,7 @@ const fr: Translation = {
     panelEyebrow: '★ Club Premium',
     panelTitleLine1: 'Rejoignez',
     panelTitleLine2: 'l’élite.',
-    panelDesc: 'Coach IA illimité. Programmes sur mesure. Résultats garantis.',
+    panelDesc: 'Coach IA illimité avec le Pro. Programmes sur mesure. Progrès suivis.',
     formEyebrow: 'Création de compte',
     formTitle: 'Inscription',
     emailLabel: 'Email',
@@ -153,7 +153,7 @@ const en: Translation = {
     legalNote: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
       { tagline: 'To start your transformation', features: ['Monthly training program created by the AI', 'Workout, load and progress tracking', 'Standard menus', '1 program change per month', 'GDPR compliant'] },
-      { tagline: 'The complete premium experience', features: ['Everything in Basic', '24/7 AI Coach for all your questions', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support', 'GDPR compliant'] },
+      { tagline: 'The complete premium experience', features: ['Everything in Basic', 'Unlimited AI Coach, 24/7', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support', 'GDPR compliant'] },
     ],
     badges: [
       { label: 'GDPR compliant', sub: 'Hosted in Europe' },
@@ -194,8 +194,8 @@ const en: Translation = {
       { title: 'Training Programs', desc: 'Automatically generated sessions: strength, cardio, HIIT, mobility at home or at the gym.' },
       { title: 'Nutrition Plans', desc: 'Balanced weekly menus with macros calculated from your profile and dietary restrictions.' },
       { title: 'Progress Tracking', desc: 'See your gains, training load and nutrition trends week after week.' },
-      { title: 'iOS & Android Mobile App', desc: 'Access everything from your phone. Offline mode available to train anywhere.' },
-      { title: '100% GDPR Data', desc: 'Hosted in Europe, end-to-end encryption. Your data belongs to you.' },
+      { title: 'On your phone', desc: 'Add RegenX to your home screen in one tap. The iOS and Android apps are coming later.' },
+      { title: '100% GDPR Data', desc: 'Database in Europe, encrypted connection. Your data belongs to you.' },
     ],
   },
   testimonials: {
@@ -215,7 +215,7 @@ const en: Translation = {
     note: 'VAT not applicable, art. 293 B of the French Tax Code — No commitment — Refund within 14 days — GDPR compliant',
     plans: [
       { name: 'Basic', desc: 'To start your transformation', features: ['Monthly training program created by the AI', 'Workout, load and progress tracking', 'Standard menus', '1 program change per month'] },
-      { name: 'Pro', desc: 'The complete premium experience', badge: 'Popular', features: ['Everything in Basic', '24/7 AI Coach for all your questions', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support'] },
+      { name: 'Pro', desc: 'The complete premium experience', badge: 'Popular', features: ['Everything in Basic', 'Unlimited AI Coach, 24/7', 'Weekly menus created by the AI for your profile', 'Program and menus can be changed up to 3 times a day', 'Priority support'] },
     ],
   },
   cta: {
@@ -239,7 +239,7 @@ const en: Translation = {
     panelEyebrow: '★ Premium Club',
     panelTitleLine1: 'Join',
     panelTitleLine2: 'the elite.',
-    panelDesc: 'Unlimited AI coach. Custom programs. Guaranteed results.',
+    panelDesc: 'Unlimited AI coach with Pro. Custom programs. Progress tracked.',
     formEyebrow: 'Create an account',
     formTitle: 'Sign up',
     emailLabel: 'Email',
@@ -269,7 +269,7 @@ const it: Translation = {
     legalNote: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
     plans: [
       { tagline: 'Per iniziare la tua trasformazione', features: ['Programma di allenamento del mese creato dall’IA', 'Monitoraggio di allenamenti, carichi e progressi', 'Menu standard', '1 modifica del programma al mese', 'Conforme al GDPR'] },
-      { tagline: 'L’esperienza premium completa', features: ['Tutto il piano Base', 'Coach IA 24 ore su 24 per tutte le tue domande', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria', 'Conforme al GDPR'] },
+      { tagline: 'L’esperienza premium completa', features: ['Tutto il piano Base', 'Coach IA illimitato, 24 ore su 24', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria', 'Conforme al GDPR'] },
     ],
     badges: [
       { label: 'Conforme al GDPR', sub: 'Ospitato in Europa' },
@@ -310,8 +310,8 @@ const it: Translation = {
       { title: 'Programmi di allenamento', desc: 'Sedute generate automaticamente: pesi, cardio, HIIT, mobilità, a casa o in palestra.' },
       { title: 'Piani nutrizionali', desc: 'Menu settimanali equilibrati con macro calcolati in base al tuo profilo e alle tue restrizioni alimentari.' },
       { title: 'Monitoraggio dei progressi', desc: 'Visualizza i tuoi risultati, il carico di allenamento e le tendenze nutrizionali settimana dopo settimana.' },
-      { title: 'App mobile iOS e Android', desc: 'Accedi a tutto dal tuo telefono. Modalità offline disponibile per allenarti ovunque.' },
-      { title: 'Dati 100% GDPR', desc: 'Hosting in Europa, crittografia end-to-end. I tuoi dati ti appartengono.' },
+      { title: 'Sul tuo telefono', desc: 'Installa RegenX nella schermata Home con un tocco. Le app iOS e Android arriveranno più avanti.' },
+      { title: 'Dati 100% GDPR', desc: 'Database in Europa, connessione crittografata. I tuoi dati ti appartengono.' },
     ],
   },
   testimonials: {
@@ -331,7 +331,7 @@ const it: Translation = {
     note: 'IVA non applicabile, art. 293 B del Codice fiscale francese (CGI) — Senza impegno — Rimborso entro 14 giorni — Conforme al GDPR',
     plans: [
       { name: 'Base', desc: 'Per iniziare la tua trasformazione', features: ['Programma di allenamento del mese creato dall’IA', 'Monitoraggio di allenamenti, carichi e progressi', 'Menu standard', '1 modifica del programma al mese'] },
-      { name: 'Pro', desc: 'L’esperienza premium completa', badge: 'Popolare', features: ['Tutto il piano Base', 'Coach IA 24 ore su 24 per tutte le tue domande', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria'] },
+      { name: 'Pro', desc: 'L’esperienza premium completa', badge: 'Popolare', features: ['Tutto il piano Base', 'Coach IA illimitato, 24 ore su 24', 'Menu della settimana creati dall’IA in base al tuo profilo', 'Programma e menu modificabili fino a 3 volte al giorno', 'Assistenza prioritaria'] },
     ],
   },
   cta: {
@@ -355,7 +355,7 @@ const it: Translation = {
     panelEyebrow: '★ Club Premium',
     panelTitleLine1: 'Entra',
     panelTitleLine2: 'nell’élite.',
-    panelDesc: 'Coach IA illimitato. Programmi su misura. Risultati garantiti.',
+    panelDesc: 'Coach IA illimitato con Pro. Programmi su misura. Progressi monitorati.',
     formEyebrow: 'Creazione dell’account',
     formTitle: 'Registrazione',
     emailLabel: 'Email',

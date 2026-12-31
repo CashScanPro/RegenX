@@ -2,7 +2,8 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Shield, FileText, ChevronRight, Check, ClipboardList } from 'lucide-react';
+import { Brain, Dumbbell, Apple, TrendingUp, User, LogOut, Zap, Crown, Shield, FileText, Check, ClipboardList } from 'lucide-react';
+import { ManageSubscription } from '@/components/ManageSubscription';
 import { ProfileForm } from '@/components/ProfileForm';
 import { canEnterMemberArea, getMemberPlan } from '@/lib/access';
 import { getServerLang } from '@/lib/i18n-server';
@@ -25,13 +26,13 @@ const COPY = {
     subscription: "Abonnement",
     plans: {
       starter: { name: "Basique", desc: "Programme du mois créé par l’IA et suivi", features: ["Programme d’entraînement du mois créé par l’IA", "Suivi des séances, des charges et de la progression", "Menus standards", "1 modification du programme par mois"] },
-      pro: { name: "Pro", desc: "Coach IA 24h/24, programme et menus personnalisés", features: ["Tout le forfait Basique", "Coach IA 24h/24 pour toutes vos questions", "Menus de la semaine créés par l’IA selon votre profil", "Programme et menus modifiables jusqu’à 3 fois par jour", "Support prioritaire"] },
+      pro: { name: "Pro", desc: "Coach IA 24h/24, programme et menus personnalisés", features: ["Tout le forfait Basique", "Coach IA illimité, 24h/24", "Menus de la semaine créés par l’IA selon votre profil", "Programme et menus modifiables jusqu’à 3 fois par jour", "Support prioritaire"] },
     },
-    manage: "Gérer l’abonnement",
     data: "Données & confidentialité",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité",
     terms: "CGU",
+    myData: "Mes données et suppression du compte",
   },
   en: {
     nav: {"/dashboard": "Overview", "/dashboard/coach": "AI Coach", "/dashboard/workouts": "Workouts", "/dashboard/nutrition": "Nutrition", "/dashboard/progress": "Progress", "/account": "My account", "/dashboard/onboarding": "My profile"},
@@ -50,13 +51,13 @@ const COPY = {
     subscription: "Subscription",
     plans: {
       starter: { name: "Basic", desc: "AI-created monthly program and tracking", features: ["Monthly training program created by the AI", "Workout, load and progress tracking", "Standard menus", "1 program change per month"] },
-      pro: { name: "Pro", desc: "24/7 AI Coach, personalized program and menus", features: ["Everything in Basic", "24/7 AI Coach for all your questions", "Weekly menus created by the AI for your profile", "Program and menus can be changed up to 3 times a day", "Priority support"] },
+      pro: { name: "Pro", desc: "24/7 AI Coach, personalized program and menus", features: ["Everything in Basic", "Unlimited AI Coach, 24/7", "Weekly menus created by the AI for your profile", "Program and menus can be changed up to 3 times a day", "Priority support"] },
     },
-    manage: "Manage subscription",
     data: "Data & privacy",
     legal: "Legal notice",
     privacy: "Privacy policy",
     terms: "Terms of use",
+    myData: "My data and account deletion",
   },
   it: {
     nav: {"/dashboard": "Panoramica", "/dashboard/coach": "Coach IA", "/dashboard/workouts": "Allenamenti", "/dashboard/nutrition": "Nutrizione", "/dashboard/progress": "Progressi", "/account": "Il mio account", "/dashboard/onboarding": "Il mio profilo"},
@@ -75,13 +76,13 @@ const COPY = {
     subscription: "Abbonamento",
     plans: {
       starter: { name: "Base", desc: "Programma del mese creato dall’IA e monitoraggio", features: ["Programma di allenamento del mese creato dall’IA", "Monitoraggio di allenamenti, carichi e progressi", "Menu standard", "1 modifica del programma al mese"] },
-      pro: { name: "Pro", desc: "Coach IA 24 ore su 24, programma e menu personalizzati", features: ["Tutto il piano Base", "Coach IA 24 ore su 24 per tutte le tue domande", "Menu della settimana creati dall’IA in base al tuo profilo", "Programma e menu modificabili fino a 3 volte al giorno", "Assistenza prioritaria"] },
+      pro: { name: "Pro", desc: "Coach IA 24 ore su 24, programma e menu personalizzati", features: ["Tutto il piano Base", "Coach IA illimitato, 24 ore su 24", "Menu della settimana creati dall’IA in base al tuo profilo", "Programma e menu modificabili fino a 3 volte al giorno", "Assistenza prioritaria"] },
     },
-    manage: "Gestisci l’abbonamento",
     data: "Dati e privacy",
     legal: "Note legali",
     privacy: "Informativa sulla privacy",
     terms: "Condizioni d’uso",
+    myData: "I miei dati ed eliminazione dell’account",
   },
 };
 const GOLD = '#C8922A';
@@ -181,9 +182,7 @@ return (
 </div>
 ))}
 </div>
-<Link href="/pricing" className="rx-btn" style={{ width: '100%', textDecoration: 'none' }}>
-{c.manage} <ChevronRight style={{ width: '15px', height: '15px' }} />
-</Link>
+<ManageSubscription />
 </div>
 <div className="rx-card rx-fade-up" style={{ gridColumn: '1 / -1' }}>
 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.5rem' }}>
@@ -191,7 +190,7 @@ return (
 <div className="rx-eyebrow" style={{ color: 'rgba(255,255,255,0.3)' }}>{c.data}</div>
 </div>
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-{[[c.legal, '/mentions-legales'], [c.privacy, '/privacy'], [c.terms, '/terms']].map(([l, h]) => (
+{[[c.legal, '/mentions-legales'], [c.privacy, '/privacy'], [c.terms, '/terms'], [c.myData, '/gdpr']].map(([l, h]) => (
 <Link key={l} href={h} className="rx-btn-ghost" style={{ textDecoration: 'none' }}>
 <FileText style={{ width: '14px', height: '14px' }} />{l}
 </Link>

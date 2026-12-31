@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { getUser } from '@/lib/supabase/server';
+import { getSubscription, getUser } from '@/lib/supabase/server';
+import { cancelAllSubscriptions } from '@/lib/stripe';
 import { createClient } from '@supabase/supabase-js';
 
 const adminSupabase = createClient(
@@ -23,12 +24,24 @@ export async function GET(request: Request) {
 export async function DELETE(request: Request) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Non autorise' }, { status: 401 });
+  try {
+    // First of all: nobody must go on paying for a deleted account
+    const subscription = await getSubscription(user.id);
+    await cancelAllSubscriptions({ email: user.email_confirmed_at ? user.email : null, customerId: subscription?.stripe_customer_id, userId: user.id });
+  } catch (err) {
+    console.error('[GDPR] Subscription not cancelled, account kept:', err);
+    return NextResponse.json({ error: 'Subscription not cancelled' }, { status: 502 });
+  }
   await adminSupabase.from('ai_sessions').delete().eq('user_id', user.id);
   await adminSupabase.from('progress_tracking').delete().eq('user_id', user.id);
   await adminSupabase.from('workouts').delete().eq('user_id', user.id);
   await adminSupabase.from('nutrition_plans').delete().eq('user_id', user.id);
   await adminSupabase.from('subscriptions').delete().eq('user_id', user.id);
   await adminSupabase.from('profiles').delete().eq('id', user.id);
-  await adminSupabase.auth.admin.deleteUser(user.id);
+  const { error } = await adminSupabase.auth.admin.deleteUser(user.id);
+  if (error) {
+    console.error('[GDPR] Account not deleted:', error.message);
+    return NextResponse.json({ error: 'Account not deleted' }, { status: 500 });
+  }
   return NextResponse.json({ success: true, message: 'Compte supprime' });
 }
